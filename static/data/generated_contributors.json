@@ -7,14 +7,14 @@
       "name": "xen0n",
       "avatarUrl": "https://avatars.githubusercontent.com/u/1175567?v=4",
       "github": "https://github.com/xen0n",
-      "contributions": 2450
+      "contributions": 2451
     },
     {
       "id": 54651938,
       "name": "weilinfox",
       "avatarUrl": "https://avatars.githubusercontent.com/u/54651938?v=4",
       "github": "https://github.com/weilinfox",
-      "contributions": 805
+      "contributions": 807
     },
     {
       "id": 84754181,
@@ -49,7 +49,14 @@
       "name": "U2FsdGVkX1",
       "avatarUrl": "https://avatars.githubusercontent.com/u/11484206?v=4",
       "github": "https://github.com/U2FsdGVkX1",
-      "contributions": 116
+      "contributions": 117
+    },
+    {
+      "id": 95552651,
+      "name": "sisungo",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/95552651?v=4",
+      "github": "https://github.com/sisungo",
+      "contributions": 82
     },
     {
       "id": 22784008,
@@ -71,13 +78,6 @@
       "avatarUrl": "https://avatars.githubusercontent.com/u/16155165?v=4",
       "github": "https://github.com/ArchFeh",
       "contributions": 80
-    },
-    {
-      "id": 95552651,
-      "name": "sisungo",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/95552651?v=4",
-      "github": "https://github.com/sisungo",
-      "contributions": 79
     },
     {
       "id": 198067605,
@@ -150,6 +150,13 @@
       "contributions": 21
     },
     {
+      "id": 101803232,
+      "name": "DuoQilai",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/101803232?v=4",
+      "github": "https://github.com/DuoQilai",
+      "contributions": 20
+    },
+    {
       "id": 45998863,
       "name": "saicogn",
       "avatarUrl": "https://avatars.githubusercontent.com/u/45998863?v=4",
@@ -183,13 +190,6 @@
       "avatarUrl": "https://avatars.githubusercontent.com/u/32459390?v=4",
       "github": "https://github.com/Arielfoever",
       "contributions": 17
-    },
-    {
-      "id": 101803232,
-      "name": "DuoQilai",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/101803232?v=4",
-      "github": "https://github.com/DuoQilai",
-      "contributions": 16
     },
     {
       "id": 43837589,
@@ -297,6 +297,13 @@
       "contributions": 8
     },
     {
+      "id": 282112564,
+      "name": "zhangyuxii",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/282112564?v=4",
+      "github": "https://github.com/zhangyuxii",
+      "contributions": 7
+    },
+    {
       "id": 168000702,
       "name": "ddsfda99",
       "avatarUrl": "https://avatars.githubusercontent.com/u/168000702?v=4",
@@ -315,13 +322,6 @@
       "name": "Glavo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/20694662?v=4",
       "github": "https://github.com/Glavo",
-      "contributions": 6
-    },
-    {
-      "id": 282112564,
-      "name": "zhangyuxii",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/282112564?v=4",
-      "github": "https://github.com/zhangyuxii",
       "contributions": 6
     },
     {
@@ -530,15 +530,15 @@
   ],
   "totals": {
     "contributors": 75,
-    "commits": 5407,
-    "pullRequests": 2542,
-    "issues": 93,
+    "commits": 5419,
+    "pullRequests": 2557,
+    "issues": 88,
     "stars": 127,
     "forks": 187,
     "watches": 20
   },
   "ruyisdk_org_data": {
-    "generatedAt": "2026-11-27T02:20:25.150Z",
+    "generatedAt": "2026-12-02T15:41:46.627Z",
     "source": "https://ruyisdk.org/contributors"
   }
 }
