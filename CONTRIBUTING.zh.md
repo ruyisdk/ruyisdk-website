@@ -4,7 +4,7 @@
 
 阅读本文的其它语言版本：
 
-* [English](./CONTRIBUTING.md)
+- [English](./CONTRIBUTING.md)
 
 ## 行为准则
 
@@ -90,6 +90,10 @@ git config --global user.email "your.email@example.com"
 4. 确保您的提交已包含 DCO 签名。
 5. 必要时更新文档。
 6. 向主仓库提交拉取请求。
+
+### 新闻与活动投稿
+
+如需向 `news/articles/` 添加或更新新闻、博客与活动条目，请参阅[《新闻与活动投稿指南》](./news/README.zh.md)。
 
 ## 开发环境设置
 

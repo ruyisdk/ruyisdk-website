@@ -4,7 +4,7 @@ Thank you for your interest in contributing to RuyiSDK! This document provides g
 
 Read in other languages:
 
-* [中文](./CONTRIBUTING.zh.md)
+- [中文](./CONTRIBUTING.zh.md)
 
 ## Code of Conduct
 
@@ -91,6 +91,10 @@ All pull requests go through an automated DCO check in our continuous integratio
 4. Ensure your commits are signed-off with the DCO.
 5. Update documentation if necessary.
 6. Submit a pull request to the main repository.
+
+### News & Event Articles
+
+For adding or updating news and event entries under `news/articles/`, follow the [News & Event Contribution Guide](./news/README.md).
 
 ## Development Setup
 
