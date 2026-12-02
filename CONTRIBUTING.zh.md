@@ -91,6 +91,8 @@ git config --global user.email "your.email@example.com"
 5. 必要时更新文档。
 6. 向主仓库提交拉取请求。
 
+向 `news/articles/` 提交新闻或活动条目，请参阅[《新闻与活动投稿指南》](./news/README.zh.md)。
+
 ## 开发环境设置
 
 有关设置开发环境的信息，请参阅 README。
