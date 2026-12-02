@@ -35,15 +35,15 @@ image: /img/news/articles/YYYY-MM-DD-<slug>.webp
 
 ### 类型 B：站内技术博客（`/news/blogs/<slug>`）
 
-- **列表条目**：`news/articles/YYYY-MM-DD-<slug>.{md,en.md[,de.md]}`（`link: /news/blogs/<slug>`，`image: /img/news/blogs/<cover>.webp`）
+- **列表条目**：`news/articles/YYYY-MM-DD-<slug>.{md,en.md[,de.md]}`（`.md` 中设 `link: /news/blogs/<slug>`，`.en.md` 中设 `/en/news/blogs/<slug>`，`.de.md` 中设 `/de/news/blogs/<slug>`；`image: /img/news/blogs/<cover>.webp`）
 - **组件与 MDX**：`src/components/News/Blogs/<slug>/index.jsx` 与 `src/components/News/Blogs/<slug>/mdx/main.{zh-Hans,en,de}.mdx`
-- **元数据**：在 `src/components/News/Blogs/metadata.js` 的 `BLOG_ARTICLES` 中添加 `{ slug, date, title, description }`
+- **元数据**：在 `src/components/News/Blogs/metadata.js` 的 `BLOG_ARTICLES` 中添加 `{ slug, date, title, description }`，其中 `title` 与 `description` 为 `{ "zh-Hans", en, de }` 映射对象（回退顺序：`locale` -> `en` -> `zh-Hans`）
 - **路由页面**：`src/pages/news/blogs/<slug>.jsx`
 - **图片目录**：`static/img/news/blogs/`
 
 ### 类型 C：站内活动专题页（`/news/events/<slug>`）
 
-- **列表条目**：`news/articles/YYYY-MM-DD-<slug>.{md,en.md[,de.md]}`（`link: /news/events/<slug>`，`image: /img/news/events/<event_dir>/<cover>.webp`）
+- **列表条目**：`news/articles/YYYY-MM-DD-<slug>.{md,en.md[,de.md]}`（`.md` 中设 `link: /news/events/<slug>`，`.en.md` 中设 `/en/news/events/<slug>`，`.de.md` 中设 `/de/news/events/<slug>`；`image: /img/news/events/<event_dir>/<cover>.webp`）
 - **组件与 MDX**：`src/components/News/Events/<event_dir>/index.jsx` 与 `src/components/News/Events/<event_dir>/mdx/*.{zh-Hans,en,de}.mdx`
 - **路由页面**：`src/pages/news/events/<slug>.jsx`
 - **图片目录**：`static/img/news/events/<event_dir>/`
@@ -59,7 +59,7 @@ image: /img/news/articles/YYYY-MM-DD-<slug>.webp
 - `title`：取 `frontmatter.title`、首个 `# H1` 或去后缀文件名（`scripts/plugins/news-metadata.js`）。
 - `summary`：提取正文文本并截断至 200 个字符。
 - `date`：取 `frontmatter.date` 或文件名 `YYYY-MM-DD`；按日期倒序展示，未来日期在到达前自动隐藏（`src/pages/news.jsx`、`src/components/Home/NewsShowcase/index.jsx`）。
-- `image`：取 `frontmatter.image` 或正文首张图片（`/img/...` 对应 `static/img/...`，默认 `/img/downloads/ruyi-logo-720.svg`）。
+- `image`：取 `frontmatter.image` 或正文首张图片，Markdown 图片优先于 HTML 图片（`/img/...` 对应 `static/img/...`，默认 `/img/downloads/ruyi-logo-720.svg`）。
 
 ## 4. 封面图规范
 
@@ -71,7 +71,7 @@ image: /img/news/articles/YYYY-MM-DD-<slug>.webp
 ## 5. 本地校验
 
 ```bash
-pnpm exec prettier --check news/articles/<files>.md
+pnpm exec prettier --check "news/articles/*.md"
 pnpm run check:news-images:strict
 pnpm run build
 git status --short

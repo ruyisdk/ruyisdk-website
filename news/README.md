@@ -35,15 +35,15 @@ One to three sentence summary.
 
 ### Type B: Internal Technical Blog (`/news/blogs/<slug>`)
 
-- **Entry**: `news/articles/YYYY-MM-DD-<slug>.{md,en.md[,de.md]}` (`link: /news/blogs/<slug>`, `image: /img/news/blogs/<cover>.webp`)
+- **Entry**: `news/articles/YYYY-MM-DD-<slug>.{md,en.md[,de.md]}` (`link: /news/blogs/<slug>` in `.md`, `/en/news/blogs/<slug>` in `.en.md`, `/de/news/blogs/<slug>` in `.de.md`; `image: /img/news/blogs/<cover>.webp`)
 - **Component & MDX**: `src/components/News/Blogs/<slug>/index.jsx` and `src/components/News/Blogs/<slug>/mdx/main.{zh-Hans,en,de}.mdx`
-- **Metadata**: `{ slug, date, title, description }` in `BLOG_ARTICLES` (`src/components/News/Blogs/metadata.js`)
+- **Metadata**: Register `{ slug, date, title, description }` in `BLOG_ARTICLES` (`src/components/News/Blogs/metadata.js`), where `title` and `description` are `{ "zh-Hans", en, de }` maps (fallback: `locale` -> `en` -> `zh-Hans`).
 - **Route**: `src/pages/news/blogs/<slug>.jsx`
 - **Images**: `static/img/news/blogs/`
 
 ### Type C: Internal Event Page (`/news/events/<slug>`)
 
-- **Entry**: `news/articles/YYYY-MM-DD-<slug>.{md,en.md[,de.md]}` (`link: /news/events/<slug>`, `image: /img/news/events/<event_dir>/<cover>.webp`)
+- **Entry**: `news/articles/YYYY-MM-DD-<slug>.{md,en.md[,de.md]}` (`link: /news/events/<slug>` in `.md`, `/en/news/events/<slug>` in `.en.md`, `/de/news/events/<slug>` in `.de.md`; `image: /img/news/events/<event_dir>/<cover>.webp`)
 - **Component & MDX**: `src/components/News/Events/<event_dir>/index.jsx` and `src/components/News/Events/<event_dir>/mdx/*.{zh-Hans,en,de}.mdx`
 - **Route**: `src/pages/news/events/<slug>.jsx`
 - **Images**: `static/img/news/events/<event_dir>/`
@@ -59,7 +59,7 @@ One to three sentence summary.
 - `title`: `frontmatter.title`, first `# H1`, or filename without `.md` (`scripts/plugins/news-metadata.js`).
 - `summary`: Extracted from body text, truncated at 200 characters.
 - `date`: `frontmatter.date` or filename `YYYY-MM-DD`; sorted newest-first, with future dates hidden until release (`src/pages/news.jsx`, `src/components/Home/NewsShowcase/index.jsx`).
-- `image`: `frontmatter.image` or first body image (`/img/...` maps to `static/img/...`; default `/img/downloads/ruyi-logo-720.svg`).
+- `image`: `frontmatter.image` or first body image, with Markdown syntax taking precedence over HTML (`static/img/...` maps to `/img/...`; default `/img/downloads/ruyi-logo-720.svg`).
 
 ## 4. Cover Images
 
@@ -71,7 +71,7 @@ One to three sentence summary.
 ## 5. Verification
 
 ```bash
-pnpm exec prettier --check news/articles/<files>.md
+pnpm exec prettier --check "news/articles/*.md"
 pnpm run check:news-images:strict
 pnpm run build
 git status --short
