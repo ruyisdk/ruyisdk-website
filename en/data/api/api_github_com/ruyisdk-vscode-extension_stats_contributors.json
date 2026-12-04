@@ -84,24 +84,24 @@
     {
       "total": 77,
       "author": {
-        "login": "sisungo",
-        "id": 95552651,
-        "avatar_url": "https://avatars.githubusercontent.com/u/95552651?v=4",
-        "html_url": "https://github.com/sisungo"
-      }
-    },
-    {
-      "total": 77,
-      "author": {
         "login": "U2FsdGVkX1",
         "id": 11484206,
         "avatar_url": "https://avatars.githubusercontent.com/u/11484206?v=4",
         "html_url": "https://github.com/U2FsdGVkX1"
       }
+    },
+    {
+      "total": 80,
+      "author": {
+        "login": "sisungo",
+        "id": 95552651,
+        "avatar_url": "https://avatars.githubusercontent.com/u/95552651?v=4",
+        "html_url": "https://github.com/sisungo"
+      }
     }
   ],
   "ruyisdk_org_data": {
-    "generatedAt": "2026-11-27T02:03:36.561Z",
+    "generatedAt": "2026-12-02T15:24:57.882Z",
     "source": "https://api.github.com/repos/ruyisdk/ruyisdk-vscode-extension/stats/contributors"
   }
 }

@@ -163,7 +163,7 @@
       }
     },
     {
-      "total": 9,
+      "total": 12,
       "author": {
         "login": "DuoQilai",
         "id": 101803232,
@@ -254,7 +254,7 @@
     }
   ],
   "ruyisdk_org_data": {
-    "generatedAt": "2026-11-27T02:03:36.829Z",
+    "generatedAt": "2026-12-02T15:24:58.274Z",
     "source": "https://api.github.com/repos/ruyisdk/support-matrix/stats/contributors"
   }
 }
