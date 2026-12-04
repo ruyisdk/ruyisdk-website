@@ -531,14 +531,14 @@
   "totals": {
     "contributors": 75,
     "commits": 5419,
-    "pullRequests": 2557,
-    "issues": 88,
-    "stars": 127,
+    "pullRequests": 2573,
+    "issues": 82,
+    "stars": 128,
     "forks": 187,
     "watches": 20
   },
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-02T15:41:46.627Z",
+    "generatedAt": "2026-12-04T10:11:49.241Z",
     "source": "https://ruyisdk.org/contributors"
   }
 }
