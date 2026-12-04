@@ -1,13 +1,13 @@
 {
   "data": {
     "stargazers_count": 6,
-    "forks_count": 32,
+    "forks_count": 33,
     "subscribers_count": 0,
-    "open_issues_count": 7,
-    "prs_count": 140
+    "open_issues_count": 6,
+    "prs_count": 143
   },
   "ruyisdk_org_data": {
-    "generatedAt": "2026-11-27T01:59:16.820Z",
+    "generatedAt": "2026-12-02T15:20:35.086Z",
     "source": "https://api.github.com/repos/ruyisdk/docs"
   }
 }
