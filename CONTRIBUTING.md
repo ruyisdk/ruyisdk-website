@@ -92,6 +92,8 @@ All pull requests go through an automated DCO check in our continuous integratio
 5. Update documentation if necessary.
 6. Submit a pull request to the main repository.
 
+For news and event entries under `news/articles/`, see the [News & Event Contribution Guide](./news/README.md).
+
 ## Development Setup
 
 Please refer to the README for information on setting up your development environment.
