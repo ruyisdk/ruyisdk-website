@@ -136,7 +136,7 @@
       }
     },
     {
-      "total": 529,
+      "total": 532,
       "author": {
         "login": "weilinfox",
         "id": 54651938,
@@ -146,7 +146,7 @@
     }
   ],
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-02T15:24:57.563Z",
+    "generatedAt": "2026-12-09T04:01:53.780Z",
     "source": "https://api.github.com/repos/ruyisdk/ruyisdk-website/stats/contributors"
   }
 }
