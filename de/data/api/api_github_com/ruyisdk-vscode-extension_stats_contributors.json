@@ -91,7 +91,7 @@
       }
     },
     {
-      "total": 80,
+      "total": 82,
       "author": {
         "login": "sisungo",
         "id": 95552651,
@@ -101,7 +101,7 @@
     }
   ],
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-04T09:50:35.881Z",
+    "generatedAt": "2026-12-09T04:01:54.087Z",
     "source": "https://api.github.com/repos/ruyisdk/ruyisdk-vscode-extension/stats/contributors"
   }
 }

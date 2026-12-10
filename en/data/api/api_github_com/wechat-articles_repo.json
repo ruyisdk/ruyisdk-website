@@ -1,13 +1,13 @@
 {
   "data": {
     "stargazers_count": 2,
-    "forks_count": 19,
+    "forks_count": 18,
     "subscribers_count": 1,
     "open_issues_count": 0,
     "prs_count": 432
   },
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-04T09:50:29.182Z",
+    "generatedAt": "2026-12-09T03:57:33.656Z",
     "source": "https://api.github.com/repos/ruyisdk/wechat-articles"
   }
 }

@@ -73,21 +73,12 @@
       }
     },
     {
-      "total": 13,
+      "total": 14,
       "author": {
         "login": "mengzhuo",
         "id": 885662,
         "avatar_url": "https://avatars.githubusercontent.com/u/885662?v=4",
         "html_url": "https://github.com/mengzhuo"
-      }
-    },
-    {
-      "total": 14,
-      "author": {
-        "login": "RealFYang",
-        "id": 70937056,
-        "avatar_url": "https://avatars.githubusercontent.com/u/70937056?v=4",
-        "html_url": "https://github.com/RealFYang"
       }
     },
     {
@@ -100,7 +91,16 @@
       }
     },
     {
-      "total": 16,
+      "total": 15,
+      "author": {
+        "login": "RealFYang",
+        "id": 70937056,
+        "avatar_url": "https://avatars.githubusercontent.com/u/70937056?v=4",
+        "html_url": "https://github.com/RealFYang"
+      }
+    },
+    {
+      "total": 17,
       "author": {
         "login": "joy2myself",
         "id": 43837589,
@@ -118,7 +118,7 @@
       }
     },
     {
-      "total": 29,
+      "total": 30,
       "author": {
         "login": "pzhlkj6612",
         "id": 29089388,
@@ -136,7 +136,7 @@
       }
     },
     {
-      "total": 34,
+      "total": 35,
       "author": {
         "login": "qjivy",
         "id": 24410810,
@@ -145,7 +145,7 @@
       }
     },
     {
-      "total": 48,
+      "total": 49,
       "author": {
         "login": "imkiva",
         "id": 9902643,
@@ -154,7 +154,7 @@
       }
     },
     {
-      "total": 76,
+      "total": 77,
       "author": {
         "login": "pz9115",
         "id": 43362020,
@@ -163,7 +163,7 @@
       }
     },
     {
-      "total": 82,
+      "total": 83,
       "author": {
         "login": "xen0n",
         "id": 1175567,
@@ -172,7 +172,7 @@
       }
     },
     {
-      "total": 290,
+      "total": 292,
       "author": {
         "login": "xijing21",
         "id": 84754181,
@@ -182,7 +182,7 @@
     }
   ],
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-02T15:24:57.200Z",
+    "generatedAt": "2026-12-09T03:57:38.872Z",
     "source": "https://api.github.com/repos/ruyisdk/wechat-articles/stats/contributors"
   }
 }
