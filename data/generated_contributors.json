@@ -7,21 +7,21 @@
       "name": "xen0n",
       "avatarUrl": "https://avatars.githubusercontent.com/u/1175567?v=4",
       "github": "https://github.com/xen0n",
-      "contributions": 2522
+      "contributions": 2530
     },
     {
       "id": 54651938,
       "name": "weilinfox",
       "avatarUrl": "https://avatars.githubusercontent.com/u/54651938?v=4",
       "github": "https://github.com/weilinfox",
-      "contributions": 818
+      "contributions": 820
     },
     {
       "id": 84754181,
       "name": "xijing21",
       "avatarUrl": "https://avatars.githubusercontent.com/u/84754181?v=4",
       "github": "https://github.com/xijing21",
-      "contributions": 365
+      "contributions": 366
     },
     {
       "id": 29089388,
@@ -56,7 +56,7 @@
       "name": "sisungo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/95552651?v=4",
       "github": "https://github.com/sisungo",
-      "contributions": 84
+      "contributions": 88
     },
     {
       "id": 43362020,
@@ -530,15 +530,15 @@
   ],
   "totals": {
     "contributors": 75,
-    "commits": 5512,
-    "pullRequests": 2581,
-    "issues": 85,
+    "commits": 5527,
+    "pullRequests": 2586,
+    "issues": 86,
     "stars": 128,
     "forks": 186,
     "watches": 20
   },
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-09T04:18:42.372Z",
+    "generatedAt": "2026-12-11T09:50:45.685Z",
     "source": "https://ruyisdk.org/contributors"
   }
 }
