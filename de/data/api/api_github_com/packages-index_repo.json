@@ -3,11 +3,11 @@
     "stargazers_count": 3,
     "forks_count": 18,
     "subscribers_count": 1,
-    "open_issues_count": 12,
-    "prs_count": 211
+    "open_issues_count": 11,
+    "prs_count": 210
   },
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-11T09:29:33.002Z",
+    "generatedAt": "2026-12-09T03:57:30.786Z",
     "source": "https://api.github.com/repos/ruyisdk/packages-index"
   }
 }

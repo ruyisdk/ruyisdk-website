@@ -1,70 +1,70 @@
 {
-  "last_updated": "2026-12-11T00:59:33.405003Z",
+  "last_updated": "2026-12-08T17:59:47.713450Z",
   "downloads": {
-    "total": 89963
+    "total": 89053
   },
   "pm_downloads": {
-    "total": 154967
+    "total": 153765
   },
   "other_categories_downloads": {
     "3rdparty": {
-      "total": 33598
+      "total": 33457
     },
     "humans": {
-      "total": 149020
+      "total": 146340
     },
     "ide": {
-      "total": 4740
+      "total": 4686
     }
   },
   "downloads_by_categories_v1": {
     "pkg": {
-      "total": 89963
+      "total": 89053
     },
     "pm:github": {
       "total": 6606
     },
     "pm:mirror": {
-      "total": 136080
+      "total": 134925
     },
     "pm:pypi": {
-      "total": 12281
+      "total": 12234
     },
     "3rdparty": {
-      "total": 33598
+      "total": 33457
     },
     "humans": {
-      "total": 149020
+      "total": 146340
     },
     "ide:eclipse:mirror": {
-      "total": 2655
+      "total": 2644
     },
     "ide:plugin:eclipse:mirror": {
-      "total": 781
+      "total": 768
     },
     "ide:plugin:eclipse:github": {
       "total": 156
     },
     "ide:plugin:vscode:mirror": {
-      "total": 1022
+      "total": 992
     },
     "ide:plugin:vscode:github": {
       "total": 126
     }
   },
   "installs": {
-    "total": 54208
+    "total": 53360
   },
   "top_packages": {},
   "top_commands": {
     "ruyi update": {
-      "total": 57241
+      "total": 56405
     },
     "ruyi admin format-manifest": {
-      "total": 20741
+      "total": 20739
     },
     "ruyi list": {
-      "total": 17599
+      "total": 17598
     },
     "ruyi": {
       "total": 16645
@@ -76,10 +76,10 @@
       "total": 5143
     },
     "ruyi telemetry status": {
-      "total": 4026
+      "total": 4024
     },
     "ruyi telemetry consent": {
-      "total": 3822
+      "total": 3820
     },
     "ruyi list profiles": {
       "total": 2965
@@ -516,7 +516,7 @@
     }
   ],
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-11T09:50:48.556Z",
+    "generatedAt": "2026-12-09T04:18:45.660Z",
     "source": "https://api.ruyisdk.cn/fe/dashboard"
   }
 }
