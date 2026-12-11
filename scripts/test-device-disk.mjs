@@ -1,6 +1,6 @@
 import { diskCommand, desktopDisks } from '../src/lib/device/disk.js';
 import { provision } from '../src/lib/device/provision.js';
-import { ProvisionRuntime } from '../src/lib/device/runtime.js';
+import { ProvisionRuntime } from '../tools/device-runtime/device/runtime.js';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
@@ -236,11 +236,12 @@ for (const graphical of [true, false]) {
             delete globalThis.Worker;
             delete globalThis.location;
           });
-          const active = new ProvisionRuntime(
-            '/',
-            assert.fail,
-            controller.signal,
-          );
+          const active = new ProvisionRuntime({
+            base: '/',
+            api: '/data/api/api_packages_index/',
+            log: assert.fail,
+            signal: controller.signal,
+          });
           subtest.mock.method(capability, 'writeAndVerify', () => {
             const readback = readbacks[writesStarted++];
             if (writesStarted === readbacks.length) entered.resolve();

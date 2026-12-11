@@ -1,7 +1,7 @@
+import { FastbootSession } from '../../../tools/device-runtime/device/fastboot';
+import { ProvisionRuntime } from '../../../tools/device-runtime/device/runtime';
 import { desktopDisks } from '../../lib/device/disk';
-import { FastbootSession } from '../../lib/device/fastboot';
 import { provision } from '../../lib/device/provision';
-import { ProvisionRuntime } from '../../lib/device/runtime';
 import Button from '../common/Button';
 import ImagerPanel from './ImagerPanel';
 import styles from './device.module.css';
@@ -150,7 +150,13 @@ export default function ProvisionWorkspace({ graphical = false }) {
       });
     };
     const usb = new FastbootSession(update, output, signal, trace);
-    const runtime = new ProvisionRuntime(base, output, signal, trace);
+    const runtime = new ProvisionRuntime({
+      base,
+      api: `${base}data/api/api_packages_index/`,
+      log: output,
+      signal,
+      trace,
+    });
     session.current = { usb, runtime, signal, writing: false, trace };
     setTraceText('');
     setCopyStatus(null);

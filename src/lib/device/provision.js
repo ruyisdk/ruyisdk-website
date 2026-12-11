@@ -1,5 +1,5 @@
+import { packageFastboot } from '../../../tools/device-runtime/device/spacemit.js';
 import { desktopDisks, diskCommand } from './disk.js';
-import { packageFastboot } from './spacemit.js';
 import { prepareImages } from './storage.js';
 
 const indexTimeoutMs = 15_000;
