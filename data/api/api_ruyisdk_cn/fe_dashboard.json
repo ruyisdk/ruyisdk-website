@@ -1,73 +1,73 @@
 {
-  "last_updated": "2026-12-11T00:59:33.405003Z",
+  "last_updated": "2026-12-17T14:59:47.304396Z",
   "downloads": {
-    "total": 89963
+    "total": 92230
   },
   "pm_downloads": {
-    "total": 154967
+    "total": 160275
   },
   "other_categories_downloads": {
     "3rdparty": {
-      "total": 33598
+      "total": 34289
     },
     "humans": {
-      "total": 149020
+      "total": 155798
     },
     "ide": {
-      "total": 4740
+      "total": 5121
     }
   },
   "downloads_by_categories_v1": {
     "pkg": {
-      "total": 89963
+      "total": 92230
     },
     "pm:github": {
       "total": 6606
     },
     "pm:mirror": {
-      "total": 136080
+      "total": 141182
     },
     "pm:pypi": {
-      "total": 12281
+      "total": 12487
     },
     "3rdparty": {
-      "total": 33598
+      "total": 34289
     },
     "humans": {
-      "total": 149020
+      "total": 155798
     },
     "ide:eclipse:mirror": {
-      "total": 2655
+      "total": 3001
     },
     "ide:plugin:eclipse:mirror": {
-      "total": 781
+      "total": 786
     },
     "ide:plugin:eclipse:github": {
       "total": 156
     },
     "ide:plugin:vscode:mirror": {
-      "total": 1022
+      "total": 1052
     },
     "ide:plugin:vscode:github": {
       "total": 126
     }
   },
   "installs": {
-    "total": 54208
+    "total": 56382
   },
   "top_packages": {},
   "top_commands": {
     "ruyi update": {
-      "total": 57241
+      "total": 59393
     },
     "ruyi admin format-manifest": {
-      "total": 20741
+      "total": 20746
     },
     "ruyi list": {
-      "total": 17599
+      "total": 17601
     },
     "ruyi": {
-      "total": 16645
+      "total": 16647
     },
     "ruyi news list": {
       "total": 7108
@@ -76,16 +76,16 @@
       "total": 5143
     },
     "ruyi telemetry status": {
-      "total": 4026
+      "total": 4027
     },
     "ruyi telemetry consent": {
-      "total": 3822
+      "total": 3823
     },
     "ruyi list profiles": {
       "total": 2965
     },
     "ruyi install": {
-      "total": 2915
+      "total": 2919
     }
   },
   "github_org_stats": [
@@ -516,7 +516,7 @@
     }
   ],
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-11T09:50:48.556Z",
+    "generatedAt": "2026-12-17T22:57:59.080Z",
     "source": "https://api.ruyisdk.cn/fe/dashboard"
   }
 }
