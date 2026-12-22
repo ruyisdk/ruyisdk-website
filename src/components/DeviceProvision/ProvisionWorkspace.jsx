@@ -162,6 +162,9 @@ export default function ProvisionWorkspace({ graphical = false }) {
     setCopyStatus(null);
     followTrace.current = true;
     trace('ruyi device provision');
+    const envSummary = `ua=${navigator.userAgent} | usb=${Boolean(navigator.usb)} | dirPicker=${Boolean(window.showDirectoryPicker)} | filePicker=${Boolean(window.showOpenFilePicker)} | opfs=${Boolean(navigator.storage?.getDirectory)}`;
+    trace(`[DBG] Env: ${envSummary}`);
+    globalThis.console?.log?.(`[provision] Env: ${envSummary}`);
     setLines(graphical ? [] : ['$ ruyi device provision']);
     setPreparing(false);
     setPackageOptions(null);
@@ -382,8 +385,10 @@ export default function ProvisionWorkspace({ graphical = false }) {
     }
   }
   const report = (error, message) => {
+    const detail = `${error?.name ?? 'Error'}: ${error?.message ?? String(error)}`;
+    globalThis.console?.log?.(`[provision] ${message} ${detail}`, error);
+    session.current?.trace(`[DBG] ${message} ${detail}`);
     if (error.name !== 'AbortError' && error.name !== 'NotFoundError') {
-      session.current?.trace(`${message} ${error}`);
       setIssue(`${message} ${error.message ?? String(error)}`);
     }
   };
@@ -407,6 +412,12 @@ export default function ProvisionWorkspace({ graphical = false }) {
     settle(file);
   }
   async function selectImage() {
+    globalThis.console?.log?.(
+      `[provision] selectImage: expected=${expectedFile} ext=${extension ?? 'none'} picker=${Boolean(window.showOpenFilePicker)}`,
+    );
+    session.current?.trace(
+      `[DBG] selectImage: expected=${expectedFile} ext=${extension ?? 'none'} picker=${Boolean(window.showOpenFilePicker)}`,
+    );
     if (!window.showOpenFilePicker || !extension) {
       filePicker.current?.click();
       return;
@@ -425,6 +436,9 @@ export default function ProvisionWorkspace({ graphical = false }) {
         ],
       });
       const file = await handle.getFile();
+      const pickedInfo = `selectImage picked: name=${file.name} size=${file.size} type=${file.type || 'none'}`;
+      globalThis.console?.log?.(`[provision] ${pickedInfo}`);
+      session.current?.trace(`[DBG] ${pickedInfo}`);
       if (pending.current === request) acceptImage(file);
     } catch (error) {
       if (pending.current === request)
@@ -440,11 +454,19 @@ export default function ProvisionWorkspace({ graphical = false }) {
   async function selectDirectory() {
     if (pickingDirectory) return;
     setPickingDirectory(true);
+    globalThis.console?.log?.('[provision] selectDirectory: start');
+    session.current?.trace('[DBG] selectDirectory: start');
     try {
       const selected = await window.showDirectoryPicker({
         mode: 'readwrite',
         id: 'ruyi-images',
       });
+      globalThis.console?.log?.(
+        `[provision] selectDirectory picked: name=${selected.name} kind=${selected.kind}`,
+      );
+      session.current?.trace(
+        `[DBG] selectDirectory picked: name=${selected.name} kind=${selected.kind}`,
+      );
       directory.current = selected;
       setDirectoryName(selected.name);
       setIssue('');
@@ -464,6 +486,9 @@ export default function ProvisionWorkspace({ graphical = false }) {
   async function connect() {
     const usb = session.current?.usb;
     if (!usb) return;
+    const connectInfo = `connect: click (acceptSelection=${usb.acceptSelection}, selecting=${usb.selecting})`;
+    globalThis.console?.log?.(`[provision] ${connectInfo}`);
+    session.current?.trace(`[DBG] ${connectInfo}`);
     try {
       await usb.select();
       setIssue('');
@@ -814,6 +839,11 @@ export default function ProvisionWorkspace({ graphical = false }) {
                 onChange={(event) => {
                   const file = event.target.files?.[0];
                   event.target.value = '';
+                  if (file) {
+                    const pickedInfo = `selectImage(input) picked: name=${file.name} size=${file.size} type=${file.type || 'none'}`;
+                    globalThis.console?.log?.(`[provision] ${pickedInfo}`);
+                    session.current?.trace(`[DBG] ${pickedInfo}`);
+                  }
                   acceptImage(file);
                 }}
               />

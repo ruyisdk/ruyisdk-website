@@ -109,7 +109,7 @@ async function saveDownload(stream, archives, spec, signal, progress) {
 
 export async function prepareImages(
   pkg,
-  { root, runtime, log, progress, localFile, signal },
+  { root, runtime, log, trace, progress, localFile, signal },
 ) {
   const base = await directory(root, ['RuyiImages', pkg.package, pkg.version]);
   const archives = await directory(base, ['downloads']),
@@ -123,14 +123,39 @@ export async function prepareImages(
     signal.throwIfAborted();
     const spec = pkg.data.distfiles.find((item) => item.name === name);
     if (!spec?.checksums?.sha256) throw Error(`No SHA-256 for ${name}`);
-    const verified = async (file) => {
-      if (file?.size !== spec.size) return false;
-      progress({ name, phase: 'SHA-256', bytes: 0, total: spec.size });
+    const debugLog = (message, extra) => {
+      globalThis.console?.log?.(`[storage] ${message}`, ...(extra === undefined ? [] : [extra]));
+      trace?.(`[DBG] ${message}`);
+    };
+    const verified = async (file, source = 'unknown') => {
+      if (!file) {
+        debugLog(`verify(${source}): file is null`);
+        return false;
+      }
+      debugLog(
+        `verify(${source}) start: ${name} size=${file.size} expected=${spec.size} type=${file.type || 'none'} lastModified=${file.lastModified}`,
+      );
+      if (file.size !== spec.size) {
+        debugLog(`verify(${source}): size mismatch (${file.size} !== ${spec.size})`);
+        return false;
+      }
+      const started = Date.now();
+      progress({ name, phase: 'SHA-256', percent: 0 });
       try {
-        return (
-          (await runtime.run({ kind: 'hash', file })) === spec.checksums.sha256
+        const digest = await runtime.run(
+          { kind: 'hash', file, debug: true },
+          undefined,
+          (percent) => progress({ name, phase: 'SHA-256', percent }),
         );
+        const matched = digest === spec.checksums.sha256;
+        debugLog(
+          `verify(${source}) done: ${name} matched=${matched} dur=${Date.now() - started}ms got=${String(digest).slice(0, 12)}...`,
+        );
+        return matched;
       } catch (error) {
+        debugLog(
+          `verify(${source}) ERROR: ${name} dur=${Date.now() - started}ms err=${error?.name ?? 'Error'}: ${error?.message ?? error}`,
+        );
         signal.throwIfAborted();
         throw Error(
           `Cannot verify SHA-256 for ${name}: ${error.message || error}`,
@@ -138,7 +163,7 @@ export async function prepareImages(
       }
     };
     let file = await existing(archives, name);
-    if (await verified(file)) {
+    if (await verified(file, 'cache')) {
       log(`Using cached file: ${name}`);
     } else {
       if (file) log(`Cached file failed size or SHA-256 check: ${name}`);
@@ -184,7 +209,7 @@ export async function prepareImages(
             `Cannot read saved file ${name}: ${error.message || error}`,
           );
         }
-        if (!(await verified(candidate))) {
+        if (!(await verified(candidate, 'download'))) {
           log(`${sourceLabel}: SHA-256 or size mismatch in saved file`);
           continue;
         }
@@ -193,17 +218,26 @@ export async function prepareImages(
       }
       if (!file) {
         progress(null);
+        debugLog(`localFile prompt: ${name}`);
         const local = await localFile(spec, urls);
+        debugLog(
+          `localFile picked: name=${local?.name} size=${local?.size} type=${local?.type || 'none'}`,
+        );
         if (local.size !== spec.size)
           throw Error(`Incorrect file size for ${name}`);
-        if (!(await verified(local))) throw Error(`SHA-256 mismatch: ${name}`);
+        if (!(await verified(local, 'local'))) throw Error(`SHA-256 mismatch: ${name}`);
         signal.throwIfAborted();
+        const copyStart = Date.now();
+        debugLog(`copy local -> cache start: ${name} (${local.size}B)`);
         try {
           const handle = await archives.getFileHandle(name, { create: true });
-          await local
-            .stream()
-            .pipeTo(await handle.createWritable(), { signal });
+          const writable = await handle.createWritable();
+          await local.stream().pipeTo(writable, { signal });
+          debugLog(`copy local -> cache done: ${name} dur=${Date.now() - copyStart}ms`);
         } catch (error) {
+          debugLog(
+            `copy local -> cache ERROR: ${name} dur=${Date.now() - copyStart}ms err=${error?.name ?? 'Error'}: ${error?.message ?? error}`,
+          );
           signal.throwIfAborted();
           throw Error(`Cannot save ${name}: ${error.message || error}`);
         }
@@ -211,6 +245,8 @@ export async function prepareImages(
       }
     }
     log(`SHA-256 ✓ ${name}`);
+    const extractStart = Date.now();
+    debugLog(`extract start: ${name} wanted=[${wanted.join(',')}]`);
     const extracting = (percent) =>
       progress({ name, phase: 'Extract', percent });
     extracting(0);
@@ -222,9 +258,13 @@ export async function prepareImages(
         name,
         wanted,
         strip: spec.strip_components ?? 1,
+        debug: true,
       },
       undefined,
       extracting,
+    );
+    debugLog(
+      `extract done: ${name} dur=${Date.now() - extractStart}ms found=[${found.join(',')}]`,
     );
     for (const path of found) {
       if (files.has(path)) throw Error(`Duplicate package image: ${path}`);

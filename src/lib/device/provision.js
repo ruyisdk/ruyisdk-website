@@ -169,6 +169,17 @@ export async function provision({ runtime, usb, ui, signal, locale }) {
         '此浏览器不支持设备刷写，请使用桌面 Chrome 或 Edge。',
         'Device flashing requires desktop Chrome or Edge.',
       );
+    if (issue) {
+      globalThis.console?.log?.(
+        `[provision] inspect blocked: ${issue}`,
+        {
+          showDirectoryPicker: Boolean(window.showDirectoryPicker),
+          usb: Boolean(navigator.usb),
+          strategies: packages.map((pkg) => pkg.data.provisionable.strategy),
+        },
+      );
+      ui.trace?.(`[DBG] inspect blocked: ${issue}`);
+    }
     return { packages, issue };
   };
   let selected;
@@ -239,6 +250,7 @@ export async function provision({ runtime, usb, ui, signal, locale }) {
         ui.trace?.(line);
         log(line);
       },
+      trace: ui.trace,
       localFile: ui.localFile,
       progress: ui.progress,
     });
