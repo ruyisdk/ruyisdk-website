@@ -64,7 +64,7 @@
       }
     },
     {
-      "total": 112,
+      "total": 113,
       "author": {
         "login": "weilinfox",
         "id": 54651938,
@@ -73,7 +73,7 @@
       }
     },
     {
-      "total": 358,
+      "total": 368,
       "author": {
         "login": "xen0n",
         "id": 1175567,
@@ -83,7 +83,7 @@
     }
   ],
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-11T09:29:39.083Z",
+    "generatedAt": "2026-12-22T23:37:03.432Z",
     "source": "https://api.github.com/repos/ruyisdk/packages-index/stats/contributors"
   }
 }
