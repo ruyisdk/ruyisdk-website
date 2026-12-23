@@ -168,6 +168,7 @@ export default function ProvisionWorkspace({ graphical = false }) {
       signal,
       trace,
     });
+    if (debugRef.current) runtime.setDebug(true);
     session.current = {
       usb,
       runtime,
@@ -504,13 +505,11 @@ export default function ProvisionWorkspace({ graphical = false }) {
     debugRef.current = next;
     setDebugEnabled(next);
     if (session.current?.usb) session.current.usb.debugEnabled = next;
+    session.current?.runtime?.setDebug(next);
     if (next) {
       const envSummary = `ua=${navigator.userAgent} | usb=${Boolean(navigator.usb)} | dirPicker=${Boolean(window.showDirectoryPicker)} | filePicker=${Boolean(window.showOpenFilePicker)} | opfs=${Boolean(navigator.storage?.getDirectory)} | wakeLock=${Boolean(navigator.wakeLock?.request)}`;
       session.current?.debugTrace('Debug logging enabled');
       session.current?.debugTrace(`Env: ${envSummary}`);
-    } else {
-      session.current?.trace('[DBG] Debug logging disabled');
-      globalThis.console?.log?.('[provision] Debug logging disabled');
     }
   }
   const report = (error, message) => {
