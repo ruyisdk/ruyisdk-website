@@ -10,7 +10,7 @@
       }
     },
     {
-      "total": 245,
+      "total": 252,
       "author": {
         "login": "xen0n",
         "id": 1175567,
@@ -20,7 +20,7 @@
     }
   ],
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-11T09:33:55.605Z",
+    "generatedAt": "2026-12-22T23:37:03.728Z",
     "source": "https://api.github.com/repos/ruyisdk/ruyi-backend/stats/contributors"
   }
 }
