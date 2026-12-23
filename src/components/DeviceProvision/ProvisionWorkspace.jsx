@@ -168,7 +168,7 @@ export default function ProvisionWorkspace({ graphical = false }) {
       signal,
       trace,
     });
-    if (debugRef.current) runtime.setDebug(true);
+    runtime.setDebug(debugRef.current);
     session.current = {
       usb,
       runtime,

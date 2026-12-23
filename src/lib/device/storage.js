@@ -113,6 +113,7 @@ export async function prepareImages(
 ) {
   const isDebug = () =>
     typeof debug === 'function' ? Boolean(debug()) : Boolean(debug);
+  if (debug !== undefined) runtime.setDebug?.(isDebug());
   const base = await directory(root, ['RuyiImages', pkg.package, pkg.version]);
   const archives = await directory(base, ['downloads']),
     extracted = await directory(base, ['images']);
@@ -146,7 +147,7 @@ export async function prepareImages(
       progress({ name, phase: 'SHA-256', percent: 0 });
       try {
         const digest = await runtime.run(
-          { kind: 'hash', file, debug: isDebug() },
+          { kind: 'hash', file },
           undefined,
           (percent) => progress({ name, phase: 'SHA-256', percent }),
         );
@@ -261,7 +262,6 @@ export async function prepareImages(
         name,
         wanted,
         strip: spec.strip_components ?? 1,
-        debug: isDebug(),
       },
       undefined,
       extracting,
