@@ -73,6 +73,8 @@ export default function ProvisionWorkspace({ graphical = false }) {
   const [panelStatus, setPanelStatus] = useState({});
   const [traceText, setTraceText] = useState('');
   const [traceOpen, setTraceOpen] = useState(false);
+  const [debugEnabled, setDebugEnabled] = useState(false);
+  const debugRef = useRef(false);
   const [copyStatus, setCopyStatus] = useState(null);
   const traceView = useRef(null),
     followTrace = useRef(true);
@@ -149,7 +151,16 @@ export default function ProvisionWorkspace({ graphical = false }) {
         return `[Earlier log entries omitted]\n${all.slice(start + 1)}`;
       });
     };
+    const debugTrace = (message, extra) => {
+      if (!debugRef.current) return;
+      globalThis.console?.log?.(
+        `[provision] ${message}`,
+        ...(extra === undefined ? [] : [extra]),
+      );
+      trace(`[DBG] ${message}`);
+    };
     const usb = new FastbootSession(update, output, signal, trace);
+    usb.debugEnabled = debugRef.current;
     const runtime = new ProvisionRuntime({
       base,
       api: `${base}data/api/api_packages_index/`,
@@ -157,14 +168,20 @@ export default function ProvisionWorkspace({ graphical = false }) {
       signal,
       trace,
     });
-    session.current = { usb, runtime, signal, writing: false, trace };
+    session.current = {
+      usb,
+      runtime,
+      signal,
+      writing: false,
+      trace,
+      debugTrace,
+    };
     setTraceText('');
     setCopyStatus(null);
     followTrace.current = true;
     trace('ruyi device provision');
     const envSummary = `ua=${navigator.userAgent} | usb=${Boolean(navigator.usb)} | dirPicker=${Boolean(window.showDirectoryPicker)} | filePicker=${Boolean(window.showOpenFilePicker)} | opfs=${Boolean(navigator.storage?.getDirectory)} | wakeLock=${Boolean(navigator.wakeLock?.request)}`;
-    trace(`[DBG] Env: ${envSummary}`);
-    globalThis.console?.log?.(`[provision] Env: ${envSummary}`);
+    debugTrace(`Env: ${envSummary}`);
     let keepAwake = false;
     let wakeLock = null;
     let wakeLockPending = false;
@@ -207,14 +224,12 @@ export default function ProvisionWorkspace({ graphical = false }) {
         }
         const acquiredAt = Date.now();
         wakeLock = sentinel;
-        trace('[DBG] WakeLock: acquired');
-        globalThis.console?.log?.('[provision] WakeLock: acquired');
+        debugTrace('WakeLock: acquired');
         sentinel.addEventListener(
           'release',
           () => {
             if (wakeLock === sentinel) wakeLock = null;
-            trace('[DBG] WakeLock: released');
-            globalThis.console?.log?.('[provision] WakeLock: released');
+            debugTrace('WakeLock: released');
             if (
               !keepAwake ||
               signal.aborted ||
@@ -235,8 +250,7 @@ export default function ProvisionWorkspace({ graphical = false }) {
         );
       } catch (error) {
         const detail = `${error?.name ?? 'Error'}: ${error?.message ?? String(error)}`;
-        trace(`[DBG] WakeLock: failed (${detail})`);
-        globalThis.console?.log?.(`[provision] WakeLock: failed (${detail})`);
+        debugTrace(`WakeLock: failed (${detail})`);
       } finally {
         wakeLockPending = false;
         if (wakeLockRetry) {
@@ -286,6 +300,7 @@ export default function ProvisionWorkspace({ graphical = false }) {
       diskRequired: setDiskRequired,
       log: output,
       trace,
+      debug: () => debugRef.current,
       confirm: async (title) => {
         if (graphical) {
           const accepted = await wait('confirm', title);
@@ -484,10 +499,23 @@ export default function ProvisionWorkspace({ graphical = false }) {
       setCopyStatus('manual');
     }
   }
+  function toggleDebugLog() {
+    const next = !debugRef.current;
+    debugRef.current = next;
+    setDebugEnabled(next);
+    if (session.current?.usb) session.current.usb.debugEnabled = next;
+    if (next) {
+      const envSummary = `ua=${navigator.userAgent} | usb=${Boolean(navigator.usb)} | dirPicker=${Boolean(window.showDirectoryPicker)} | filePicker=${Boolean(window.showOpenFilePicker)} | opfs=${Boolean(navigator.storage?.getDirectory)} | wakeLock=${Boolean(navigator.wakeLock?.request)}`;
+      session.current?.debugTrace('Debug logging enabled');
+      session.current?.debugTrace(`Env: ${envSummary}`);
+    } else {
+      session.current?.trace('[DBG] Debug logging disabled');
+      globalThis.console?.log?.('[provision] Debug logging disabled');
+    }
+  }
   const report = (error, message) => {
     const detail = `${error?.name ?? 'Error'}: ${error?.message ?? String(error)}`;
-    globalThis.console?.log?.(`[provision] ${message} ${detail}`, error);
-    session.current?.trace(`[DBG] ${message} ${detail}`);
+    session.current?.debugTrace(`${message} ${detail}`, error);
     if (error.name !== 'AbortError' && error.name !== 'NotFoundError') {
       setIssue(`${message} ${error.message ?? String(error)}`);
     }
@@ -512,11 +540,8 @@ export default function ProvisionWorkspace({ graphical = false }) {
     settle(file);
   }
   async function selectImage() {
-    globalThis.console?.log?.(
-      `[provision] selectImage: expected=${expectedFile} ext=${extension ?? 'none'} picker=${Boolean(window.showOpenFilePicker)}`,
-    );
-    session.current?.trace(
-      `[DBG] selectImage: expected=${expectedFile} ext=${extension ?? 'none'} picker=${Boolean(window.showOpenFilePicker)}`,
+    session.current?.debugTrace(
+      `selectImage: expected=${expectedFile} ext=${extension ?? 'none'} picker=${Boolean(window.showOpenFilePicker)}`,
     );
     if (!window.showOpenFilePicker || !extension) {
       filePicker.current?.click();
@@ -536,9 +561,9 @@ export default function ProvisionWorkspace({ graphical = false }) {
         ],
       });
       const file = await handle.getFile();
-      const pickedInfo = `selectImage picked: name=${file.name} size=${file.size} type=${file.type || 'none'}`;
-      globalThis.console?.log?.(`[provision] ${pickedInfo}`);
-      session.current?.trace(`[DBG] ${pickedInfo}`);
+      session.current?.debugTrace(
+        `selectImage picked: name=${file.name} size=${file.size} type=${file.type || 'none'}`,
+      );
       if (pending.current === request) acceptImage(file);
     } catch (error) {
       if (pending.current === request)
@@ -554,18 +579,14 @@ export default function ProvisionWorkspace({ graphical = false }) {
   async function selectDirectory() {
     if (pickingDirectory) return;
     setPickingDirectory(true);
-    globalThis.console?.log?.('[provision] selectDirectory: start');
-    session.current?.trace('[DBG] selectDirectory: start');
+    session.current?.debugTrace('selectDirectory: start');
     try {
       const selected = await window.showDirectoryPicker({
         mode: 'readwrite',
         id: 'ruyi-images',
       });
-      globalThis.console?.log?.(
-        `[provision] selectDirectory picked: name=${selected.name} kind=${selected.kind}`,
-      );
-      session.current?.trace(
-        `[DBG] selectDirectory picked: name=${selected.name} kind=${selected.kind}`,
+      session.current?.debugTrace(
+        `selectDirectory picked: name=${selected.name} kind=${selected.kind}`,
       );
       directory.current = selected;
       setDirectoryName(selected.name);
@@ -586,9 +607,9 @@ export default function ProvisionWorkspace({ graphical = false }) {
   async function connect() {
     const usb = session.current?.usb;
     if (!usb) return;
-    const connectInfo = `connect: click (acceptSelection=${usb.acceptSelection}, selecting=${usb.selecting})`;
-    globalThis.console?.log?.(`[provision] ${connectInfo}`);
-    session.current?.trace(`[DBG] ${connectInfo}`);
+    session.current?.debugTrace(
+      `connect: click (acceptSelection=${usb.acceptSelection}, selecting=${usb.selecting})`,
+    );
     try {
       await usb.select();
       setIssue('');
@@ -940,9 +961,9 @@ export default function ProvisionWorkspace({ graphical = false }) {
                   const file = event.target.files?.[0];
                   event.target.value = '';
                   if (file) {
-                    const pickedInfo = `selectImage(input) picked: name=${file.name} size=${file.size} type=${file.type || 'none'}`;
-                    globalThis.console?.log?.(`[provision] ${pickedInfo}`);
-                    session.current?.trace(`[DBG] ${pickedInfo}`);
+                    session.current?.debugTrace(
+                      `selectImage(input) picked: name=${file.name} size=${file.size} type=${file.type || 'none'}`,
+                    );
                   }
                   acceptImage(file);
                 }}
@@ -978,6 +999,23 @@ export default function ProvisionWorkspace({ graphical = false }) {
                       message: '复制日志',
                     })}
                   </Button>
+                  {graphical && (
+                    <Button
+                      variant={debugEnabled ? 'primary' : 'secondary'}
+                      size="sm"
+                      onClick={toggleDebugLog}
+                    >
+                      {debugEnabled
+                        ? translate({
+                            id: 'tryruyi.device.disableDebugLog',
+                            message: '关闭调试',
+                          })
+                        : translate({
+                            id: 'tryruyi.device.enableDebugLog',
+                            message: '开启调试',
+                          })}
+                    </Button>
+                  )}
                   <span role="status">
                     {copyStatus === 'copied' &&
                       translate({
