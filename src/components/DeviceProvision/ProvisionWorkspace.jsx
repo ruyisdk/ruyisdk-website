@@ -162,9 +162,103 @@ export default function ProvisionWorkspace({ graphical = false }) {
     setCopyStatus(null);
     followTrace.current = true;
     trace('ruyi device provision');
-    const envSummary = `ua=${navigator.userAgent} | usb=${Boolean(navigator.usb)} | dirPicker=${Boolean(window.showDirectoryPicker)} | filePicker=${Boolean(window.showOpenFilePicker)} | opfs=${Boolean(navigator.storage?.getDirectory)}`;
+    const envSummary = `ua=${navigator.userAgent} | usb=${Boolean(navigator.usb)} | dirPicker=${Boolean(window.showDirectoryPicker)} | filePicker=${Boolean(window.showOpenFilePicker)} | opfs=${Boolean(navigator.storage?.getDirectory)} | wakeLock=${Boolean(navigator.wakeLock?.request)}`;
     trace(`[DBG] Env: ${envSummary}`);
     globalThis.console?.log?.(`[provision] Env: ${envSummary}`);
+    let keepAwake = false;
+    let wakeLock = null;
+    let wakeLockPending = false;
+    let wakeLockRetry = false;
+    let wakeLockTimer = null;
+    const clearWakeLockTimer = () => {
+      if (wakeLockTimer !== null) {
+        clearTimeout(wakeLockTimer);
+        wakeLockTimer = null;
+      }
+    };
+    const releaseWakeLock = async () => {
+      keepAwake = false;
+      wakeLockRetry = false;
+      clearWakeLockTimer();
+      const current = wakeLock;
+      wakeLock = null;
+      if (current) await current.release().catch(() => {});
+    };
+    const acquireWakeLock = async () => {
+      if (
+        !keepAwake ||
+        signal.aborted ||
+        wakeLock ||
+        !navigator.wakeLock?.request ||
+        document.visibilityState !== 'visible'
+      )
+        return;
+      if (wakeLockPending) {
+        wakeLockRetry = true;
+        return;
+      }
+      clearWakeLockTimer();
+      wakeLockPending = true;
+      try {
+        const sentinel = await navigator.wakeLock.request('screen');
+        if (!keepAwake || signal.aborted) {
+          await sentinel.release().catch(() => {});
+          return;
+        }
+        const acquiredAt = Date.now();
+        wakeLock = sentinel;
+        trace('[DBG] WakeLock: acquired');
+        globalThis.console?.log?.('[provision] WakeLock: acquired');
+        sentinel.addEventListener(
+          'release',
+          () => {
+            if (wakeLock === sentinel) wakeLock = null;
+            trace('[DBG] WakeLock: released');
+            globalThis.console?.log?.('[provision] WakeLock: released');
+            if (
+              !keepAwake ||
+              signal.aborted ||
+              document.visibilityState !== 'visible'
+            )
+              return;
+            if (Date.now() - acquiredAt >= 1000) {
+              void acquireWakeLock();
+            } else {
+              clearWakeLockTimer();
+              wakeLockTimer = setTimeout(() => {
+                wakeLockTimer = null;
+                void acquireWakeLock();
+              }, 1000);
+            }
+          },
+          { once: true },
+        );
+      } catch (error) {
+        const detail = `${error?.name ?? 'Error'}: ${error?.message ?? String(error)}`;
+        trace(`[DBG] WakeLock: failed (${detail})`);
+        globalThis.console?.log?.(`[provision] WakeLock: failed (${detail})`);
+      } finally {
+        wakeLockPending = false;
+        if (wakeLockRetry) {
+          wakeLockRetry = false;
+          if (
+            keepAwake &&
+            !signal.aborted &&
+            !wakeLock &&
+            document.visibilityState === 'visible'
+          )
+            void acquireWakeLock();
+        }
+      }
+    };
+    const enableWakeLock = () => {
+      keepAwake = true;
+      void acquireWakeLock();
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') void acquireWakeLock();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
     setLines(graphical ? [] : ['$ ruyi device provision']);
     setPreparing(false);
     setPackageOptions(null);
@@ -226,6 +320,7 @@ export default function ProvisionWorkspace({ graphical = false }) {
       },
       directory: async () => {
         if (graphical) setPreparing(true);
+        enableWakeLock();
         return (
           directory.current ??
           (await wait(
@@ -262,6 +357,7 @@ export default function ProvisionWorkspace({ graphical = false }) {
         }
       },
       flashing: () => {
+        enableWakeLock();
         session.current.writing = true;
         update();
       },
@@ -355,6 +451,8 @@ export default function ProvisionWorkspace({ graphical = false }) {
         output(`${t('已停止', 'Stopped')}: ${error.message ?? error}`);
       })
       .finally(async () => {
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+        await releaseWakeLock();
         runtime.dispose();
         await closeUsb();
         if (!signal.aborted) {
@@ -364,7 +462,9 @@ export default function ProvisionWorkspace({ graphical = false }) {
         }
       });
     return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       controller.abort();
+      void releaseWakeLock();
       pending.current?.reject(Error('Session closed'));
       pending.current = null;
       void closeUsb();
