@@ -19,7 +19,7 @@
       }
     },
     {
-      "total": 1,
+      "total": 3,
       "author": {
         "login": "NX-lite",
         "id": 281237347,
@@ -136,7 +136,7 @@
       }
     },
     {
-      "total": 534,
+      "total": 539,
       "author": {
         "login": "weilinfox",
         "id": 54651938,
@@ -146,7 +146,7 @@
     }
   ],
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-11T09:33:56.646Z",
+    "generatedAt": "2026-12-22T23:41:19.884Z",
     "source": "https://api.github.com/repos/ruyisdk/ruyisdk-website/stats/contributors"
   }
 }

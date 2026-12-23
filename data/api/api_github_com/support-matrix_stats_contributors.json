@@ -147,10 +147,10 @@
     {
       "total": 7,
       "author": {
-        "login": "cms19859230182-lang",
+        "login": "seteiro",
         "id": 276597748,
         "avatar_url": "https://avatars.githubusercontent.com/u/276597748?v=4",
-        "html_url": "https://github.com/cms19859230182-lang"
+        "html_url": "https://github.com/seteiro"
       }
     },
     {
@@ -163,7 +163,7 @@
       }
     },
     {
-      "total": 12,
+      "total": 14,
       "author": {
         "login": "DuoQilai",
         "id": 101803232,
@@ -254,7 +254,7 @@
     }
   ],
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-11T09:33:57.333Z",
+    "generatedAt": "2026-12-22T23:37:06.789Z",
     "source": "https://api.github.com/repos/ruyisdk/support-matrix/stats/contributors"
   }
 }
