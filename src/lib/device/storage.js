@@ -109,8 +109,10 @@ async function saveDownload(stream, archives, spec, signal, progress) {
 
 export async function prepareImages(
   pkg,
-  { root, runtime, log, trace, progress, localFile, signal },
+  { root, runtime, log, trace, debug, progress, localFile, signal },
 ) {
+  const isDebug = () =>
+    typeof debug === 'function' ? Boolean(debug()) : Boolean(debug);
   const base = await directory(root, ['RuyiImages', pkg.package, pkg.version]);
   const archives = await directory(base, ['downloads']),
     extracted = await directory(base, ['images']);
@@ -124,6 +126,7 @@ export async function prepareImages(
     const spec = pkg.data.distfiles.find((item) => item.name === name);
     if (!spec?.checksums?.sha256) throw Error(`No SHA-256 for ${name}`);
     const debugLog = (message, extra) => {
+      if (!isDebug()) return;
       globalThis.console?.log?.(`[storage] ${message}`, ...(extra === undefined ? [] : [extra]));
       trace?.(`[DBG] ${message}`);
     };
@@ -143,7 +146,7 @@ export async function prepareImages(
       progress({ name, phase: 'SHA-256', percent: 0 });
       try {
         const digest = await runtime.run(
-          { kind: 'hash', file, debug: true },
+          { kind: 'hash', file, debug: isDebug() },
           undefined,
           (percent) => progress({ name, phase: 'SHA-256', percent }),
         );
@@ -258,7 +261,7 @@ export async function prepareImages(
         name,
         wanted,
         strip: spec.strip_components ?? 1,
-        debug: true,
+        debug: isDebug(),
       },
       undefined,
       extracting,

@@ -169,7 +169,7 @@ export async function provision({ runtime, usb, ui, signal, locale }) {
         '此浏览器不支持设备刷写，请使用桌面 Chrome 或 Edge。',
         'Device flashing requires desktop Chrome or Edge.',
       );
-    if (issue) {
+    if (issue && ui.debug?.()) {
       globalThis.console?.log?.(
         `[provision] inspect blocked: ${issue}`,
         {
@@ -251,6 +251,7 @@ export async function provision({ runtime, usb, ui, signal, locale }) {
         log(line);
       },
       trace: ui.trace,
+      debug: ui.debug,
       localFile: ui.localFile,
       progress: ui.progress,
     });

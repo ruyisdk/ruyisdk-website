@@ -549,6 +549,12 @@
   "tryruyi.device.description": {
     "message": "Board und Systemabbild auswählen und das System über USB installieren."
   },
+  "tryruyi.device.disableDebugLog": {
+    "message": "Debug aus"
+  },
+  "tryruyi.device.enableDebugLog": {
+    "message": "Debug ein"
+  },
   "tryruyi.device.directory": {
     "message": "Abbildverzeichnis"
   },

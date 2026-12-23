@@ -549,6 +549,12 @@
   "tryruyi.device.description": {
     "message": "Select a board and system image to install over USB."
   },
+  "tryruyi.device.disableDebugLog": {
+    "message": "Debug off"
+  },
+  "tryruyi.device.enableDebugLog": {
+    "message": "Debug on"
+  },
   "tryruyi.device.directory": {
     "message": "Image directory"
   },
