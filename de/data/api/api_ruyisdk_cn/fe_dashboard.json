@@ -1,64 +1,64 @@
 {
-  "last_updated": "2026-12-22T14:59:56.323560Z",
+  "last_updated": "2026-12-24T18:59:54.463011Z",
   "downloads": {
-    "total": 93595
+    "total": 95478
   },
   "pm_downloads": {
-    "total": 163367
+    "total": 170498
   },
   "other_categories_downloads": {
     "3rdparty": {
-      "total": 34610
+      "total": 34898
     },
     "humans": {
-      "total": 161188
+      "total": 163699
     },
     "ide": {
-      "total": 5313
+      "total": 5434
     }
   },
   "downloads_by_categories_v1": {
     "pkg": {
-      "total": 93595
+      "total": 95478
     },
     "pm:github": {
       "total": 6606
     },
     "pm:mirror": {
-      "total": 144047
+      "total": 151159
     },
     "pm:pypi": {
-      "total": 12714
+      "total": 12733
     },
     "3rdparty": {
-      "total": 34610
+      "total": 34898
     },
     "humans": {
-      "total": 161188
+      "total": 163699
     },
     "ide:eclipse:mirror": {
       "total": 3012
     },
     "ide:plugin:eclipse:mirror": {
-      "total": 797
+      "total": 850
     },
     "ide:plugin:eclipse:github": {
       "total": 156
     },
     "ide:plugin:vscode:mirror": {
-      "total": 1222
+      "total": 1290
     },
     "ide:plugin:vscode:github": {
       "total": 126
     }
   },
   "installs": {
-    "total": 56397
+    "total": 58570
   },
   "top_packages": {},
   "top_commands": {
     "ruyi update": {
-      "total": 59406
+      "total": 61573
     },
     "ruyi admin format-manifest": {
       "total": 20747
@@ -67,7 +67,7 @@
       "total": 17663
     },
     "ruyi": {
-      "total": 16651
+      "total": 16652
     },
     "ruyi news list": {
       "total": 7140
@@ -516,7 +516,7 @@
     }
   ],
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-22T23:58:11.406Z",
+    "generatedAt": "2026-12-24T23:39:06.690Z",
     "source": "https://api.ruyisdk.cn/fe/dashboard"
   }
 }

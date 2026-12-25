@@ -14,7 +14,7 @@
       "name": "weilinfox",
       "avatarUrl": "https://avatars.githubusercontent.com/u/54651938?v=4",
       "github": "https://github.com/weilinfox",
-      "contributions": 827
+      "contributions": 836
     },
     {
       "id": 84754181,
@@ -530,15 +530,15 @@
   ],
   "totals": {
     "contributors": 75,
-    "commits": 5616,
-    "pullRequests": 2623,
-    "issues": 87,
+    "commits": 5625,
+    "pullRequests": 2634,
+    "issues": 99,
     "stars": 129,
     "forks": 186,
     "watches": 20
   },
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-22T23:58:08.499Z",
+    "generatedAt": "2026-12-24T23:39:03.831Z",
     "source": "https://ruyisdk.org/contributors"
   }
 }
