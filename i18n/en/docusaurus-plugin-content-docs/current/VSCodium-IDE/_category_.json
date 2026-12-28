@@ -1,0 +1,9 @@
+{
+  "label": "RuyiSDK IDE",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "slug": "/category/VSCodium-IDE/",
+    "description": "Cross-compile a program in the VSCodium-based RuyiSDK IDE, then run and debug it on a RISC-V board."
+  }
+}

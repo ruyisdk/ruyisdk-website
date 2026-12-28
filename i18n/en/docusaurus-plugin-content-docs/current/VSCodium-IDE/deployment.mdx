@@ -1,0 +1,77 @@
+---
+sidebar_position: 6
+---
+
+# Deploy and Run over SFTP
+
+Build with `Ctrl+Shift+B` in the local Ubuntu window. SFTPresso automatically uploads `coremark.exe` when the compiler creates or updates it. First [select the BPI-SM10 board](/docs/VSCodium-IDE/build) to enable SFTPresso and [configure the build task](/docs/VSCodium-IDE/tasks).
+
+The PC needs an OpenSSH client. The board needs 64-bit RISC-V Linux and SSH and SFTP access. You'll also need `gdbserver` for remote debugging later. The examples use `bianbu@192.0.2.10`. Substitute your own username, address, home directory, and key path throughout.
+
+## Check the SSH Connection
+
+From Ubuntu, check that you can log in with an SSH key and create a directory on the board. Verify the host key fingerprint on the first connection.
+
+```bash
+ssh bianbu@192.0.2.10 'uname -m; command -v gdbserver; mkdir -p ~/coremark'
+```
+
+## Automatically Upload the Executable
+
+Look for `riscv64` and the path to `gdbserver`. Press `Ctrl+Shift+P`, run **SFTP: Config**, and enter your connection details in the workspace's `.vscode/sftp.json`:
+
+```json
+{
+  "name": "K3",
+  "protocol": "sftp",
+  "host": "192.0.2.10",
+  "port": 22,
+  "username": "bianbu",
+  "privateKeyPath": "/home/alice/.ssh/id_ed25519",
+  "remotePath": "/home/bianbu/coremark",
+  "uploadOnSave": false,
+  "watcher": {
+    "files": "coremark.exe",
+    "autoUpload": true,
+    "autoDelete": false
+  }
+}
+```
+
+`privateKeyPath` points to a file on the PC. `remotePath` is the destination on the board. Keep private key contents and passwords out of the project.
+
+Keep `uploadOnSave` set to `false` so saving source files doesn't upload them. `watcher.files` watches only `coremark.exe` at the workspace root. Deleting the local executable leaves the board's copy intact.
+
+1. Save `.vscode/sftp.json` and press `Ctrl+Shift+B` to rebuild. An existing executable needs to change before the watcher uploads it.
+2. Open **View → Output** and select **SFTPresso** in the dropdown. A single build can trigger multiple transfers. Confirm the build succeeded, then wait for the last `local ➞ remote` entry for `coremark.exe` and for transfers to finish before running it.
+
+For manual uploads instead, set `watcher.autoUpload` to `false`, right-click `coremark.exe` in Explorer, and choose **Upload File**.
+
+[![Upload File highlighted in the context menu for coremark.exe](@site/docs/VSCodium-IDE/image/upload-en.webp)](@site/docs/VSCodium-IDE/image/upload-en.webp)
+
+## Run CoreMark on the Board
+
+After the upload, connect from Ubuntu:
+
+```bash
+ssh bianbu@192.0.2.10
+```
+
+At the **board's shell prompt**, make the program executable and run the performance and validation tests:
+
+```bash
+cd ~/coremark
+chmod +x coremark.exe
+./coremark.exe 0 0 0x66 0 7 1 2000
+./coremark.exe 0x3415 0x3415 0x66 200000 7 1 2000
+```
+
+## Check the Results
+
+The performance run sets the iteration count to `0` so CoreMark chooses it automatically. The validation run requests 200,000 iterations. Both should print `Correct operation validated.` If CoreMark reports a run shorter than 10 seconds, increase the fourth argument and try again.
+
+On our K3, we pinned the performance run to CPU 2 with `taskset -c 2`. It completed 200,000 iterations in 16.126 seconds, about 12,402 iterations per second. Your result will depend on the core, clock speed, and compiler options. **Measure performance outside the debugger** so that pauses at breakpoints don't count toward the elapsed time.
+
+## Switch to Run and Debug Tasks
+
+Type `exit` to return to Ubuntu. Before using the [run task](/docs/VSCodium-IDE/execution) or the default [F5 configuration](/docs/VSCodium-IDE/debugging), set `watcher.autoUpload` to `false` and save. Both workflows wait for their own `scp` upload, not for SFTPresso's background transfer. Use one uploader at a time to avoid writing to the same file twice.

@@ -1,0 +1,30 @@
+---
+sidebar_position: 5
+---
+
+import Tasks from './snippets/_tasks.mdx';
+
+# Configure Build Tasks
+
+Press `Ctrl+Shift+B` on Ubuntu to run the same `make` command you used to [cross-compile CoreMark](/docs/VSCodium-IDE/build). The task uses the project's own `Makefile`. You don't need Bear or a board connection to build.
+
+## Create the Build Tasks
+
+1. Open `coremark-1.0.1` in the local IDE window. You should see `Makefile` and `core_main.c` at the top level in Explorer, with the Ruyi virtual environment at `../venv`.
+2. Create `.vscode/tasks.json` in the project root, paste the JSON below, and save. If the file already exists, add the three tasks to its `tasks` array and keep your other tasks and settings.
+
+<Tasks />
+
+When merging `tasks.json`, keep the example's `options` and `problemMatcher` and make sure only one build task is the default. Before running remote tasks, [replace the example host and paths](/docs/VSCodium-IDE/execution).
+
+## Build with a Shortcut
+
+Save your changes and press `Ctrl+Shift+B`. If prompted, select **CoreMark: Build**. The terminal shows the compiler command. Each build recompiles the program and writes `coremark.exe` to the project root on success.
+
+## Inspect Compiler Errors
+
+Press `Ctrl+Shift+M` to open **Problems**. The example's `problemMatcher` turns GCC messages into clickable source locations. We produced the entry below by temporarily adding `#error test_build_failure` at the end of `core_state.c`. Click the entry to jump to the error. If you try this, remove the line and rebuild afterward.
+
+[![GCC error in Problems pointing to core_state.c at line 279, column 2](@site/docs/VSCodium-IDE/image/problems-en.webp)](@site/docs/VSCodium-IDE/image/problems-en.webp)
+
+If the build succeeds but `clang` still reports missing headers or unknown types, see [Configure clangd](/docs/VSCodium-IDE/clangd).

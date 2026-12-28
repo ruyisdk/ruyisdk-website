@@ -1,0 +1,77 @@
+---
+sidebar_position: 6
+---
+
+# Per SFTP übertragen und ausführen
+
+Wenn Sie im lokalen Ubuntu-Fenster mit `Strg+Umschalt+B` kompilieren, kann SFTPresso die neu erstellte oder geänderte Datei `coremark.exe` automatisch auf das Board übertragen. [Wählen Sie zunächst das BPI-SM10 aus](/docs/VSCodium-IDE/build), um SFTPresso zu aktivieren, und [richten Sie die Build-Aufgabe ein](/docs/VSCodium-IDE/tasks).
+
+Auf dem PC benötigen Sie einen OpenSSH-Client. Auf dem Board muss ein 64-Bit-Linux für RISC-V mit SSH- und SFTP-Zugang laufen. Für das spätere Remote-Debugging benötigen Sie dort auch `gdbserver`. Die Beispiele verwenden `bianbu@192.0.2.10`. Ersetzen Sie Benutzernamen, Adresse, Home-Verzeichnis und Schlüsselpfad durch Ihre eigenen Angaben.
+
+## SSH-Verbindung prüfen
+
+Prüfen Sie vom Ubuntu-PC aus, ob Sie sich mit Ihrem SSH-Schlüssel anmelden können, und legen Sie auf dem Board das Zielverzeichnis an. Überprüfen Sie bei der ersten Verbindung den Fingerabdruck des Hostschlüssels.
+
+```bash
+ssh bianbu@192.0.2.10 'uname -m; command -v gdbserver; mkdir -p ~/coremark'
+```
+
+## Ausführbare Datei automatisch hochladen
+
+Die Ausgabe sollte `riscv64` und den Pfad zu `gdbserver` enthalten. Drücken Sie `Strg+Umschalt+P`, führen Sie **SFTP: Config** aus und tragen Sie Ihre Verbindungsdaten in `.vscode/sftp.json` ein:
+
+```json
+{
+  "name": "K3-Board",
+  "protocol": "sftp",
+  "host": "192.0.2.10",
+  "port": 22,
+  "username": "bianbu",
+  "privateKeyPath": "/home/alice/.ssh/id_ed25519",
+  "remotePath": "/home/bianbu/coremark",
+  "uploadOnSave": false,
+  "watcher": {
+    "files": "coremark.exe",
+    "autoUpload": true,
+    "autoDelete": false
+  }
+}
+```
+
+`privateKeyPath` verweist auf die Schlüsseldatei auf dem PC, `remotePath` auf das Zielverzeichnis auf dem Board. Speichern Sie weder den Inhalt des privaten Schlüssels noch Passwörter im Projekt.
+
+Lassen Sie `uploadOnSave` auf `false`, damit SFTPresso beim Speichern keine Quelldateien hochlädt. `watcher.files` überwacht nur `coremark.exe` im Stammverzeichnis des Arbeitsbereichs. Wenn Sie die lokale Datei löschen, bleibt die Kopie auf dem Board erhalten.
+
+1. Speichern Sie `.vscode/sftp.json` und kompilieren Sie mit `Strg+Umschalt+B` erneut. Bei einer bereits vorhandenen Datei löst erst eine Änderung den Upload aus.
+2. Öffnen Sie **View → Output** und wählen Sie in der Auswahlliste **SFTPresso**. Ein Build kann mehrere Übertragungen auslösen. Prüfen Sie, ob der Build erfolgreich war. Warten Sie auf den letzten Eintrag `local ➞ remote` für `coremark.exe` und das Ende der Übertragung, bevor Sie das Programm starten.
+
+Für einen manuellen Upload setzen Sie `watcher.autoUpload` auf `false`. Klicken Sie im Explorer mit der rechten Maustaste auf `coremark.exe` und wählen Sie **Upload File**.
+
+[![Der Eintrag Upload File im Kontextmenü von coremark.exe](@site/docs/VSCodium-IDE/image/upload-en.webp)](@site/docs/VSCodium-IDE/image/upload-en.webp)
+
+## CoreMark auf dem Board ausführen
+
+Melden Sie sich nach der Übertragung vom Ubuntu-PC aus auf dem Board an:
+
+```bash
+ssh bianbu@192.0.2.10
+```
+
+Machen Sie die Datei **im Terminal des Boards** ausführbar und starten Sie nacheinander die Leistungsmessung und den Validierungslauf:
+
+```bash
+cd ~/coremark
+chmod +x coremark.exe
+./coremark.exe 0 0 0x66 0 7 1 2000
+./coremark.exe 0x3415 0x3415 0x66 200000 7 1 2000
+```
+
+## Ergebnisse prüfen
+
+Bei der Leistungsmessung steht das vierte Argument auf `0`. CoreMark bestimmt die Anzahl der Durchläufe dann selbst. Beim Validierungslauf sind 200.000 Durchläufe vorgegeben. Beide Läufe sollten `Correct operation validated.` ausgeben. Meldet CoreMark eine Laufzeit von weniger als zehn Sekunden, erhöhen Sie das vierte Argument und wiederholen Sie den Lauf.
+
+Auf unserem K3 haben wir die Leistungsmessung mit `taskset -c 2` an CPU 2 gebunden. 200.000 Durchläufe dauerten 16,126 Sekunden, also rund 12.402 Durchläufe pro Sekunde. Das Ergebnis hängt vom Prozessorkern, der Taktfrequenz und den Compileroptionen ab. **Messen Sie außerhalb des Debuggers**, damit Pausen an Haltepunkten die Laufzeit nicht verfälschen.
+
+## Zu den Aufgaben für Ausführung und Debugging wechseln
+
+Kehren Sie mit `exit` zum Ubuntu-PC zurück. Setzen Sie vor der [Ausführung per Aufgabe](/docs/VSCodium-IDE/execution) oder dem [Debuggen mit F5](/docs/VSCodium-IDE/debugging) `watcher.autoUpload` auf `false` und speichern Sie die Einstellung. Beide Abläufe warten auf ihren eigenen `scp`-Transfer, aber nicht auf den Hintergrundtransfer von SFTPresso. Verwenden Sie jeweils nur einen Übertragungsweg, damit nicht zwei Prozesse gleichzeitig in dieselbe Datei schreiben.

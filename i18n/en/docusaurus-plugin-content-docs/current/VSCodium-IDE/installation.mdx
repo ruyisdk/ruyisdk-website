@@ -1,0 +1,29 @@
+---
+sidebar_position: 2
+---
+
+# Installation and First Launch
+
+## Supported Platforms and Downloads
+
+On the [RuyiSDK IDE releases page](https://github.com/ruyisdk/ruyisdk-ide/releases), choose the package for **the computer that runs the IDE**. Our target is a RISC-V board, but our Ubuntu PC needs the `linux-x64` package.
+
+| Operating system | Architecture | Package |
+| --- | --- | --- |
+| Linux | x64, Arm64, RISC-V 64 | `.tar.gz` |
+| Windows | x64, Arm64 | `.zip` |
+| macOS | Apple silicon (Arm64) | `.dmg` |
+
+On Ubuntu, download the archive and its matching `.sha256` file into an empty directory. Open a terminal there. If the checksum passes, extract the archive and launch the IDE:
+
+```bash
+sha256sum -c *.tar.gz.sha256
+tar -xzf ruyisdk-ide-linux-x64-*.tar.gz
+./ruyisdk-ide-linux-x64-*/ruyisdk-ide
+```
+
+## RuyiSDK Home and the ruyi Package Manager
+
+RuyiSDK Home opens on first launch. The Linux packages include the `ruyi` package manager. Once the IDE detects it, the status bar shows the Ruyi version. Choose **Terminal → New Terminal** and run `ruyi --version` to confirm that the terminal can find it too.
+
+If the status bar says **Boards: Open Folder...**, you haven't opened a project yet. Open a trusted project folder and click **Select Board** in the status bar. Each workspace remembers one board. Click its name to switch boards or choose **Clear Board Selection** to disable its extensions in that workspace.

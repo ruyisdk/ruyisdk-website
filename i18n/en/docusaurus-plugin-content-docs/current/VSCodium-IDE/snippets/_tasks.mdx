@@ -1,0 +1,55 @@
+```json title=".vscode/tasks.json"
+{
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}",
+    "env": { "LC_ALL": "C" }
+  },
+  "problemMatcher": {
+    "owner": "coremark-gcc",
+    "source": "GCC",
+    "fileLocation": ["relative", "${workspaceFolder}"],
+    "pattern": {
+      "regexp": "^(.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.*)$",
+      "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+    }
+  },
+  "tasks": [
+    {
+      "label": "CoreMark: Build",
+      "detail": "Cross-compile CoreMark with the Ruyi toolchain",
+      "type": "process",
+      "command": "make",
+      "args": [
+        "PORT_DIR=linux64",
+        "CC=${workspaceFolder}/../venv/bin/riscv64-ruyisdk-linux-gnu-gcc",
+        "PORT_CFLAGS=-O2 -g -static",
+        "compile"
+      ],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "CoreMark: Deploy",
+      "detail": "Build and upload the executable to the board over SCP",
+      "dependsOn": "CoreMark: Build",
+      "type": "process",
+      "command": "scp",
+      "args": ["-B", "coremark.exe", "bianbu@192.0.2.10:/home/bianbu/coremark/coremark.exe"],
+      "problemMatcher": []
+    },
+    {
+      "label": "CoreMark: Run on K3",
+      "detail": "Build, deploy, and run CoreMark on K3",
+      "dependsOn": "CoreMark: Deploy",
+      "type": "process",
+      "command": "ssh",
+      "args": [
+        "-o", "BatchMode=yes", "bianbu@192.0.2.10",
+        "/home/bianbu/coremark/coremark.exe",
+        "0", "0", "0x66", "200000", "7", "1", "2000"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
+```

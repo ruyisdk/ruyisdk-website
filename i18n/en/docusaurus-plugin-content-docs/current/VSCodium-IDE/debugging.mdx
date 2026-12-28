@@ -1,0 +1,31 @@
+---
+sidebar_position: 8
+---
+
+import Launch from './snippets/_launch.mdx';
+
+# Debug Remotely with GDB
+
+Press `F5` in the **local Ubuntu workspace** to build and upload the program, then start `gdbserver` on the board over SSH. Cross-GDB on your PC reads symbols from the local `coremark.exe` and communicates with `gdbserver` over standard input and output. No separate debug port is needed.
+
+## Before You Start
+
+1. Check that the status bar shows **Board: Banana Pi BPI-SM10**. If it says **Select Board**, choose that board to enable CDT GDB Debug Adapter. If the selector is missing, [check workspace trust](/docs/VSCodium-IDE/build#select-the-board).
+2. Confirm that `gdbserver` is installed on the board and the [run task](/docs/VSCodium-IDE/execution) works. Let the previous run finish first.
+3. Create `.vscode/launch.json` in the project root and paste the JSON below. Use the same SSH destination and remote executable path as in `tasks.json`, then save. If you already have a launch file, add just the configuration object to its `configurations` array.
+
+<Launch />
+
+`preLaunchTask` must exactly match the deployment task label in `tasks.json`. Here, **CoreMark: Deploy** depends on **CoreMark: Build**. Do not substitute **CoreMark: Run on K3**: `gdbserver` starts the program itself. If a build or upload fails, fix the error instead of continuing with an old binary.
+
+Keep SFTPresso's `watcher.autoUpload` off with the default `preLaunchTask` to avoid duplicate transfers. If you prefer [automatic SFTPresso uploads](/docs/VSCodium-IDE/deployment), remove the `preLaunchTask` line. In that setup `F5` only starts debugging. After each edit, press `Ctrl+Shift+B`, confirm the build succeeded, and wait for the upload to finish before pressing `F5`.
+
+## Set a Breakpoint and Inspect the Iteration Count
+
+1. Open `core_main.c` and find the two calls to `iterate(&results[0]);`. Click the gutter beside the **second call** to set a breakpoint. The first call estimates the iteration count and is skipped when you specify one.
+2. In **Run and Debug**, select **CoreMark on K3** and press `F5`. Execution should stop at the breakpoint.
+3. Add `results[0].iterations` to **Watch**. It should read `200000`, the count passed to the program on the board.
+
+   [![CoreMark paused at line 229 with results[0].iterations equal to 200000 in Watch](@site/docs/VSCodium-IDE/image/debug-en.webp)](@site/docs/VSCodium-IDE/image/debug-en.webp)
+
+4. Press `F10` to step over the call. This runs the entire benchmark, so it may take several seconds. On CoreMark 1.0.1 we stepped from line 229 to line 231. Press `F5` again to continue. Look for `Correct operation validated.` and a normal exit in the Debug Console.

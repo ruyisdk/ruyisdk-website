@@ -1,0 +1,32 @@
+---
+sidebar_position: 5
+---
+
+import Tasks from './snippets/_tasks.mdx';
+
+# Build-Aufgaben einrichten
+
+Mit `Strg+Umschalt+B` können Sie auf dem Ubuntu-PC denselben `make`-Befehl ausführen wie beim [Kompilieren von CoreMark](/docs/VSCodium-IDE/build). Die Aufgabe verwendet das mitgelieferte `Makefile` des Projekts. Zum Kompilieren brauchen Sie weder Bear noch eine Verbindung zum Board.
+
+## Aufgaben anlegen
+
+1. Öffnen Sie `coremark-1.0.1` im lokalen IDE-Fenster. Im Explorer sollten Sie auf der obersten Ebene `Makefile` und `core_main.c` sehen. Die virtuelle Ruyi-Umgebung liegt unter `../venv`.
+2. Erstellen Sie im Projektverzeichnis die Datei `.vscode/tasks.json`, fügen Sie den folgenden JSON-Code ein und speichern Sie die Datei. Existiert die Datei bereits, ergänzen Sie das Array `tasks` um die drei Aufgaben. Behalten Sie die übrigen Aufgaben und Einstellungen bei.
+
+<Tasks />
+
+Übernehmen Sie beim Zusammenführen auch `options` und `problemMatcher` aus dem Beispiel. Legen Sie nur eine Build-Aufgabe als Standard fest. Bevor Sie Dateien übertragen oder Programme auf dem Board ausführen, [passen Sie die SSH-Adresse und die Pfade an](/docs/VSCodium-IDE/execution).
+
+## Per Tastenkürzel kompilieren
+
+Speichern Sie die Quelldateien und drücken Sie `Strg+Umschalt+B`. Falls die IDE nach einer Aufgabe fragt, wählen Sie **CoreMark: Kompilieren**. Im Terminal sehen Sie den Compileraufruf. Die Aufgabe kompiliert das Programm bei jedem Aufruf neu und erzeugt bei Erfolg `coremark.exe` im Projektverzeichnis.
+
+## Compilerfehler untersuchen
+
+Öffnen Sie mit `Strg+Umschalt+M` die Ansicht **Problems**. Der `problemMatcher` ordnet GCC-Meldungen den entsprechenden Stellen im Quellcode zu. Klicken Sie auf eine Meldung, um zur betroffenen Zeile zu springen.
+
+Für das Bildschirmfoto haben wir am Ende von `core_state.c` vorübergehend die Zeile `#error test_build_failure` eingefügt. Falls Sie das ausprobieren, entfernen Sie die Zeile anschließend und kompilieren Sie erneut.
+
+[![GCC-Fehlermeldung in Problems mit Verweis auf core_state.c, Zeile 279, Spalte 2](@site/docs/VSCodium-IDE/image/problems-en.webp)](@site/docs/VSCodium-IDE/image/problems-en.webp)
+
+Wenn der Build gelingt, `clang` aber weiterhin fehlende Header oder unbekannte Typen meldet, prüfen Sie die [Konfiguration von clangd](/docs/VSCodium-IDE/clangd).

@@ -46,9 +46,9 @@ Der Paketmanager ist eine Online-Softwarequelle, die folgende Inhalte bereitstel
 8. GUI (TODO)
 ```
 
-### [Ruyi IDE](/docs/category/ruyisdk-ide)
+### [RuyiSDK IDE](/docs/category/VSCodium-IDE/)
 
-Diese IDE ist ein Entwicklungstoolkit, das speziell für die RISC-V-Architektur entwickelt wurde. Entwickler können es einfach über den RuyiSDK-Paketmanager beziehen und es für die Codeerstellung und das Debugging in realen Entwicklungsszenarien verwenden. Mit dem Paketmanager können Entwickler die Toolchain, Debugging-Tools und Emulatoren aus dem Toolkit beziehen. Entwickler können den Emulator oder RISC-V-Entwicklungsboards verwenden, um ihre Programme zu schreiben und zu debuggen.
+Die RuyiSDK IDE ist eine auf VSCodium basierende Entwicklungsumgebung für RISC-V. Sie können mit Ruyi direkt in der IDE Toolchains verwalten, Programme auf Ihrem PC für RISC-V kompilieren und sie zur Ausführung und zum Debuggen auf ein RISC-V-Board übertragen.
 
 ### [Community](/about)
 

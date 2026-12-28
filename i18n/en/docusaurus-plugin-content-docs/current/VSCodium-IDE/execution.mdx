@@ -1,0 +1,40 @@
+---
+sidebar_position: 7
+---
+
+# Build, Deploy, and Run in One Task
+
+Run **CoreMark: Run on K3** in the local Ubuntu window to build the program, upload it, and run it on the board. The output appears in the integrated terminal without opening a separate SSH session.
+
+## Set the Target Board
+
+[Configure the build tasks](/docs/VSCodium-IDE/tasks), then [check the SSH connection](/docs/VSCodium-IDE/deployment) to verify the host key and create the destination directory. If you're still logged in to the board, type `exit` to return to Ubuntu.
+
+The tasks call the PC's OpenSSH `scp` and `ssh` commands. They do not read SFTPresso's `sftp.json`. If you enabled automatic uploads in the previous chapter, set `watcher.autoUpload` to `false` in `sftp.json` and save to avoid duplicate transfers.
+
+Replace **every occurrence** of these two values in `.vscode/tasks.json`:
+
+| Example | Replace with |
+| --- | --- |
+| `bianbu@192.0.2.10` | Your SSH login destination |
+| `/home/bianbu/coremark/coremark.exe` | Absolute path on the board, including the executable name |
+
+Check noninteractive access from the Ubuntu terminal using your own address and directory:
+
+```bash
+ssh -o BatchMode=yes bianbu@192.0.2.10 'test -w /home/bianbu/coremark && uname -m'
+```
+
+Expect `riscv64` without a password prompt. If there's no output, check the directory and its write permissions. For `Permission denied`, set up SSH key authentication or load the key into `ssh-agent`. The tasks won't prompt for a password.
+
+## Run the Task
+
+1. Save your changes. Press `Ctrl+Shift+P`, choose **Tasks: Run Task**, then select **CoreMark: Run on K3**.
+2. The `dependsOn` entries run **CoreMark: Build** first. If it succeeds, **CoreMark: Deploy** uploads `coremark.exe` with `scp`. A failed build stops the chain before it can upload or run a stale binary.
+3. After the upload, the IDE starts 200,000 iterations on the board over SSH. Look for `Correct operation validated.` in the terminal. The iteration rate varies with the hardware and load.
+
+[![CoreMark checksums and successful validation in the integrated terminal](@site/docs/VSCodium-IDE/image/run-shared.webp)](@site/docs/VSCodium-IDE/image/run-shared.webp)
+
+To upload without running, choose **CoreMark: Deploy**. If an existing file on the board lacks execute permission, follow the `chmod +x` step in [manual deployment](/docs/VSCodium-IDE/deployment).
+
+Next, reuse the same deployment task to [start remote debugging](/docs/VSCodium-IDE/debugging).

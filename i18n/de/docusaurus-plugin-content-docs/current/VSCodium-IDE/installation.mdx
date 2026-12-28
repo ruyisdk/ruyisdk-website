@@ -1,0 +1,31 @@
+---
+sidebar_position: 2
+---
+
+# Installation und erster Start
+
+## Unterstützte Plattformen und Downloads
+
+Wählen Sie auf der [Downloadseite für RuyiSDK IDE](https://github.com/ruyisdk/ruyisdk-ide/releases) das Paket für **den Rechner, auf dem die IDE läuft**. Das Zielgerät ist zwar ein RISC-V-Board, für den Ubuntu-PC in diesem Beispiel benötigen Sie aber das Paket `linux-x64`.
+
+| Betriebssystem | Architektur | Paket |
+| --- | --- | --- |
+| Linux | x64, Arm64, RISC-V 64 | `.tar.gz` |
+| Windows | x64, Arm64 | `.zip` |
+| macOS | Apple-Chip (Arm64) | `.dmg` |
+
+Laden Sie unter Ubuntu das Archiv und die zugehörige `.sha256`-Datei in ein leeres Verzeichnis herunter. Öffnen Sie dort ein Terminal. Prüfen Sie mit dem ersten Befehl die Prüfsumme. Nur wenn die Prüfung erfolgreich ist, entpacken Sie das Archiv und starten die IDE:
+
+```bash
+sha256sum -c *.tar.gz.sha256
+tar -xzf ruyisdk-ide-linux-x64-*.tar.gz
+./ruyisdk-ide-linux-x64-*/ruyisdk-ide
+```
+
+## Startseite und Paketmanager
+
+Beim ersten Start öffnet sich **RuyiSDK Home**. Die Linux-Pakete enthalten bereits den Paketmanager `ruyi`. Sobald die IDE ihn erkennt, zeigt die Statusleiste die Ruyi-Version an.
+
+Die Menübezeichnungen und Bildschirmfotos in dieser Anleitung beziehen sich auf die englische Oberfläche. Wählen Sie **Terminal → New Terminal** und führen Sie `ruyi --version` aus. So prüfen Sie, ob auch das Terminal den Paketmanager findet.
+
+Steht in der Statusleiste **Boards: Open Folder...**, ist noch kein Projekt geöffnet. Öffnen Sie einen vertrauenswürdigen Projektordner und klicken Sie auf **Select Board**. Die IDE speichert die Auswahl für diesen Arbeitsbereich. Klicken Sie auf den Boardnamen, um das Board zu wechseln. Mit **Clear Board Selection** heben Sie die Auswahl auf und deaktivieren die zugehörigen Erweiterungen in diesem Arbeitsbereich.

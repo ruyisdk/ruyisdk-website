@@ -1,0 +1,58 @@
+---
+sidebar_position: 4
+---
+
+# Codevervollständigung und Navigation in C/C++
+
+In `core_main.c` wird `core_bench_list` zweimal aufgerufen. Wo ist die Funktion definiert und welche Dateien verweisen auf sie? Das können Sie im [CoreMark-Arbeitsbereich](/docs/VSCodium-IDE/build) auf dem Ubuntu-PC nachsehen. Sie brauchen dazu keine Verbindung zum Board.
+
+## Bear und clangd installieren
+
+Die IDE enthält die Erweiterung für clangd und aktiviert sie unabhängig von der Boardauswahl. Die Erweiterung verbindet sich mit einem Sprachserver. Installieren Sie den Server `clangd` und das Werkzeug Bear, das die Compileraufrufe aufzeichnet, auf dem **Ubuntu-PC**:
+
+```bash
+sudo apt install bear clangd
+bear --version
+clangd --version
+```
+
+Wir haben diese Schritte unter Ubuntu 24.04 mit Bear 3.1.3 und clangd 18.1.3 getestet.
+
+## Compileraufrufe aufzeichnen
+
+Wechseln Sie im IDE-Terminal in das CoreMark-Quellverzeichnis mit der Datei `Makefile`. Stellen Sie dem Build-Befehl `bear --` voran:
+
+```bash
+bear -- make PORT_DIR=linux64 \
+  CC="$(realpath ../venv/bin)/riscv64-ruyisdk-linux-gnu-gcc" \
+  PORT_CFLAGS="-O2 -g -static" \
+  compile
+```
+
+Neben `coremark.exe` sollte nun die Datei `compile_commands.json` liegen. Öffnen Sie die Datei, suchen Sie nach `core_main.c` und prüfen Sie, ob der Compiler aus `venv/bin` stammt. Anhand dieser Kompilierungsdatenbank ermittelt clangd die Optionen für jede Quelldatei.
+
+## RISC-V-Header finden
+
+Wenn Sie eine virtuelle Ruyi-Umgebung aktivieren, gilt das zunächst nur für das zugehörige Terminal. Damit clangd die Zielarchitektur und die Suchpfade für Header direkt bei den Cross-Compilern abfragen kann, erzeugen Sie im selben Quellverzeichnis die folgende Arbeitsbereichseinstellung:
+
+```bash
+bin=$(realpath ../venv/bin)
+printf '{"clangd.arguments":["--query-driver=%s,%s"]}\n' \
+  "$bin/riscv64-ruyisdk-linux-gnu-gcc" \
+  "$bin/riscv64-ruyisdk-linux-gnu-g++"
+```
+
+1. Drücken Sie `Strg+Umschalt+P` und suchen Sie nach **Open Workspace Settings (JSON)**. Öffnen Sie damit die Datei `.vscode/settings.json` des Arbeitsbereichs.
+2. Fügen Sie die ausgegebene JSON-Einstellung ein. Gibt es `clangd.arguments` bereits, ergänzen oder ersetzen Sie nur den Eintrag `--query-driver`. Diese Option erlaubt clangd, die angegebenen Compiler auszuführen. Geben Sie nur vollständige Pfade zu vertrauenswürdigen Compilern an und verwenden Sie keine Platzhalter.
+3. Öffnen Sie `core_main.c`, führen Sie in der Befehlspalette **clangd: Restart language server** aus und warten Sie, bis die Indizierung abgeschlossen ist.
+
+## Navigation und Vervollständigung prüfen
+
+1. Setzen Sie den Cursor in `core_main.c` auf den ersten Aufruf von `core_bench_list`. Mit `F12` springen Sie zur Definition in `core_list_join.c`.
+2. Drücken Sie `Umschalt+F12`, um alle Verweise zu finden. Bei CoreMark 1.0.1 sollten vier Treffer erscheinen: zwei Aufrufe in `core_main.c`, die Deklaration in `coremark.h` und die Definition in `core_list_join.c`.
+
+   [![Verweise auf core_bench_list: ein Treffer in core_list_join.c, zwei in core_main.c und einer in coremark.h](@site/docs/VSCodium-IDE/image/references-shared.webp)](@site/docs/VSCodium-IDE/image/references-shared.webp)
+
+3. Wechseln Sie zurück zu `core_main.c` und suchen Sie `results[0].iterations`. Setzen Sie den Cursor direkt hinter den Punkt. Drücken Sie `Strg+Leertaste` oder wählen Sie **Trigger Suggest** in der Befehlspalette. Die Vorschlagsliste sollte `iterations` enthalten.
+
+Falls der Build gelingt, der Editor aber `bits/wordsize.h` oder den C++-Header `cstdio` nicht findet, vergleichen Sie die Compilerpfade in der Datenbank mit denen in `--query-driver`. Erzeugen Sie nach einem Wechsel der Toolchain oder dem Verschieben des Projekts sowohl die Datenbank als auch die Arbeitsbereichseinstellung neu. Prüfen Sie bei C++-Projekten außerdem, ob Bear die G++-Aufrufe aufgezeichnet hat.

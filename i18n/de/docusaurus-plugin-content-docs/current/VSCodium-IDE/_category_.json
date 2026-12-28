@@ -1,0 +1,9 @@
+{
+  "label": "RuyiSDK IDE",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "slug": "/category/VSCodium-IDE/",
+    "description": "Kompilieren Sie ein Programm in der auf VSCodium basierenden RuyiSDK IDE und führen Sie es auf einem RISC-V-Board im Debugger aus."
+  }
+}

@@ -1,0 +1,47 @@
+---
+sidebar_position: 3
+---
+
+# CoreMark für RISC-V kompilieren
+
+Auf dem Ubuntu-PC, auf dem Sie die [RuyiSDK IDE installiert haben](/docs/VSCodium-IDE/installation), benötigen Sie GNU Make und das Programm `file`. Eine Verbindung zum Board ist noch nicht erforderlich.
+
+## Toolchain und Quellcode vorbereiten
+
+Legen Sie im **IDE-Terminal auf dem Ubuntu-PC** ein leeres Projektverzeichnis an. Die Toolchain `gnu-ruyisdk` enthält GCC und GDB für das Linux-Zielsystem. Ist sie bereits installiert, überspringen Sie den Befehl `ruyi install`.
+
+```bash
+mkdir -p ~/k3-demo
+cd ~/k3-demo
+ruyi install toolchain/gnu-ruyisdk
+ruyi venv -t gnu-ruyisdk generic venv
+ruyi extract source/coremark
+```
+
+Das Verzeichnis `venv` enthält die Aufrufprogramme der Toolchain sowie die Header und Bibliotheken des Zielsystems. Es liegt neben dem entpackten Quellverzeichnis `coremark-1.0.1`. Falls Ruyi eine andere Version entpackt, verwenden Sie im Folgenden den entsprechenden Verzeichnisnamen.
+
+## Board auswählen
+
+1. Wählen Sie **File → Open Folder** und öffnen Sie `~/k3-demo/coremark-1.0.1`, nicht das übergeordnete Verzeichnis.
+2. Steht in der Statusleiste **Restricted Mode**, ist die Boardauswahl ausgeblendet. Wenn Sie dem Projekt vertrauen, klicken Sie oben im Hinweis auf **Manage** und wählen auf der Seite **Workspace Trust** die Option **Trust**.
+3. Klicken Sie in der Statusleiste auf **Select Board**. Geben Sie unter **Workspace Boards** den Suchbegriff `BPI-SM10` ein und wählen Sie **Banana Pi BPI-SM10** (SpacemiT K3).
+
+   [![Boardauswahl mit markiertem Banana Pi BPI-SM10 (SpacemiT K3)](@site/docs/VSCodium-IDE/image/board-en.webp)](@site/docs/VSCodium-IDE/image/board-en.webp)
+
+In der Statusleiste sollte jetzt **Board: Banana Pi BPI-SM10** stehen. SFTPresso und CDT GDB Debug Adapter sind für den Arbeitsbereich aktiviert.
+
+## Kompilieren und Zielarchitektur prüfen
+
+Öffnen Sie ein neues Terminal und führen Sie die folgenden Befehle im Quellverzeichnis mit der Datei `Makefile` aus:
+
+```bash
+make PORT_DIR=linux64 \
+  CC="$PWD/../venv/bin/riscv64-ruyisdk-linux-gnu-gcc" \
+  PORT_CFLAGS="-O2 -g -static" \
+  compile
+file coremark.exe
+```
+
+Das Make-Ziel `compile` erstellt das Programm, ohne es auf dem PC auszuführen. Mit `-g` bleiben die Debug-Informationen erhalten. `-static` bindet die Bibliotheken fest ein, sodass das Programm nicht von den Versionen der dynamischen Bibliotheken auf dem Board abhängt.
+
+Trotz der Endung `.exe` sollte `file` die Angaben `ELF 64-bit` und `RISC-V` ausgeben. Erscheint stattdessen `x86-64`, prüfen Sie den Pfad in `CC`, führen Sie `make PORT_DIR=linux64 clean` aus und kompilieren Sie erneut.
