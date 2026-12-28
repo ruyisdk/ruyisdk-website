@@ -1501,6 +1501,9 @@
   "news.events.scienceDay2026.title": {
     "message": "RuyiSDK at the 2026 ISCAS “Software Defines the Future” Public Science Day"
   },
+  "news.events.riscvSummitChina2026.title": {
+    "message": "RuyiSDK Showcases Open-Source Ecosystem Advances at RISC-V Summit China 2026"
+  },
   "news.meta.description": {
     "message": "RuyiSDK news and updates"
   },

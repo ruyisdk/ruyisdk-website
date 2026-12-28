@@ -1,0 +1,71 @@
+# RuyiSDK亮相第六届 RISC-V 中国峰会，持续推进 RISC-V 软硬件生态共建
+
+> - 微信公众号原文：[RuyiSDK亮相第六届 RISC-V 中国峰会，持续推进 RISC-V 软硬件生态共建](https://mp.weixin.qq.com/s?__biz=Mzg3MzkxMTE4NQ==&mid=2247487377&idx=1&sn=e04e438581ef42889462306da47f30d8)
+
+第六届 RISC-V 中国峰会已于深圳会展中心（福田）圆满举办。本届峰会汇集行业顶尖专家、芯片厂商、开源机构，线下专业观众超 3600 人，线上覆盖八十余万行业人群。RuyiSDK 团队以**两场技术报告、六篇技术海报、独立开源展区**三位一体，集中展示包管理器、工具链、编译器优化、芯片验证、AI 辅助开发、RISC-V 教育生态等最新开源成果，与产业界、社区开发者展开充分的面对面交流。
+
+## 分论坛技术分享
+
+在嵌入式、物联网与智能硬件分论坛，团队带来两场主题报告。
+
+![罗云翔分享《RISC-V 课程移植方法与 RuyiSDK 生态建设》](/img/news/events/202611_riscv_summit_china_2026/talk-course-porting.webp)
+
+**罗云翔分享《RISC-V 课程移植方法与 RuyiSDK 生态建设》**，提出“把门打开、把路铺平、把人教会”三条主线。分享介绍依托 RuyiSDK 作为统一底座的课程移植思路：仿真可视化运行在宿主机/云端，驱动、SLAM、AI 推理下沉至 RISC-V 板端，通过分阶段移植验证流程，结合开发示例与 RISC-V 操作系统支持矩阵，支撑机器学习、大模型、ROS2 机器人操作系统相关课程落地，降低 RISC-V 的编程学习上手门槛，助力开发者人才培养。
+
+![蒙卓带来《驾驭 RISC-V 向量扩展：Go 语言基于 RVV 优化实战》](/img/news/events/202611_riscv_summit_china_2026/talk-go-rvv.webp)
+
+**蒙卓带来《驾驭 RISC-V 向量扩展：Go 语言基于 RVV 优化实战》**，聚焦托管语言运行时对接 RVV 向量扩展的工程实践，围绕向量长度自适应、汇编桩、内联优化等现实问题展开分享，面向边缘设备的低功耗高性能场景给出落地思路。现场引发热烈讨论，开发者重点关注性能调优与实际部署可行性。
+
+## 六篇技术海报集中亮相
+
+峰会海报展区，RuyiSDK 团队展出六篇技术 Poster，覆盖工具链、测试、编译调优、芯片验证、教育生态多个方向：
+
+- **[Ruyi 包管理器 —— 专为 RISC-V 开发者打造的全方位、集成式全功能开发环境](https://mirror.iscas.ac.cn/ruyisdk/humans/events/rvsc2026/%E6%B5%B7%E6%8A%A53.pdf)**（蔡玮霖、王雪瑞、罗云翔）
+
+  以元数据索引为核心的统一资源管理能力，Ruyi Packages Index 将 CPU/MCU、开发板、ISA 特性与工具链、模拟器、固件、系统镜像建立可维护映射，降低兼容性判断成本，目前索引已包含 **328+ 软件包、刷写向导提供 265+ 镜像、覆盖 41+ 开发板**，并已发布至 PyPI、进入 RevyOS 和 Bianbu 仓库。
+
+- **[RuyiTuner —— 基于优化协同效应分析的 LLVM 调优工具](https://mirror.iscas.ac.cn/ruyisdk/humans/events/rvsc2026/RVSC2026_89ZCA3_Final-RuyiTuner.pdf)**（史宁宁、潘浩林、董津沅、黄良宏、邢明杰）
+
+  不同于传统固定编译流水线，工具挖掘编译优化之间的协同增益，采用遗传算法搜索优化序列，自动寻找更优编译配置，补齐 RISC-V 生态编译器自动调优工具缺口。
+
+- **[AI 驱动的 RISC-V 图形化应用测试](https://mirror.iscas.ac.cn/ruyisdk/humans/events/rvsc2026/%E6%B5%B7%E6%8A%A55.pdf)**（阎明铸、蔡玮霖、罗云翔）
+
+  一套面向 RuyiSDK IDE 插件的自动化 GUI 测试方案，依托大模型驱动界面探索，以语义区域匹配替代传统固定脚本，测试失败可复现、留存完整证据链，解决 IDE 自动化测试标准化难题。
+
+- **[一种将 RISC-V Sail 模型高效应用于芯片验证的方法](https://mirror.iscas.ac.cn/ruyisdk/humans/events/rvsc2026/An%20Efficient%20Approach%20to%20Apply%20the%20RISC-V%20Sail%20Model%20to%20Chip.pdf)**（阎明铸、罗云翔）
+
+  以 Sail 形式化语义作为正确性基准，搭配 Pydrofoil 高性能执行路径，仅约 800 行 Python 适配层即可对接香山 difftest 验证框架，替换传统 NEMU 参考模型，以较低迁移成本完成芯片验证工作。
+
+- **[Sail-RISCV-WASM：浏览器原生 RISC-V 工具链与调试工作台](https://mirror.iscas.ac.cn/ruyisdk/humans/events/rvsc2026/%E6%B5%B7%E6%8A%A52.pdf)**（阎明铸、罗云翔）
+
+  完全运行于浏览器 WebWorker，无需后端服务器。在网页内完成汇编编译生成 ELF、指令级调试、源码-反汇编同步高亮，打造零安装、开箱即用的在线 RISC-V 实验环境。
+
+- **[从碎片化到体系化：RISC-V 课程质量评估与系统化重构](https://mirror.iscas.ac.cn/ruyisdk/humans/events/rvsc2026/%E6%B5%B7%E6%8A%A54.pdf)**（张馥媛、罗云翔）
+
+  针对 RISC-V 教育资源零散的现状，结合数据筛选与专家评估重构课程序列。对应的课程频道目前已有 821 个视频，累计 144.1 万播放、4.1 万点赞、2.6 万关注，为开源芯片教育提供可复用实践方案。
+
+![六篇技术海报集中亮相](/img/news/events/202611_riscv_summit_china_2026/posters-overview.webp)
+
+## 六大实机演示，覆盖开发全链路
+
+在独立展区，RuyiSDK 团队搭建六项实机演示，完整还原从拿到开发板、配置环境、编码调试、性能加速，到 AI 辅助开发、教学实践的完整开发流程。
+
+**RuyiSDK——面向 RISC-V 软件生态的一站式开发工具**：RuyiSDK 是面向 RISC-V 软件生态打造的一站式开发工具，以 ruyi 包管理器为核心枢纽，整合完整工具链、模拟器、调试组件等能力，面向广大开发者降低 RISC-V 平台开发门槛。本次展出重点呈现 RuyiSDK 在多款芯片、开发板以及多主流操作系统上的生态适配成果，依托峰会平台开展技术交流，联动社区共建 RISC-V 软硬件生态。
+
+- **Ruyi 包管理器演示**（蔡玮霖、王雪瑞）：现场演示 ruyi 工具核心能力，展示多芯片、多操作系统下的软件包统一管理；展位同步循环播放项目介绍视频，直观呈现图形化 IDE 从编译到调试的完整开发工作流。
+- **「芯动挑战」互动体验**（张松松）：RuyiSDK IDE 结合 CyberCAM 与 K230 板载 KPU，依靠手势识别实现互动竞技小游戏，吸引许多观众上手体验。
+- **OpenCV RVV 加速实测演示**（阎明铸）：同一硬件平台做对照测试，对比 ruyi 安装版本与发行版自带 OpenCV，图像滤波、特征提取等算子实现 **3-8 倍性能加速**，直观展示 RVV 向量化库层带来的性能收益。
+- **镜像刷写工具展示**（Glavo、蔡玮霖）：实机演示 Oh My Ruyi、Ruyi Imager 两款 GUI 工具，展示开发板镜像一键配置、刷写能力。
+- **RuyiCode AI 开发辅助**（马驰）：展示深度对接 RuyiSDK 生态的 AI 编码助手，实现生态内高兼容智能开发。
+- **RISC-V ROS2 机器人开发课堂**（张馥媛）：面向教学场景，交流机器人课程移植实践，展示 RuyiSDK 在高校、培训场景的落地价值。
+
+![独立展区实机演示与交流现场 1](/img/news/events/202611_riscv_summit_china_2026/booth-demo-1.webp)
+
+![独立展区实机演示与交流现场 2](/img/news/events/202611_riscv_summit_china_2026/booth-demo-2.webp)
+
+## 参与共建
+
+展位现场，来自企业、高校、开源社区的朋友们驻足体验，与团队成员交流工具使用疑问、提出功能建议。展会的结束是新的协作起点，我们期待联合更多芯片厂商、教育机构与开源爱好者，降低 RISC-V 开发与学习门槛，共建更加繁荣的本土 RISC-V 软件生态，欢迎各位参与共建。
+
+- **RuyiSDK 生态总站：** [ruyisdk.org](https://ruyisdk.org/)
+- **联系我们：** [contact@ruyisdk.cn](mailto:contact@ruyisdk.cn)
