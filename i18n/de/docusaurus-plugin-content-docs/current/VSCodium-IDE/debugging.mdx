@@ -1,0 +1,31 @@
+---
+sidebar_position: 8
+---
+
+import Launch from './snippets/_launch.mdx';
+
+# Remote-Debugging mit GDB
+
+Mit `F5` im **lokalen Arbeitsbereich auf dem Ubuntu-PC** kompilieren Sie das Programm, übertragen es auf das Board und starten dort `gdbserver` über SSH. Der Cross-Debugger GDB auf dem PC liest die Debug-Symbole aus der lokalen Datei `coremark.exe` und kommuniziert über die Standardein- und -ausgabe mit `gdbserver`. Sie brauchen keinen zusätzlichen Netzwerkport zu öffnen.
+
+## Vor dem Start
+
+1. Prüfen Sie, ob in der Statusleiste **Board: Banana Pi BPI-SM10** steht. Steht dort **Select Board**, wählen Sie das Board aus, um den CDT GDB Debug Adapter zu aktivieren. Fehlt die Boardauswahl, [prüfen Sie, ob der Arbeitsbereich als vertrauenswürdig eingestuft ist](/docs/VSCodium-IDE/build#board-auswählen).
+2. Vergewissern Sie sich, dass `gdbserver` auf dem Board installiert ist und die [Aufgabe zum Ausführen von CoreMark](/docs/VSCodium-IDE/execution) funktioniert. Warten Sie, bis der vorherige Lauf beendet ist.
+3. Erstellen Sie im Projektverzeichnis `.vscode/launch.json` und fügen Sie den folgenden JSON-Code ein. Verwenden Sie dieselbe SSH-Adresse und denselben Programmpfad auf dem Board wie in `tasks.json`. Speichern Sie die Datei. Wenn es bereits eine `launch.json` gibt, ergänzen Sie nur das Array `configurations` um das neue Konfigurationsobjekt.
+
+<Launch />
+
+Der Wert von `preLaunchTask` muss genau mit dem Namen der Übertragungsaufgabe in `tasks.json` übereinstimmen. Im Beispiel hängt **CoreMark: Auf das Board übertragen** von **CoreMark: Kompilieren** ab. Verwenden Sie hier nicht **CoreMark: Auf dem K3 ausführen**, denn `gdbserver` startet das Programm selbst. Schlägt das Kompilieren oder die Übertragung fehl, beheben Sie den Fehler, statt eine veraltete Programmversion zu debuggen.
+
+Lassen Sie bei dieser Konfiguration `watcher.autoUpload` in SFTPresso ausgeschaltet, um doppelte Übertragungen zu vermeiden. Wenn Sie stattdessen den [automatischen Upload mit SFTPresso](/docs/VSCodium-IDE/deployment) nutzen möchten, entfernen Sie die Zeile mit `preLaunchTask`. Dann startet `F5` nur den Debugger. Kompilieren Sie nach jeder Änderung zuerst mit `Strg+Umschalt+B`, prüfen Sie den Erfolg des Builds und warten Sie mit `F5`, bis der Upload abgeschlossen ist.
+
+## Haltepunkt setzen und Anzahl der Durchläufe prüfen
+
+1. Öffnen Sie `core_main.c` und suchen Sie die beiden Aufrufe von `iterate(&results[0]);`. Klicken Sie links neben der Zeilennummer des **zweiten Aufrufs**, um einen Haltepunkt zu setzen. Der erste Aufruf dient dazu, die Anzahl der Durchläufe zu schätzen. Er entfällt, wenn Sie die Anzahl vorgeben.
+2. Wählen Sie unter **Run and Debug** die Konfiguration **CoreMark auf dem K3 debuggen** und drücken Sie `F5`. Das Programm sollte am Haltepunkt anhalten.
+3. Fügen Sie unter **Watch** den Ausdruck `results[0].iterations` hinzu. Der Wert sollte `200000` betragen. Das ist die Anzahl der Durchläufe, die Sie dem Programm auf dem Board übergeben haben.
+
+   [![CoreMark hält in Zeile 229 an. Watch zeigt für results[0].iterations den Wert 200000 an.](@site/docs/VSCodium-IDE/image/debug-en.webp)](@site/docs/VSCodium-IDE/image/debug-en.webp)
+
+4. Drücken Sie `F10`, um den Aufruf in einem Schritt auszuführen. Das kann einige Sekunden dauern, da dabei der gesamte Benchmark läuft. Bei CoreMark 1.0.1 hielt das Programm in unserem Test nach Zeile 229 in Zeile 231 an. Drücken Sie erneut `F5`. In der **Debug Console** sollten die Meldung `Correct operation validated.` und der Hinweis auf das reguläre Programmende erscheinen.

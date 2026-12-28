@@ -24,8 +24,16 @@
     "description": "The label for category RuyiSDK IDE in sidebar tutorialSidebar"
   },
   "sidebar.tutorialSidebar.category.RuyiSDK IDE.link.generated-index.description": {
-    "message": "RuyiSDK IDE user guide",
+    "message": "Cross-compile a program in the VSCodium-based RuyiSDK IDE, then run and debug it on a RISC-V board.",
     "description": "The generated-index page description for category RuyiSDK IDE in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.RuyiSDK Eclipse IDE": {
+    "message": "RuyiSDK Eclipse IDE",
+    "description": "The label for category RuyiSDK Eclipse IDE in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.RuyiSDK Eclipse IDE.link.generated-index.description": {
+    "message": "RuyiSDK IDE user guide",
+    "description": "The generated-index page description for category RuyiSDK Eclipse IDE in sidebar tutorialSidebar"
   },
   "sidebar.tutorialSidebar.category.IDE 使用案例": {
     "message": "IDE Use Cases",

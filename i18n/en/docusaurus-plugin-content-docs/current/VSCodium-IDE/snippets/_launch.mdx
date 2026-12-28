@@ -1,0 +1,25 @@
+```json title=".vscode/launch.json"
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "CoreMark on K3",
+      "type": "gdbtarget",
+      "request": "attach",
+      "preLaunchTask": "CoreMark: Deploy",
+      "cwd": "${workspaceFolder}",
+      "program": "${workspaceFolder}/coremark.exe",
+      "gdb": "${workspaceFolder}/../venv/bin/riscv64-ruyisdk-linux-gnu-gdb",
+      "preConnectCommands": ["set sysroot ${workspaceFolder}/../venv/sysroot"],
+      "target": {
+        "type": "remote",
+        "parameters": [
+          "|", "ssh", "-T", "-o", "BatchMode=yes", "bianbu@192.0.2.10",
+          "gdbserver", "-", "/home/bianbu/coremark/coremark.exe",
+          "0", "0", "0x66", "200000", "7", "1", "2000"
+        ]
+      }
+    }
+  ]
+}
+```

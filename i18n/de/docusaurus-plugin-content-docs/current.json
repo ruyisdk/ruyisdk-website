@@ -20,12 +20,20 @@
     "description": "The generated-index page description for category 使用案例 in sidebar tutorialSidebar"
   },
   "sidebar.tutorialSidebar.category.RuyiSDK IDE": {
-    "message": "RuyiSDK-IDE",
+    "message": "RuyiSDK IDE",
     "description": "The label for category RuyiSDK IDE in sidebar tutorialSidebar"
   },
   "sidebar.tutorialSidebar.category.RuyiSDK IDE.link.generated-index.description": {
-    "message": "Benutzerhandbuch zur RuyiSDK-IDE",
+    "message": "Kompilieren Sie ein Programm in der auf VSCodium basierenden RuyiSDK IDE und führen Sie es auf einem RISC-V-Board im Debugger aus.",
     "description": "The generated-index page description for category RuyiSDK IDE in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.RuyiSDK Eclipse IDE": {
+    "message": "RuyiSDK Eclipse IDE",
+    "description": "The label for category RuyiSDK Eclipse IDE in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.RuyiSDK Eclipse IDE.link.generated-index.description": {
+    "message": "Benutzerhandbuch zur RuyiSDK-IDE",
+    "description": "The generated-index page description for category RuyiSDK Eclipse IDE in sidebar tutorialSidebar"
   },
   "sidebar.tutorialSidebar.category.IDE 使用案例": {
     "message": "IDE-Anwendungsfälle",

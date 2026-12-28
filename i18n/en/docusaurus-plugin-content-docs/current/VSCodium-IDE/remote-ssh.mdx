@@ -1,0 +1,21 @@
+---
+sidebar_position: 9
+---
+
+# Remote Development with SSH
+
+Use **Open Remote - SSH** to open a project that already lives on the board. When you save a file in the remote window, the IDE writes it directly to the board. No separate SFTP upload is needed.
+
+## Connect to the Board
+
+1. On your PC, run `ssh bianbu@192.0.2.10` with your own username and address. Verify the host key fingerprint the first time you connect. Once you have logged in, type `exit` to return to the PC.
+2. In the IDE, press `Ctrl+Shift+P`, search for **Connect to Host...**, and choose the command provided by **Open Remote - SSH**. Enter the same SSH destination.
+3. Wait for the remote server to install. When the new window's status bar shows **SSH** and the host name, choose **File → Open Folder** and open the project directory on the board.
+
+If the board cannot download the remote server but your PC can, set `remote.SSH.localServerDownload` to `always` in the IDE's user settings on your PC and reconnect. The extension downloads the server on the PC and transfers it over SSH.
+
+## Check Where Commands Run
+
+In the remote window, choose **Terminal → New Terminal** and run `uname -m`. On the K3, expect `riscv64`. If you already [deployed CoreMark](/docs/VSCodium-IDE/deployment), you can run `~/coremark/coremark.exe` here.
+
+The [cross-compilation](/docs/VSCodium-IDE/build) and [GDB debugging](/docs/VSCodium-IDE/debugging) steps use the toolchain on the PC. Switch back to the local Ubuntu workspace for those steps.

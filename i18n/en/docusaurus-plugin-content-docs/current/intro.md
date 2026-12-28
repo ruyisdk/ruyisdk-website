@@ -46,9 +46,9 @@ This package manager is an online software repository that provides the followin
 8. GUI (TODO)
 ```
 
-### [Ruyi IDE](/docs/category/ruyisdk-ide)
+### [RuyiSDK IDE](/docs/category/VSCodium-IDE/)
 
-This IDE is a development toolbox designed for the RISC-V architecture. Developers can easily obtain it through the RuyiSDK Package Manager, enabling efficient code writing and debugging for real-world development scenarios. Using the package manager, developers can access toolchains, debugging tools, and simulators, allowing them to write and debug programs either on simulators or RISC-V development boards.
+RuyiSDK IDE is a RISC-V development environment based on VSCodium. You can use Ruyi to manage toolchains in the IDE, cross-compile programs on your PC, and deploy them to a RISC-V board to run and debug them.
 
 ### [Community](/about)
 

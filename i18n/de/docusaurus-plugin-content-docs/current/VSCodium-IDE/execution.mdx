@@ -1,0 +1,40 @@
+---
+sidebar_position: 7
+---
+
+# Kompilieren, übertragen und ausführen
+
+Die Aufgabe **CoreMark: Auf dem K3 ausführen** im lokalen Ubuntu-Fenster kompiliert das Programm, überträgt es auf das Board und startet es dort. Die Ausgabe erscheint im integrierten Terminal. Sie müssen keine separate SSH-Sitzung öffnen.
+
+## Zielgerät festlegen
+
+[Richten Sie die Build-Aufgaben ein](/docs/VSCodium-IDE/tasks) und [prüfen Sie die SSH-Verbindung](/docs/VSCodium-IDE/deployment). Überprüfen Sie dabei den Hostschlüssel und erstellen Sie das Zielverzeichnis auf dem Board. Falls Sie noch auf dem Board angemeldet sind, kehren Sie mit `exit` zum Ubuntu-PC zurück.
+
+Die Aufgaben verwenden die OpenSSH-Befehle `scp` und `ssh` auf dem PC. Sie lesen die Datei `sftp.json` von SFTPresso nicht aus. Falls Sie im vorigen Kapitel den automatischen Upload aktiviert haben, setzen Sie `watcher.autoUpload` in `sftp.json` auf `false` und speichern Sie die Datei, um doppelte Übertragungen zu vermeiden.
+
+Ersetzen Sie in `.vscode/tasks.json` **alle Vorkommen** der folgenden Beispielwerte:
+
+| Beispiel | Ersetzen durch |
+| --- | --- |
+| `bianbu@192.0.2.10` | Benutzername und SSH-Adresse Ihres Boards |
+| `/home/bianbu/coremark/coremark.exe` | Absoluter Pfad auf dem Board einschließlich Dateiname |
+
+Prüfen Sie im Ubuntu-Terminal mit Ihrer eigenen Adresse und Ihrem Zielverzeichnis, ob die Anmeldung ohne Rückfrage funktioniert:
+
+```bash
+ssh -o BatchMode=yes bianbu@192.0.2.10 'test -w /home/bianbu/coremark && uname -m'
+```
+
+Das Terminal sollte ohne Passwortabfrage `riscv64` ausgeben. Bleibt die Ausgabe leer, prüfen Sie das Verzeichnis und die Schreibrechte. Erscheint `Permission denied`, richten Sie die Anmeldung per SSH-Schlüssel ein oder laden Sie den Schlüssel in den `ssh-agent`. Die Aufgaben fragen nicht nach einem Passwort.
+
+## Aufgabe starten
+
+1. Speichern Sie Ihre Änderungen. Drücken Sie `Strg+Umschalt+P`, wählen Sie **Tasks: Run Task** und dann **CoreMark: Auf dem K3 ausführen**.
+2. Durch die Einträge in `dependsOn` startet zuerst **CoreMark: Kompilieren**. Bei Erfolg lädt **CoreMark: Auf das Board übertragen** die Datei `coremark.exe` mit `scp` hoch. Schlägt der Build fehl, bricht die IDE ab, bevor sie eine veraltete Datei überträgt oder ausführt.
+3. Nach der Übertragung startet die IDE über SSH 200.000 Durchläufe auf dem Board. Die Meldung `Correct operation validated.` im Terminal bestätigt die erfolgreiche Prüfung. Die Zahl der Durchläufe pro Sekunde hängt von der Hardware und der Systemlast ab.
+
+[![Prüfsummen und erfolgreiche Validierung von CoreMark im integrierten Terminal](@site/docs/VSCodium-IDE/image/run-shared.webp)](@site/docs/VSCodium-IDE/image/run-shared.webp)
+
+Wenn Sie das Programm nur übertragen möchten, wählen Sie **CoreMark: Auf das Board übertragen**. Fehlt einer vorhandenen Datei auf dem Board das Ausführungsrecht, führen Sie den Befehl `chmod +x` aus dem Abschnitt [CoreMark auf dem Board ausführen](/docs/VSCodium-IDE/deployment) aus.
+
+Mit derselben Aufgabe zur Dateiübertragung können Sie auch [das Remote-Debugging starten](/docs/VSCodium-IDE/debugging).

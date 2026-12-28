@@ -1,0 +1,45 @@
+---
+sidebar_position: 3
+---
+
+# Cross-Compile CoreMark
+
+On the Ubuntu PC where you [installed RuyiSDK IDE](/docs/VSCodium-IDE/installation), make sure GNU Make and `file` are available. You can build without connecting the board.
+
+## Prepare the Toolchain and Source
+
+Start in an empty directory in the **IDE terminal on Ubuntu**. The `gnu-ruyisdk` toolchain provides both GCC and GDB for a Linux target. Skip `ruyi install` if you already have this toolchain.
+
+```bash
+mkdir -p ~/k3-demo
+cd ~/k3-demo
+ruyi install toolchain/gnu-ruyisdk
+ruyi venv -t gnu-ruyisdk generic venv
+ruyi extract source/coremark
+```
+
+The `venv` directory contains the toolchain entry points and the target headers and libraries. It sits beside the extracted `coremark-1.0.1` source folder. If Ruyi extracts a different version, use that folder name below.
+
+## Select the Board
+
+1. Choose **File → Open Folder** and open `~/k3-demo/coremark-1.0.1`, not its parent directory.
+2. If the status bar shows **Restricted Mode**, the board selector is hidden. If you trust the project, click **Manage** in the banner at the top of the window and choose **Trust** on the **Workspace Trust** page.
+3. Click **Select Board** in the status bar, type `BPI-SM10` in **Workspace Boards**, and choose **Banana Pi BPI-SM10** (SpacemiT K3).
+
+   [![Workspace Boards picker with Banana Pi BPI-SM10 (SpacemiT K3) highlighted](@site/docs/VSCodium-IDE/image/board-en.webp)](@site/docs/VSCodium-IDE/image/board-en.webp)
+
+The status bar should now show **Board: Banana Pi BPI-SM10**. SFTPresso and CDT GDB Debug Adapter are now enabled for this workspace.
+
+## Build and Check the Target Architecture
+
+Open a new terminal and run these commands in the source directory containing `Makefile`:
+
+```bash
+make PORT_DIR=linux64 \
+  CC="$PWD/../venv/bin/riscv64-ruyisdk-linux-gnu-gcc" \
+  PORT_CFLAGS="-O2 -g -static" \
+  compile
+file coremark.exe
+```
+
+The `compile` target builds the program without trying to run it on the PC. `-g` keeps debug information, and `-static` avoids a dependency on the board's shared library versions. Despite the `.exe` suffix, `file` should report `ELF 64-bit` and `RISC-V`. If it reports `x86-64`, check `CC`, run `make PORT_DIR=linux64 clean`, and rebuild.

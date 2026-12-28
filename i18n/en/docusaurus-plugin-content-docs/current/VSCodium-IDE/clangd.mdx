@@ -1,0 +1,58 @@
+---
+sidebar_position: 4
+---
+
+# C/C++ Completion and Navigation
+
+`core_main.c` calls `core_bench_list` twice. Where is the function defined, and which files reference it? Use the [CoreMark cross-compilation workspace](/docs/VSCodium-IDE/build) on your Ubuntu PC to find out. No board connection is needed.
+
+## Install Bear and clangd
+
+The IDE bundles the clangd extension and enables it globally, regardless of board selection. The extension connects to a language server. Install the `clangd` server executable and Bear, the tool that records compiler commands, on **the Ubuntu PC**:
+
+```bash
+sudo apt install bear clangd
+bear --version
+clangd --version
+```
+
+We tested these steps on Ubuntu 24.04 with Bear 3.1.3 and clangd 18.1.3.
+
+## Record the Build
+
+In the IDE terminal, go to the CoreMark source folder containing `Makefile` and prefix the build command with `bear --`:
+
+```bash
+bear -- make PORT_DIR=linux64 \
+  CC="$(realpath ../venv/bin)/riscv64-ruyisdk-linux-gnu-gcc" \
+  PORT_CFLAGS="-O2 -g -static" \
+  compile
+```
+
+Look for `compile_commands.json` alongside `coremark.exe`. Open it, find `core_main.c`, and check that the compiler comes from `venv/bin`. This compilation database tells clangd which flags apply to each source file.
+
+## Locate RISC-V Headers
+
+Activating a Ruyi virtual environment changes the environment in its terminal. To let clangd query the cross-compilers for the target architecture and header paths, run the following in the same source folder to generate a workspace setting:
+
+```bash
+bin=$(realpath ../venv/bin)
+printf '{"clangd.arguments":["--query-driver=%s,%s"]}\n' \
+  "$bin/riscv64-ruyisdk-linux-gnu-gcc" \
+  "$bin/riscv64-ruyisdk-linux-gnu-g++"
+```
+
+1. Press `Ctrl+Shift+P` and search for **Open Workspace Settings (JSON)** to open `.vscode/settings.json` for this workspace.
+2. Merge the printed JSON into the settings. If `clangd.arguments` already exists, add or replace just the `--query-driver` entry and keep your other arguments. This option lets clangd execute the listed compilers. Use only trusted compiler paths, not wildcards.
+3. Open `core_main.c`, run **clangd: Restart language server** from the Command Palette, and wait for indexing to finish.
+
+## Verify Navigation and Completion
+
+1. Place the cursor on the first call to `core_bench_list` in `core_main.c`. Press `F12` to jump to the function definition in `core_list_join.c`.
+2. Press `Shift+F12` to find all references. CoreMark 1.0.1 has four matches: two calls in `core_main.c`, the declaration in `coremark.h`, and the definition in `core_list_join.c`.
+
+   [![References pane showing one match in core_list_join.c, two in core_main.c and one in coremark.h](@site/docs/VSCodium-IDE/image/references-shared.webp)](@site/docs/VSCodium-IDE/image/references-shared.webp)
+
+3. Return to `core_main.c` and find `results[0].iterations`. Place the cursor just after the dot and press `Ctrl+Space` or run **Trigger Suggest** from the Command Palette. Look for `iterations` in the completion list.
+
+If the build succeeds but the editor cannot find `bits/wordsize.h` or the C++ header `cstdio`, compare the compiler paths in the database with those in `--query-driver`. Regenerate both the database and the workspace argument after moving the project or switching toolchains. For C++ projects, make sure Bear also recorded the actual G++ compilation commands.
