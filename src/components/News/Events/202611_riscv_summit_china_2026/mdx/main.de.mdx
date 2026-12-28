@@ -1,0 +1,71 @@
+# RuyiSDK auf dem 6. RISC-V Summit China: Gemeinsamer Ausbau des RISC-V-Hard- und Software-Ökosystems
+
+> - [Originalartikel auf Chinesisch (WeChat)](https://mp.weixin.qq.com/s?__biz=Mzg3MzkxMTE4NQ==&mid=2247487377&idx=1&sn=e04e438581ef42889462306da47f30d8)
+
+Der 6. RISC-V Summit China ging im Shenzhen Convention & Exhibition Center (Futian) erfolgreich zu Ende. Die Konferenz brachte führende Branchenexperten, Chiphersteller und Open-Source-Organisationen zusammen und erreichte über 3.600 Fachbesucher vor Ort sowie mehr als 800.000 Online-Teilnehmende. Mit **zwei Fachvorträgen, sechs technischen Postern und einem eigenen Open-Source-Stand** präsentierte das RuyiSDK-Team aktuelle Open-Source-Ergebnisse zu Paketverwaltung, Toolchains, Compiler-Optimierung, Chip-Verifikation, KI-gestützter Entwicklung und RISC-V-Lehre und tauschte sich intensiv vor Ort mit Industrie und Community aus.
+
+## Fachvorträge im Teilforum
+
+Im Teilforum für Embedded, IoT und intelligente Hardware hielt das Team zwei Themenvorträge.
+
+![Yunxiang Luo bei seinem Vortrag über RISC-V-Kursportierung und den Aufbau des RuyiSDK-Ökosystems](/img/news/events/202611_riscv_summit_china_2026/talk-course-porting.webp)
+
+**Yunxiang Luo stellte _„RISC-V-Kursportierungsmethoden und Aufbau des RuyiSDK-Ökosystems“_ (《RISC-V 课程移植方法与 RuyiSDK 生态建设》) vor** und formulierte drei Leitlinien: „die Tür öffnen, den Weg ebnen, die Menschen befähigen“. Auf Basis von RuyiSDK als einheitlichem Fundament laufen Simulation und Visualisierung auf dem Host oder in der Cloud, während Treiber, SLAM und KI-Inferenz auf RISC-V-Boards ausgeführt werden. Ein schrittweiser Portierungs- und Verifikationsablauf – ergänzt durch Entwicklungsbeispiele und eine RISC-V-Betriebssystem-Support-Matrix – unterstützt Lehrveranstaltungen zu maschinellem Lernen, großen Sprachmodellen und ROS 2, senkt die Einstiegshürde in die RISC-V-Programmierung und fördert die Ausbildung neuer Entwickler.
+
+![Zhuo Meng bei seinem Vortrag über RVV-Optimierung in Go](/img/news/events/202611_riscv_summit_china_2026/talk-go-rvv.webp)
+
+**Zhuo Meng präsentierte _„RISC-V-Vektorerweiterung meistern: Praxiseinsatz der RVV-Optimierung in Go“_ (《驾驭 RISC-V 向量扩展：Go 语言基于 RVV 优化实战》)**. Der Vortrag beleuchtete die Anbindung verwalteter Sprachlaufzeiten an die RISC-V-Vektorerweiterung (RVV) – darunter adaptive Vektorlängen, Assembler-Stubs und Inline-Optimierungen – und zeigte Lösungsansätze für energieeffiziente, leistungsstarke Edge-Anwendungen. Im Publikum entspann sich eine lebhafte Diskussion über Performance-Tuning und produktive Einsatzszenarien.
+
+## Sechs technische Poster im Überblick
+
+Im Posterbereich der Konferenz stellte das RuyiSDK-Team sechs technische Poster zu Toolchains, Tests, Compiler-Tuning, Chip-Verifikation und Bildungsökosystem vor:
+
+- **[Ruyi-Paketmanager: Eine umfassende, integrierte Entwicklungsumgebung für RISC-V-Entwickler](https://mirror.iscas.ac.cn/ruyisdk/humans/events/rvsc2026/%E6%B5%B7%E6%8A%A53.pdf)** (Weilin Cai, Xuerui Wang, Yunxiang Luo)
+
+  Mit einem Metadaten-Index als Kern einer einheitlichen Ressourcenverwaltung verknüpft der Ruyi Packages Index CPUs/MCUs, Entwicklungsboards und ISA-Merkmale wartbar mit Toolchains, Emulatoren, Firmware und Systemabbildern und senkt so den Aufwand für Kompatibilitätsprüfungen. Der Index umfasst inzwischen **über 328 Softwarepakete, mehr als 265 Abbilder im Flashing-Assistenten und über 41 Entwicklungsboards**; das Projekt ist auf PyPI veröffentlicht sowie in den Paketquellen von RevyOS und Bianbu verfügbar.
+
+- **[RuyiTuner: Ein LLVM-Tuning-Werkzeug auf Basis der Analyse von Optimierungssynergien](https://mirror.iscas.ac.cn/ruyisdk/humans/events/rvsc2026/RVSC2026_89ZCA3_Final-RuyiTuner.pdf)** (Ningning Shi, Haolin Pan, Jinyuan Dong, Lianghong Huang, Mingjie Xing)
+
+  Im Gegensatz zu starren Übersetzungspipelines analysiert das Werkzeug Synergieeffekte zwischen Compiler-Optimierungen, durchsucht Optimierungssequenzen mittels genetischer Algorithmen, findet automatisch bessere Compiler-Konfigurationen und schließt damit eine Lücke im automatischen Compiler-Tuning für RISC-V.
+
+- **[KI-gestütztes Testen grafischer Anwendungen für RISC-V](https://mirror.iscas.ac.cn/ruyisdk/humans/events/rvsc2026/%E6%B5%B7%E6%8A%A55.pdf)** (Mingzhu Yan, Weilin Cai, Yunxiang Luo)
+
+  Eine automatisierte GUI-Testlösung für RuyiSDK-IDE-Plugins: Große Sprachmodelle steuern die Oberflächenerkundung, semantische Bereichserkennung ersetzt starre Skripte, und fehlgeschlagene Tests bleiben samt vollständiger Beweiskette reproduzierbar – ein wichtiger Schritt zur Standardisierung automatisierter IDE-Tests.
+
+- **[Ein effizienter Ansatz zur Anwendung des RISC-V-Sail-Modells in der Chip-Verifikation](https://mirror.iscas.ac.cn/ruyisdk/humans/events/rvsc2026/An%20Efficient%20Approach%20to%20Apply%20the%20RISC-V%20Sail%20Model%20to%20Chip.pdf)** (Mingzhu Yan, Yunxiang Luo)
+
+  Mit der formalen Semantik von Sail als Korrektheitsreferenz und dem schnellen Ausführungspfad von Pydrofoil genügen rund 800 Zeilen Python-Adaptercode für die Anbindung an das Verifikationsframework XiangShan `difftest` – das ersetzt das klassische NEMU-Referenzmodell bei geringem Migrationsaufwand.
+
+- **[Sail-RISCV-WASM: Browser-native RISC-V-Toolchain und Debugging-Werkbank](https://mirror.iscas.ac.cn/ruyisdk/humans/events/rvsc2026/%E6%B5%B7%E6%8A%A52.pdf)** (Mingzhu Yan, Yunxiang Luo)
+
+  Läuft vollständig in Browser-WebWorkern ohne Backend-Server. Im Browser lassen sich Assembler-Code zu ELF übersetzen, Befehle einzeln debuggen sowie Quellcode und Disassembly synchron hervorheben – eine sofort nutzbare Online-RISC-V-Experimentierumgebung ohne Installation.
+
+- **[Von der Fragmentierung zur Systematik: Qualitätsbewertung und systematische Neustrukturierung von RISC-V-Kursen](https://mirror.iscas.ac.cn/ruyisdk/humans/events/rvsc2026/%E6%B5%B7%E6%8A%A54.pdf)** (Fuyuan Zhang, Yunxiang Luo)
+
+  Als Antwort auf verstreute RISC-V-Lehrmaterialien kombiniert dieser Ansatz datenbasierte Vorauswahl mit Expertenbewertungen zur Neugestaltung von Kursreihen. Der zugehörige Kurskanal zählt derzeit 821 Videos mit 1,441 Millionen Aufrufen, 41.000 Likes und 26.000 Abonnenten und liefert ein wiederverwendbares Praxismodell für die offene Chip-Ausbildung.
+
+![Übersicht der sechs technischen Poster von RuyiSDK](/img/news/events/202611_riscv_summit_china_2026/posters-overview.webp)
+
+## Sechs Live-Demos entlang der gesamten Entwicklungskette
+
+Am eigenen Ausstellungsstand richtete das RuyiSDK-Team sechs Hardware-Demos ein, die den gesamten Entwicklungsprozess abbilden – vom Auspacken des Boards über Einrichtung, Programmierung, Debugging und Performance-Beschleunigung bis hin zu KI-Assistenz und Lehre.
+
+**RuyiSDK – Das zentrale Entwicklungswerkzeug für das RISC-V-Software-Ökosystem:** Mit dem Paketmanager `ruyi` als Dreh- und Angelpunkt bündelt RuyiSDK vollständige Toolchains, Emulatoren und Debugging-Komponenten, um den Einstieg auf RISC-V-Plattformen zu erleichtern. Auf dem Stand standen die Ökosystem-Anpassungen für verschiedene SoCs, Entwicklungsboards und führende Betriebssysteme sowie der gemeinschaftliche Ausbau des Hard- und Software-Ökosystems im Mittelpunkt.
+
+- **Demo des Ruyi-Paketmanagers** (Weilin Cai, Xuerui Wang): Live-Vorführung der einheitlichen Paketverwaltung über mehrere Chips und Betriebssysteme hinweg sowie ein begleitendes Projektvideo zum durchgängigen Build- und Debug-Workflow in der grafischen IDE.
+- **Interaktive „Chip-Motion-Challenge“** (Songsong Zhang): Die RuyiSDK-IDE kombiniert CyberCAM mit der integrierten KPU des K230 zu einem gestenbasierten Geschicklichkeitsspiel, das zahlreiche Besucher selbst ausprobierten.
+- **OpenCV-RVV-Beschleunigungsbenchmark** (Mingzhu Yan): Direkter Vergleich auf identischer Hardware zwischen der über `ruyi` installierten und der vorinstallierten Distributionsversion von OpenCV – mit einer **3–8-fachen Beschleunigung** bei Bildfilter- und Merkmalsextraktions-Operatoren dank RVV-Vektorisierung.
+- **Werkzeuge zum Flashen von Systemabbildern** (Glavo, Weilin Cai): Praxisvorführung der beiden GUI-Tools **Oh My Ruyi** und **Ruyi Imager** für die Konfiguration und das Flashen von Board-Images mit einem Klick.
+- **KI-Entwicklungsassistenz mit RuyiCode** (Chi Ma): Vorstellung eines tief in das RuyiSDK-Ökosystem integrierten KI-Programmierassistenten für hochkompatible, intelligente Entwicklung.
+- **RISC-V-ROS-2-Robotikunterricht** (Fuyuan Zhang): Austausch zu praxiserprobten Kursportierungen für Hochschulen und Schulungen sowie zum Einsatz von RuyiSDK in der Lehre.
+
+![Live-Demos und Fachgespräche am RuyiSDK-Open-Source-Stand 1](/img/news/events/202611_riscv_summit_china_2026/booth-demo-1.webp)
+
+![Live-Demos und Fachgespräche am RuyiSDK-Open-Source-Stand 2](/img/news/events/202611_riscv_summit_china_2026/booth-demo-2.webp)
+
+## Gemeinsam mitgestalten
+
+Am Stand testeten Besucher aus Unternehmen, Hochschulen und Open-Source-Communities die Werkzeuge, stellten Praxisfragen und brachten Verbesserungsvorschläge ein. Das Ende der Messe ist zugleich der Auftakt für neue Kooperationen: Wir freuen uns darauf, gemeinsam mit weiteren Chipherstellern, Bildungseinrichtungen und Open-Source-Enthusiasten die Einstiegshürden für RISC-V zu senken und ein lebendiges RISC-V-Software-Ökosystem aufzubauen.
+
+- **RuyiSDK-Portal:** [ruyisdk.org](https://ruyisdk.org/)
+- **Kontakt:** [contact@ruyisdk.cn](mailto:contact@ruyisdk.cn)
