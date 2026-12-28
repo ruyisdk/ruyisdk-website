@@ -1,4 +1,4 @@
-# Hello World für Sipeed Lichee Pi 4A mit der RuyiSDK-IDE bauen und debuggen
+# Hello World für Sipeed Lichee Pi 4A mit der RuyiSDK Eclipse IDE bauen und debuggen
 
 ## Testumgebung
 

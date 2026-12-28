@@ -1,4 +1,4 @@
-# Build and Debug Hello World on Sipeed Lichee Pi 4A with RuyiSDK IDE
+# Build and Debug Hello World on Sipeed Lichee Pi 4A with RuyiSDK Eclipse IDE
 
 ## Test Environment
 
