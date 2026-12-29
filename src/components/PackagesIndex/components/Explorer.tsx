@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useLocation } from '@docusaurus/router';
 import { getEntities, getPackages, getHierarchy, getVendors } from '../api';
 import { Search, Cpu, Factory, Tag, X, Filter } from 'lucide-react';
 import { useI18n } from '../i18n';
@@ -23,6 +24,7 @@ let isRestoring = false;
 
 export default function Explorer() {
   const { locale, t } = useI18n();
+  const location = useLocation();
   const vendorLocale = locale === 'zh-CN' ? 'zh-Hans' : 'en';
   const mainRef = React.useRef<HTMLDivElement>(null);
   const [entities, setEntities] = useState<Entity[]>(cachedEntities || []);
@@ -30,7 +32,8 @@ export default function Explorer() {
   const [hierarchy, setHierarchy] = useState<Record<string, string[]>>(cachedHierarchy || {});
   const [vendors, setVendors] = useState<VendorMap>(cachedVendors[vendorLocale] || {});
   const [loading, setLoading] = useState(!cachedEntities || !cachedVendors[vendorLocale]);
-  const [activeTab, setActiveTab] = useState<'devices' | 'packages'>(lastActiveTab);
+  // Keep SSR and initial client render identical; sync query params after mount.
+  const [activeTab, setActiveTab] = useState<'devices' | 'packages'>('devices');
   const [searchQuery, setSearchQuery] = useState(lastSearchQuery);
   const [selectedVendors, setSelectedVendors] = useState<Set<string>>(lastSelectedVendors);
   const [selectedCpus, setSelectedCpus] = useState<Set<string>>(lastSelectedCpus);
@@ -42,6 +45,11 @@ export default function Explorer() {
       history.scrollRestoration = 'manual';
     }
   }, []);
+
+  useEffect(() => {
+    const tab = new URLSearchParams(location.search).get('tab');
+    setActiveTab(tab === 'packages' || tab === 'devices' ? tab : lastActiveTab);
+  }, [location.search]);
 
   useEffect(() => {
     lastActiveTab = activeTab;

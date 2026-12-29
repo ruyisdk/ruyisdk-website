@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="RuyiSDK 2026.12 Release">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A2C7E"/>
+      <stop offset="55%" stop-color="#1648B8"/>
+      <stop offset="100%" stop-color="#2D6BE0"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F5C451"/>
+      <stop offset="100%" stop-color="#FBE3A0"/>
+    </linearGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <circle cx="1010" cy="150" r="260" fill="#79A8FF" fill-opacity="0.14"/>
+  <circle cx="180" cy="700" r="220" fill="#F5C451" fill-opacity="0.09"/>
+
+  <!-- All content is centered inside x=230..970 so 1:1 news-card crops keep it intact. -->
+  <g text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <rect x="385" y="86" width="430" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.14"/>
+    <text x="600" y="116" font-size="21" font-weight="600" fill="#E8F0FF" letter-spacing="1.5">PRODUCT RELEASE · 2026.12</text>
+
+    <text x="600" y="300" font-size="112" font-weight="800" fill="#FFFFFF" letter-spacing="-2">RuyiSDK</text>
+    <text x="600" y="430" font-size="128" font-weight="800" fill="url(#gold)" letter-spacing="-2">2026.12</text>
+
+    <rect x="550" y="492" width="100" height="6" rx="3" fill="url(#gold)"/>
+    <text x="600" y="556" font-size="28" font-weight="500" fill="#DCE7FF">RISC-V Development Suite · Product Manifest</text>
+    <text x="600" y="602" font-size="22" font-weight="400" fill="#AFC8F8">ruyi 1.0.0  ·  VS Code Extension 1.0.0  ·  IDE 1.0.0</text>
+
+    <g font-size="18" font-weight="600" fill="#FFFFFF">
+      <rect x="242" y="664" width="196" height="52" rx="26" fill="#FFFFFF" fill-opacity="0.13"/>
+      <text x="340" y="697">Package Manager</text>
+      <rect x="450" y="664" width="168" height="52" rx="26" fill="#FFFFFF" fill-opacity="0.13"/>
+      <text x="534" y="697">IDE &amp; Plugins</text>
+      <rect x="630" y="664" width="140" height="52" rx="26" fill="#FFFFFF" fill-opacity="0.13"/>
+      <text x="700" y="697">Toolchains</text>
+      <rect x="782" y="664" width="176" height="52" rx="26" fill="#FFFFFF" fill-opacity="0.13"/>
+      <text x="870" y="697">QEMU &amp; More</text>
+    </g>
+  </g>
+</svg>

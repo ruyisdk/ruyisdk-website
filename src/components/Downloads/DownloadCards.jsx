@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import Translate from '@docusaurus/Translate';
 import ArchSelectModal from './ArchSelectModal';
-import { ExtensionSection, ImagerSection, PackageManagerSection } from './ProductSections';
+import { ExtensionSection, ImagerSection, PackageManagerSection, RuyiSdkIdeSection } from './ProductSections';
 import { detectSource, extractFileName, getLocalePrefixFromPathname, withLocalePrefix } from './downloadUtils';
 import useLatestReleases from './useLatestReleases';
 
@@ -104,6 +104,7 @@ export default function DownloadCards({
           onOpenLatest={handleOpenLatest}
         />
         <ImagerSection sectionId={sectionIds.imager} />
+        <RuyiSdkIdeSection sectionId={sectionIds.ide} />
         <ExtensionSection
           sectionId={sectionIds.vscodeExtension}
           titleId="downloads.vscode.title"
