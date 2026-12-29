@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Box, CodeXml, HardDriveDownload } from 'lucide-react';
+import { Box, CodeXml, HardDriveDownload, Monitor } from 'lucide-react';
 import Translate, { translate } from '@docusaurus/Translate';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
@@ -354,6 +354,45 @@ export function ImagerSection({ sectionId }) {
       <ExternalLinks links={[
         { href: docsUrl, label: <Translate id="downloads.viewDocs">安装文档</Translate> },
         { href: 'https://github.com/ruyisdk/ruyi-imager', external: true, label: <Translate id="imager.source">项目源码</Translate> },
+      ]} />
+    </section>
+  );
+}
+
+export function RuyiSdkIdeSection({ sectionId }) {
+  useBrokenLinks().collectAnchor(sectionId);
+  const docsUrl = useBaseUrl('/docs/IDE/');
+
+  return (
+    <section id={sectionId} className="bg-white dark:bg-[#151b23] rounded-3xl shadow-[0_12px_32px_rgba(10,44,126,0.06)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)] border border-slate-200/90 dark:border-white/10 overflow-hidden scroll-mt-24">
+      <ProductHeader
+        titleId="downloads.ide.title"
+        titleMessage="RuyiSDK IDE"
+        descriptionId="downloads.ide.description"
+        descriptionMessage="面向 RISC-V 开发的一体化桌面集成开发环境"
+        accent="blue"
+        logoSrc="/img/downloads/ruyi-logo-720.svg"
+        logoAlt="RuyiSDK"
+        icon={Monitor}
+      />
+      <div className="p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="text-sm font-semibold text-slate-600 dark:text-slate-300">
+            <Translate id="downloads.source.github">GitHub Release 下载：</Translate>
+          </div>
+          <div className="flex flex-wrap justify-start gap-3">
+            <DownloadButton accent="blue" href="https://github.com/ruyisdk/ruyisdk-ide/releases/latest">
+              <Translate id="downloads.button.latest">最新版本</Translate>
+            </DownloadButton>
+            <DownloadButton variant="secondary" href="https://github.com/ruyisdk/ruyisdk-ide/releases">
+              <Translate id="downloads.button.allVersions">所有版本</Translate>
+            </DownloadButton>
+          </div>
+        </div>
+      </div>
+      <ExternalLinks links={[
+        { href: docsUrl, label: <Translate id="downloads.viewDocs">安装文档</Translate> },
+        { href: 'https://github.com/ruyisdk/ruyisdk-ide', external: true, label: <Translate id="imager.source">项目源码</Translate> },
       ]} />
     </section>
   );

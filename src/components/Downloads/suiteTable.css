@@ -1,0 +1,47 @@
+/* Reset Infima's unlayered table defaults for the foundational software table. */
+.suite-content-table {
+  display: table;
+  width: 100%;
+  margin-bottom: 0;
+  overflow: visible;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.suite-content-table thead tr {
+  background: #f8fafd;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.09);
+}
+
+.suite-content-table th,
+.suite-content-table td {
+  border: 0;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.suite-content-table th {
+  padding: 0.875rem 1.25rem;
+  font-weight: 600;
+}
+
+.suite-content-table td {
+  padding: 1rem 1.25rem;
+}
+
+.suite-content-table tbody tr:not(:last-child) td {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.suite-content-table tbody tr:nth-child(2n) {
+  background: transparent;
+}
+
+html[data-theme='dark'] .suite-content-table thead tr {
+  background: rgba(28, 35, 48, 0.75);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme='dark'] .suite-content-table tbody tr:not(:last-child) td {
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}

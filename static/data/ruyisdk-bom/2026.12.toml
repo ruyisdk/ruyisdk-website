@@ -1,0 +1,46 @@
+# RuyiSDK 2026.12 产品清单
+# 仅列工具组件；基础软件作为内容通过 packages-index 滚动更新
+schema = "ruyisdk-bom/v2"
+
+[release]
+product = "RuyiSDK"
+version = "2026.12"
+released = "2026-12-29"
+
+# 参考快照：当日 packages-index 的提交，仅供追溯，不表示锁定
+[index]
+schema = "v1"
+ref = "66a1f7d62a75047895b10adcd11661ebdab0b74f"
+note = "reference only, subject to rolling updates"
+
+[[components]]
+name = "ruyi"
+kind = "package-manager"
+version = "1.0.0"
+source = "https://github.com/ruyisdk/ruyi"
+tag = "1.0.0"
+download = "https://github.com/ruyisdk/ruyi/releases/tag/1.0.0"
+
+[[components]]
+name = "ruyisdk-vscode-extension"
+kind = "ide-plugin"
+version = "1.0.0"
+source = "https://github.com/ruyisdk/ruyisdk-vscode-extension"
+tag = "1.0.0"
+download = "https://github.com/ruyisdk/ruyisdk-vscode-extension/releases/tag/1.0.0"
+
+[[components]]
+name = "ruyisdk-ide"
+kind = "ide"
+version = "1.0.0"
+source = "https://github.com/ruyisdk/ruyisdk-ide"
+tag = "1.0.0"
+download = "https://github.com/ruyisdk/ruyisdk-ide/releases/tag/1.0.0"
+
+[[components]]
+name = "ruyi-imager"
+kind = "tool"
+version = "1.1.0"
+source = "https://github.com/ruyisdk/ruyi-imager"
+tag = "v1.1.0"
+download = "https://github.com/ruyisdk/ruyi-imager/releases/tag/v1.1.0"

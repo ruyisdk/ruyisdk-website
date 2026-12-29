@@ -2,15 +2,16 @@
 
 ### 安装工具链和开发环境
 
-Ruyi 包管理器是 RuyiSDK 的核心功能组件，提供软件源管理、软件包安装、虚拟环境配置、设备镜像刷写向导、新闻阅读等功能。Ruyi 包管理器本身是一个命令行工具。为了降低使用门槛，并便于与现有集成开发环境结合，RuyiSDK 还提供了 Eclipse 插件和 VS Code 扩展。
+Ruyi 包管理器是 RuyiSDK 的核心功能组件，提供软件源管理、软件包安装、虚拟环境配置、设备镜像刷写向导、新闻阅读等功能。Ruyi 包管理器本身是一个命令行工具。为了降低使用门槛，并便于与现有集成开发环境结合，RuyiSDK 还提供了 IDE 扩展插件、RuyiSDK IDE。
 
-RuyiSDK Eclipse 插件和 VS Code 扩展集成了 Ruyi 包管理器安装器。理想情况下，用户安装插件或扩展后，无需再通过命令行单独完成 Ruyi 包管理器的安装和基本配置。需要注意的是，相关 IDE 集成功能仍在积极完善中。
+IDE 扩展插件和 RuyiSDK IDE 集成了 Ruyi 包管理器安装器。理想情况下，用户安装插件、扩展或 IDE 后，无需再通过命令行单独完成 Ruyi 包管理器的安装和基本配置。需要注意的是，相关 IDE 集成功能仍在积极完善中。
 
 | 安装方式 | 优点 | 缺点 |
 | :--: | :--: | :--: |
-| Ruyi 包管理器 | 功能完整且稳定 | 纯命令行工具，需要熟悉命令行操作 |
-| VS Code 扩展 | 图形化操作，与 VS Code 集成 | 功能仍在积极完善中 |
-| Eclipse 插件 | 图形化操作，与 Eclipse Embedded CDT 集成 | 功能仍在积极完善中 |
+| Ruyi 包管理器 | 功能完整，支持全部特性 | 纯命令行工具，需要熟悉命令行操作 |
+| RuyiSDK IDE | 集成 ruyi 和 IDE 插件的高度集成产品 | 下载包体积大，适合初次安装 |
+| VS Code 扩展 | 图形化操作，在 VS Code / VSCodium 中安装插件使用 | 需提前安装 VS Code / VSCodium |
+| Eclipse 插件 | 图形化操作，与 Eclipse Embedded CDT 集成 | 需提前安装 Eclipse（目前已停止更新） |
 
 ::::tip
 虽然 Ruyi 包管理器、VS Code 扩展和 Eclipse 插件也可以在 Windows 和 macOS 运行，但 RuyiSDK 目前仅在 Linux 下提供完整功能。安装前请阅读 [RuyiSDK 的平台支持情况](/docs/Other/platform-support)，确认目标平台的支持情况。亦可阅读[完整文档](/docs/intro)。
