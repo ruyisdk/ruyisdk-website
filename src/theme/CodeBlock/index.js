@@ -35,6 +35,11 @@ export default function CodeBlockAdapter(props) {
   const customTitle = title || meta.title || '';
   const input = hasInput && typeof meta.input === 'string' ? meta.input : '';
   const copiable = meta.nocopy || meta.noCopy ? false : (meta.copiable ? true : undefined);
+  const metaWrap =
+    meta.wrap === true ||
+    (typeof meta.wrap === 'string' && meta.wrap.toLowerCase() === 'true');
+  const resolvedWrapLongLines =
+    wrapLongLines !== undefined ? Boolean(wrapLongLines) : metaWrap;
 
   return (
     <RuyiCodeBlock
@@ -44,7 +49,7 @@ export default function CodeBlockAdapter(props) {
       copiable={copiable}
       input={input}
       hasInput={hasInput}
-      wrapLongLines={Boolean(wrapLongLines || meta.wrap)}
+      wrapLongLines={resolvedWrapLongLines}
     />
   );
 }

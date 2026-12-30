@@ -152,28 +152,44 @@ export default function CodeBlockBody({
       const rightPadding = isMobile ? 56 : 48;
       const leftPadding = isMobile ? 12 : 20;
 
-      allLines.forEach((line) => {
-        line.style.width = 'auto';
-        line.style.minWidth = '';
-        line.style.display = 'inline-block';
-        line.style.margin = '0';
-        line.style.padding = '0';
-        line.style.boxSizing = '';
-      });
+      let maxLineWidth = 0;
+      if (!wrapLongLines) {
+        allLines.forEach((line) => {
+          line.style.width = 'auto';
+          line.style.minWidth = '';
+          line.style.display = 'inline-block';
+          line.style.margin = '0';
+          line.style.padding = '0';
+          line.style.boxSizing = '';
+        });
 
-      let maxContentWidth = 0;
-      allLines.forEach((line) => {
-        if (line) {
-          line.offsetHeight;
-          const rect = line.getBoundingClientRect();
-          const contentWidth = Math.max(line.scrollWidth, rect.width, line.offsetWidth);
-          if (contentWidth > maxContentWidth) {
-            maxContentWidth = contentWidth;
+        let maxContentWidth = 0;
+        allLines.forEach((line) => {
+          if (line) {
+            line.offsetHeight;
+            const rect = line.getBoundingClientRect();
+            const contentWidth = Math.max(line.scrollWidth, rect.width, line.offsetWidth);
+            if (contentWidth > maxContentWidth) {
+              maxContentWidth = contentWidth;
+            }
           }
-        }
-      });
+        });
 
-      const maxLineWidth = maxContentWidth + rightPadding + leftPadding;
+        maxLineWidth = maxContentWidth + rightPadding + leftPadding;
+      } else {
+        allLines.forEach((line) => {
+          line.style.width = '';
+          line.style.minWidth = '';
+          line.style.margin = '0';
+          line.style.padding = '0';
+          line.style.boxSizing = '';
+        });
+      }
+
+      const responsiveWidth = isMobile ? '100%' : 'calc(100% + 40px)';
+      const lineWidth = wrapLongLines
+        ? responsiveWidth
+        : (maxLineWidth > 0 ? `${maxLineWidth}px` : 'fit-content');
 
       allLines.forEach((line, index) => {
         const shouldHighlight = highlightedLines.has(index);
@@ -202,8 +218,8 @@ export default function CodeBlockBody({
           line.style.margin = `0 ${horizontalMargin}`;
           line.style.padding = `0 ${rightPaddingPx} 0 ${leftPaddingPx}`;
           line.style.boxSizing = 'border-box';
-          line.style.width = maxLineWidth > 0 ? `${maxLineWidth}px` : 'fit-content';
-          line.style.minWidth = isMobile ? '100%' : 'calc(100% + 40px)';
+          line.style.width = lineWidth;
+          line.style.minWidth = responsiveWidth;
           line.style.borderRadius = '';
           line.style.minHeight = '';
           line.style.lineHeight = 'var(--ifm-pre-line-height)';
@@ -238,8 +254,8 @@ export default function CodeBlockBody({
           line.style.margin = `${marginTop} ${horizontalMargin} ${marginBottom} ${horizontalMargin}`;
           line.style.padding = `0 ${rightPaddingPx} 0 ${leftPaddingPx}`;
           line.style.boxSizing = 'border-box';
-          line.style.width = maxLineWidth > 0 ? `${maxLineWidth}px` : 'fit-content';
-          line.style.minWidth = isMobile ? '100%' : 'calc(100% + 40px)';
+          line.style.width = lineWidth;
+          line.style.minWidth = responsiveWidth;
           line.style.borderRadius = '0';
           line.style.minHeight = '';
           line.style.lineHeight = 'var(--ifm-pre-line-height)';
@@ -464,7 +480,7 @@ export default function CodeBlockBody({
       cancelAnimationFrame(rafId);
       cleanupFns.forEach((cleanup) => cleanup());
     };
-  }, [highlightLines, displayCode, inputLines, isInputOutputBlock, isDark, copyToClipboard, copyLineLabel]);
+  }, [highlightLines, displayCode, inputLines, isInputOutputBlock, isDark, wrapLongLines, copyToClipboard, copyLineLabel]);
 
   return (
     <div ref={codeBlockRef} className="overflow-x-auto bg-white dark:bg-[#151b23]">
