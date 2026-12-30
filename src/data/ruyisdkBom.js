@@ -1,100 +1,60 @@
-// RuyiSDK 2026.12 产品清单（schema: ruyisdk-bom/v2）
-// 产品清单只列工具组件；基础软件作为内容，通过 packages-index 滚动更新，不随顶层版本锁定。
-// packages-index 自身不带版本号，以 schema v1 为兼容契约，以 index_ref（commit 或日期快照）作参考标识。
+// RuyiSDK 产品清单前端展示元数据
+// 版本号、tag、下载链接与 index_ref 等清单字段以 static/data/ruyisdk-bom/2026.12.toml 为唯一数据源，
+// 构建期间由 scripts/plugins/bom-manifest.js 解析并注入页面。
 
 export const DIST_MIRROR_URL = 'https://mirror.iscas.ac.cn/ruyisdk/dist/';
 export const PACKAGES_INDEX_URL = 'https://github.com/ruyisdk/packages-index';
 
-export const BOM_2026_12 = {
-  schema: 'ruyisdk-bom/v2',
-  release: {
-    product: 'RuyiSDK',
-    version: '2026.12',
-    released: '2026-12-29',
+export const COMPONENT_META = {
+  ruyi: {
+    tier: 'core',
+    description: {
+      'zh-Hans': 'RuyiSDK 核心命令行包管理器，负责工具链、软件包与板卡镜像的获取和环境管理。',
+      en: 'Core CLI package manager for toolchains, packages and board images, plus environment management.',
+      de: 'Kern-CLI-Paketmanager für Toolchains, Pakete und Board-Images sowie Umgebungsverwaltung.',
+    },
+    extraLinks: (component) => [
+      { label: 'PyPI', href: 'https://pypi.org/project/ruyi/' },
+      { labelId: 'downloads.suite.link.iscasMirror', labelMessage: 'ISCAS 镜像', href: `https://mirror.iscas.ac.cn/ruyisdk/ruyi/releases/${component.version}/` },
+      { labelId: 'downloads.viewDocs', labelMessage: '安装文档', href: '/docs/Package-Manager/installation' },
+    ],
   },
-  // 参考快照：当日 packages-index 的提交，仅供追溯，不表示锁定
-  index: {
-    schema: 'v1',
-    ref: '66a1f7d62a75047895b10adcd11661ebdab0b74f',
-    note: 'reference only, subject to rolling updates',
+  'ruyisdk-vscode-extension': {
+    tier: 'core',
+    description: {
+      'zh-Hans': '面向 VSCode 和 VSCodium 的开发扩展，提供板卡资料、工具链与项目开发辅助能力。',
+      en: 'Development extension for VS Code and VSCodium, with board docs, toolchain integration and project assistance.',
+      de: 'Entwicklungserweiterung für VS Code und VSCodium mit Board-Dokumentation, Toolchain-Integration und Projektunterstützung.',
+    },
+    extraLinks: [
+      { label: 'Open VSX', href: 'https://open-vsx.org/extension/RuyiSDK/ruyisdk-vscode-extension' },
+      { label: 'Marketplace', href: 'https://marketplace.visualstudio.com/items?itemName=RuyiSDK.ruyisdk-vscode-extension' },
+      { labelId: 'downloads.viewDocs', labelMessage: '安装文档', href: '/docs/VSCode-Plugins/' },
+    ],
   },
-  components: [
-    {
-      name: 'ruyi',
-      kind: 'package-manager',
-      version: '1.0.0',
-      source: 'https://github.com/ruyisdk/ruyi',
-      tag: '1.0.0',
-      download: 'https://github.com/ruyisdk/ruyi/releases/tag/1.0.0',
-      tier: 'core',
-      description: {
-        'zh-Hans': 'RuyiSDK 核心命令行包管理器，负责工具链、软件包与板卡镜像的获取和环境管理。',
-        en: 'Core CLI package manager for toolchains, packages and board images, plus environment management.',
-        de: 'Kern-CLI-Paketmanager für Toolchains, Pakete und Board-Images sowie Umgebungsverwaltung.',
-      },
-      extraLinks: [
-        { label: 'PyPI', href: 'https://pypi.org/project/ruyi/' },
-        { labelId: 'downloads.suite.link.iscasMirror', labelMessage: 'ISCAS 镜像', href: 'https://mirror.iscas.ac.cn/ruyisdk/ruyi/releases/1.0.0/' },
-        { labelId: 'downloads.viewDocs', labelMessage: '安装文档', href: '/docs/Package-Manager/installation' },
-      ],
+  'ruyisdk-ide': {
+    tier: 'core',
+    description: {
+      'zh-Hans': 'RuyiSDK 一体化桌面集成开发环境，面向 RISC-V 开发提供开箱即用的编辑、构建与调试体验。',
+      en: 'All-in-one desktop IDE for RISC-V development with integrated editing, build and debug workflows.',
+      de: 'Integrierte Desktop-IDE für RISC-V mit Bearbeitung, Build und Debugging aus einer Hand.',
     },
-    {
-      name: 'ruyisdk-vscode-extension',
-      kind: 'ide-plugin',
-      version: '1.0.0',
-      source: 'https://github.com/ruyisdk/ruyisdk-vscode-extension',
-      tag: '1.0.0',
-      download: 'https://github.com/ruyisdk/ruyisdk-vscode-extension/releases/tag/1.0.0',
-      tier: 'core',
-      description: {
-        'zh-Hans': '面向 VSCode 和 VSCodium 的开发扩展，提供板卡资料、工具链与项目开发辅助能力。',
-        en: 'Development extension for VS Code and VSCodium, with board docs, toolchain integration and project assistance.',
-        de: 'Entwicklungserweiterung für VS Code und VSCodium mit Board-Dokumentation, Toolchain-Integration und Projektunterstützung.',
-      },
-      extraLinks: [
-        { label: 'Open VSX', href: 'https://open-vsx.org/extension/RuyiSDK/ruyisdk-vscode-extension' },
-        { label: 'Marketplace', href: 'https://marketplace.visualstudio.com/items?itemName=RuyiSDK.ruyisdk-vscode-extension' },
-        { labelId: 'downloads.viewDocs', labelMessage: '安装文档', href: '/docs/VSCode-Plugins/' },
-      ],
+    extraLinks: [
+      { label: 'GitHub Releases', href: 'https://github.com/ruyisdk/ruyisdk-ide/releases' },
+      { labelId: 'downloads.viewDocs', labelMessage: '安装文档', href: '/docs/IDE/' },
+    ],
+  },
+  'ruyi-imager': {
+    tier: 'core',
+    description: {
+      'zh-Hans': '跨平台 RISC-V 图形化镜像刷写工具，支持将系统镜像写入开发板存储介质。',
+      en: 'Cross-platform graphical image writer for flashing RISC-V board images.',
+      de: 'Plattformübergreifendes grafisches Werkzeug zum Schreiben von RISC-V-Board-Images.',
     },
-    {
-      name: 'ruyisdk-ide',
-      kind: 'ide',
-      version: '1.0.0',
-      source: 'https://github.com/ruyisdk/ruyisdk-ide',
-      tag: '1.0.0',
-      download: 'https://github.com/ruyisdk/ruyisdk-ide/releases/tag/1.0.0',
-      tier: 'core',
-      description: {
-        'zh-Hans': 'RuyiSDK 一体化桌面集成开发环境，面向 RISC-V 开发提供开箱即用的编辑、构建与调试体验。',
-        en: 'All-in-one desktop IDE for RISC-V development with integrated editing, build and debug workflows.',
-        de: 'Integrierte Desktop-IDE für RISC-V mit Bearbeitung, Build und Debugging aus einer Hand.',
-      },
-      extraLinks: [
-        { label: 'GitHub Releases', href: 'https://github.com/ruyisdk/ruyisdk-ide/releases' },
-        { labelId: 'downloads.viewDocs', labelMessage: '安装文档', href: '/docs/IDE/' },
-      ],
-    },
-    // 已发布 v2.0.0-rc.1 发布候选版：提供下载，欢迎测试反馈。
-    {
-      name: 'ruyi-imager',
-      kind: 'tool',
-      version: '2.0.0-rc.1',
-      source: 'https://github.com/ruyisdk/ruyi-imager',
-      tag: 'v2.0.0-rc.1',
-      download: 'https://github.com/ruyisdk/ruyi-imager/releases/tag/v2.0.0-rc.1',
-      tier: 'core',
-      prerelease: true,
-      description: {
-        'zh-Hans': '跨平台 RISC-V 图形化镜像刷写工具，支持将系统镜像写入开发板存储介质。',
-        en: 'Cross-platform graphical image writer for flashing RISC-V board images.',
-        de: 'Plattformübergreifendes grafisches Werkzeug zum Schreiben von RISC-V-Board-Images.',
-      },
-      extraLinks: [
-        { labelId: 'downloads.suite.link.feedback', labelMessage: '问题反馈', href: 'https://github.com/ruyisdk/ruyi-imager/issues' },
-      ],
-    },
-  ],
+    extraLinks: [
+      { labelId: 'downloads.suite.link.feedback', labelMessage: '问题反馈', href: 'https://github.com/ruyisdk/ruyi-imager/issues' },
+    ],
+  },
 };
 
 // 基础软件作为内容通过 packages-index 滚动更新，沿用上游原生版本号，不写入产品清单 TOML。
@@ -251,41 +211,3 @@ export const CONTENT_SOFTWARE = [
     },
   },
 ];
-
-function tomlString(value) {
-  return JSON.stringify(String(value));
-}
-
-/** Serialize the product manifest (tool components only) to TOML text. */
-export function serializeBomToToml(bom) {
-  const lines = [
-    `# ${bom.release.product} ${bom.release.version} 产品清单`,
-    '# 仅列工具组件；基础软件作为内容通过 packages-index 滚动更新',
-    `schema = ${tomlString(bom.schema)}`,
-    '',
-    '[release]',
-    ...Object.entries(bom.release).map(([key, value]) => `${key} = ${tomlString(value)}`),
-    '',
-    '# 参考快照：当日 packages-index 的提交，仅供追溯，不表示锁定',
-    '[index]',
-    ...Object.entries(bom.index).map(([key, value]) => `${key} = ${tomlString(value)}`),
-    '',
-  ];
-
-  for (const component of bom.components.filter((c) => !c.upcoming)) {
-    lines.push('[[components]]');
-    for (const key of ['name', 'kind', 'version', 'source', 'tag', 'download']) {
-      if (component[key] !== undefined) {
-        lines.push(`${key} = ${tomlString(component[key])}`);
-      }
-    }
-    if (component.prerelease) {
-      lines.push('prerelease = true');
-    }
-    lines.push('');
-  }
-
-  return lines.join('\n').trimEnd() + '\n';
-}
-
-export const BOM_2026_12_TOML = serializeBomToToml(BOM_2026_12);
