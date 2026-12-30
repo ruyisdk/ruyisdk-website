@@ -22,6 +22,21 @@ const cachedVendors: Partial<Record<'en' | 'zh-Hans', VendorMap>> = {};
 
 let isRestoring = false;
 
+function readTabFromQuery(routerSearch?: string): 'devices' | 'packages' | null {
+  const candidates = [
+    typeof window !== 'undefined' ? window.location.search : '',
+    routerSearch || '',
+  ];
+  for (const search of candidates) {
+    if (!search) continue;
+    const tab = new URLSearchParams(search).get('tab');
+    if (tab === 'packages' || tab === 'devices') {
+      return tab;
+    }
+  }
+  return null;
+}
+
 export default function Explorer() {
   const { locale, t } = useI18n();
   const location = useLocation();
@@ -32,8 +47,13 @@ export default function Explorer() {
   const [hierarchy, setHierarchy] = useState<Record<string, string[]>>(cachedHierarchy || {});
   const [vendors, setVendors] = useState<VendorMap>(cachedVendors[vendorLocale] || {});
   const [loading, setLoading] = useState(!cachedEntities || !cachedVendors[vendorLocale]);
-  // Keep SSR and initial client render identical; sync query params after mount.
-  const [activeTab, setActiveTab] = useState<'devices' | 'packages'>('devices');
+  const [activeTab, setActiveTab] = useState<'devices' | 'packages'>(
+    () => readTabFromQuery(location.search) || lastActiveTab,
+  );
+  const selectTab = (tab: 'devices' | 'packages') => {
+    lastActiveTab = tab;
+    setActiveTab(tab);
+  };
   const [searchQuery, setSearchQuery] = useState(lastSearchQuery);
   const [selectedVendors, setSelectedVendors] = useState<Set<string>>(lastSelectedVendors);
   const [selectedCpus, setSelectedCpus] = useState<Set<string>>(lastSelectedCpus);
@@ -47,13 +67,12 @@ export default function Explorer() {
   }, []);
 
   useEffect(() => {
-    const tab = new URLSearchParams(location.search).get('tab');
-    setActiveTab(tab === 'packages' || tab === 'devices' ? tab : lastActiveTab);
+    const tab = readTabFromQuery(location.search);
+    if (tab) {
+      lastActiveTab = tab;
+      setActiveTab(tab);
+    }
   }, [location.search]);
-
-  useEffect(() => {
-    lastActiveTab = activeTab;
-  }, [activeTab]);
 
   useEffect(() => {
     lastSearchQuery = searchQuery;
@@ -201,7 +220,7 @@ export default function Explorer() {
       />
       <button
         type="button"
-        onClick={() => setActiveTab('devices')}
+        onClick={() => selectTab('devices')}
         className={`z-10 flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-md py-1.5 text-xs font-semibold transition-colors duration-200 ${
           activeTab === 'devices'
             ? 'text-slate-900 dark:text-slate-100'
@@ -217,7 +236,7 @@ export default function Explorer() {
       </button>
       <button
         type="button"
-        onClick={() => setActiveTab('packages')}
+        onClick={() => selectTab('packages')}
         className={`z-10 flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-md py-1.5 text-xs font-semibold transition-colors duration-200 ${
           activeTab === 'packages'
             ? 'text-slate-900 dark:text-slate-100'
