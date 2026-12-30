@@ -3,6 +3,7 @@ import Link from '@docusaurus/Link';
 import Translate, { translate } from '@docusaurus/Translate';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import { usePluginData } from '@docusaurus/useGlobalData';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import CodeBlock from '@theme/CodeBlock';
 import {
@@ -25,7 +26,7 @@ import {
   Terminal,
 } from 'lucide-react';
 
-import { BOM_2026_12, BOM_2026_12_TOML, CONTENT_SOFTWARE, DIST_MIRROR_URL, PACKAGES_INDEX_URL } from '@site/src/data/ruyisdkBom';
+import { COMPONENT_META, CONTENT_SOFTWARE, DIST_MIRROR_URL, PACKAGES_INDEX_URL } from '@site/src/data/ruyisdkBom';
 import './suiteTable.css';
 
 const KIND_ICONS = {
@@ -227,18 +228,18 @@ function InstallCommand({ command }) {
 const TOOLBAR_BUTTON =
   'inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#1648B8]/40 hover:bg-[#eff5ff] hover:text-[#1648B8] no-underline dark:border-white/15 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/20 dark:hover:text-white';
 
-function TomlPanel({ onBack }) {
-  const tomlUrl = useBaseUrl('/data/ruyisdk-bom/2026.12.toml');
+function TomlPanel({ rawToml, tomlFilename, tomlPath, onBack }) {
+  const tomlUrl = useBaseUrl(tomlPath);
 
   return (
     <div className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-6 shadow-[0_8px_24px_rgba(10,44,126,0.04)] dark:border-white/10 dark:bg-[#151b23]">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-200">
           <FileCode2 className="h-4 w-4 shrink-0 text-[#1648B8] dark:text-sky-400" aria-hidden="true" />
-          <span>2026.12.toml</span>
+          <span>{tomlFilename}</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <a href={tomlUrl} download="2026.12.toml" className={TOOLBAR_BUTTON}>
+          <a href={tomlUrl} download={tomlFilename} className={TOOLBAR_BUTTON}>
             <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <Translate id="downloads.suite.button.downloadToml">下载 .toml</Translate>
           </a>
@@ -248,8 +249,8 @@ function TomlPanel({ onBack }) {
         </div>
       </div>
       <div className="suite-codeblock">
-        <CodeBlock language="toml" title="2026.12.toml">
-          {BOM_2026_12_TOML}
+        <CodeBlock language="toml" title={tomlFilename}>
+          {rawToml}
         </CodeBlock>
       </div>
     </div>
@@ -260,10 +261,25 @@ export default function SuiteBomSection() {
   useBrokenLinks().collectAnchor('ruyisdk-bom');
   useBrokenLinks().collectAnchor('ruyi-imager');
   const { i18n } = useDocusaurusContext();
+  const bomData = usePluginData('docusaurus-bom-manifest');
   const [showToml, setShowToml] = useState(false);
   const locale = i18n?.currentLocale || 'zh-Hans';
-  const { release, index, components } = BOM_2026_12;
-  const coreComponents = useMemo(() => components.filter((c) => c.tier === 'core'), []);
+  const { release, index, components, rawToml, tomlFilename, tomlPath } = bomData;
+  const coreComponents = useMemo(
+    () =>
+      components
+        .map((component) => {
+          const meta = COMPONENT_META[component.name] || {};
+          const extraLinks = typeof meta.extraLinks === 'function' ? meta.extraLinks(component) : meta.extraLinks;
+          return {
+            ...meta,
+            ...component,
+            extraLinks,
+          };
+        })
+        .filter((c) => (c.tier || 'core') === 'core'),
+    [components],
+  );
 
   return (
     <div className="suite-page w-full font-inter">
@@ -348,7 +364,12 @@ export default function SuiteBomSection() {
         </div>
 
         {showToml ? (
-          <TomlPanel onBack={() => setShowToml(false)} />
+          <TomlPanel
+            rawToml={rawToml}
+            tomlFilename={tomlFilename}
+            tomlPath={tomlPath}
+            onBack={() => setShowToml(false)}
+          />
         ) : (
           <div className="space-y-8">
             {/* Core tools */}
