@@ -1530,71 +1530,200 @@
   },
   "downloads.modal.close": {
     "message": "Close"
+  },
+  "downloads.suite.button.cardView": {
+    "message": "Back to list view"
+  },
+  "downloads.suite.button.copied": {
+    "message": "Copied"
+  },
+  "downloads.suite.button.copyToml": {
+    "message": "Copy TOML"
+  },
+  "downloads.suite.button.download": {
+    "message": "Download"
+  },
+  "downloads.suite.button.downloadToml": {
+    "message": "Download .toml"
+  },
+  "downloads.suite.button.source": {
+    "message": "Source"
+  },
+  "downloads.suite.button.tomlView": {
+    "message": "View TOML source"
+  },
+  "downloads.suite.cta.manifest": {
+    "message": "View product manifest"
+  },
+  "downloads.suite.cta.tools": {
+    "message": "Go to download center"
+  },
+  "downloads.suite.cta.versioning": {
+    "message": "Version notes"
+  },
+  "downloads.suite.hero.start": {
+    "message": "You can start with the package manager, an IDE plugin or the IDE — pick whichever fits your workflow: if you prefer the command line (CLI), start with the ruyi package manager; if you prefer a graphical interface (GUI), start with an IDE plugin or RuyiSDK IDE."
+  },
+  "downloads.suite.hero.subtitle": {
+    "message": "RuyiSDK is an all-in-one development suite for RISC-V, bringing together a RISC-V package manager, IDE plugins and product tools, along with foundational software such as toolchains and QEMU."
+  },
+  "downloads.suite.kind.emulator": {
+    "message": "Emulator"
+  },
+  "downloads.suite.kind.ide": {
+    "message": "IDE"
+  },
+  "downloads.suite.kind.ide-plugin": {
+    "message": "IDE plugin"
+  },
+  "downloads.suite.kind.package-manager": {
+    "message": "Package manager"
+  },
+  "downloads.suite.kind.tool": {
+    "message": "Tool"
+  },
+  "downloads.suite.kind.toolchain": {
+    "message": "Toolchain"
+  },
+  "downloads.suite.manifest.baseline": {
+    "message": "Foundational software"
+  },
+  "downloads.suite.manifest.core": {
+    "message": "Core tools"
+  },
+  "downloads.suite.manifest.footnote": {
+    "message": "Foundational software rolls with upstream versions and is not tied to the RuyiSDK top-level version; install it via the ruyi package manager or download standalone binaries by host architecture from the ISCAS mirror."
+  },
+  "downloads.suite.manifest.subtitle": {
+    "message": "The following tools make up the RuyiSDK 2026.12 product manifest, organized by TOML; each component is distributed independently and can be downloaded on its own. Foundational software is delivered as rolling content, see \"Foundational software\" below."
+  },
+  "downloads.suite.manifest.title": {
+    "message": "Product manifest"
+  },
+  "downloads.suite.meta.description": {
+    "message": "Download RuyiSDK 2026.12: package manager, VS Code / VSCodium extension, Ruyi Imager, RuyiSDK IDE and the complete product manifest"
+  },
+  "downloads.suite.quickstart.desc": {
+    "message": "The install script detects your architecture and fetches the latest release from the ISCAS mirror; once installed, use ruyi to manage components and packages."
+  },
+  "downloads.suite.quickstart.title": {
+    "message": "Quick start: install the Ruyi package manager"
+  },
+  "downloads.suite.table.binaries": {
+    "message": "Standalone binaries"
+  },
+  "downloads.suite.table.binariesMirrors": {
+    "message": "Mirror index"
+  },
+  "downloads.suite.table.component": {
+    "message": "Component"
+  },
+  "downloads.suite.table.kind": {
+    "message": "Type"
+  },
+  "downloads.suite.table.link": {
+    "message": "Get"
+  },
+  "downloads.suite.toolsBanner.cta": {
+    "message": "Open download center"
+  },
+  "downloads.suite.toolsBanner.desc": {
+    "message": "The tool download center provides the latest builds, architecture selection, and ISCAS mirror / GitHub Release download links."
+  },
+  "downloads.suite.toolsBanner.title": {
+    "message": "Need architecture-specific builds or a different download source?"
+  },
+  "downloads.suite.view.cards": {
+    "message": "List view"
+  },
+  "downloads.tools.back": {
+    "message": "Back"
+  },
+  "downloads.tools.meta.description": {
+    "message": "Choose RuyiSDK component versions, architectures and download sources: package manager, IDE plugins, Ruyi Imager and RuyiSDK IDE"
+  },
+  "downloads.tools.meta.title": {
+    "message": "Download RuyiSDK"
+  },
+  "downloads.tools.title": {
+    "message": "Download RuyiSDK"
+  },
+  "downloads.versioning.back": {
+    "message": "Back to downloads"
+  },
+  "downloads.versioning.baseline.body": {
+    "message": "Foundational software such as GNU / LLVM toolchains and QEMU emulators is distributed as rolling content via packages-index, keeping upstream native version numbers and not part of the product manifest. There is no fixed update cadence; updates are published based on upstream new features and adaptation progress, without waiting for a product version release. Install it on demand via the ruyi package manager or download standalone binaries by host architecture from the ISCAS mirror."
+  },
+  "downloads.versioning.baseline.title": {
+    "message": "Foundational software: rolling content"
+  },
+  "downloads.versioning.core.body": {
+    "message": "A product version (such as RuyiSDK 2026.12) identifies the RuyiSDK tools delivered together, including the ruyi package manager, the VS Code / VSCodium extension and RuyiSDK IDE. The product manifest (TOML) lists only these tool components; each tool keeps its own independent version and can be downloaded, installed or upgraded on its own."
+  },
+  "downloads.versioning.core.title": {
+    "message": "Product version and tool components"
+  },
+  "downloads.versioning.install.body": {
+    "message": "Developers and board vendors are encouraged to keep up with newer versions: use the product version to see the tool set of a release and get tools from the downloads page; foundational software is installed on demand via the ruyi package manager and does not need to sync with product versions."
+  },
+  "downloads.versioning.install.link": {
+    "message": "View the full product manifest"
+  },
+  "downloads.versioning.install.title": {
+    "message": "How to get components"
+  },
+  "downloads.versioning.intro": {
+    "message": "RuyiSDK is an all-in-one development suite for RISC-V. It combines RuyiSDK tools identified by a product version with foundational software that is updated continuously as content."
+  },
+  "downloads.versioning.meta.description": {
+    "message": "How the RuyiSDK product version relates to tool components and rolling foundational software, plus the version format"
+  },
+  "downloads.versioning.meta.title": {
+    "message": "Version notes"
+  },
+  "downloads.versioning.title": {
+    "message": "Version notes"
+  },
+  "downloads.suite.content.subtitle": {
+    "message": "Foundational software (GNU / LLVM toolchains, QEMU emulators, etc.) is delivered as rolling content via packages-index. There is no fixed update cadence; updates are published based on upstream new features and adaptation progress. It is best installed on demand via the ruyi package manager, or downloaded as standalone binaries by host architecture."
+  },
+  "downloads.versioning.format.title": {
+    "message": "Version format"
+  },
+  "downloads.suite.content.indexLabel": {
+    "message": "Content index"
+  },
+  "downloads.suite.content.indexRefLabel": {
+    "message": "Reference snapshot index_ref"
+  },
+  "downloads.suite.content.indexRefNote": {
+    "message": "for traceability only; does not pin foundational software versions"
+  },
+  "downloads.versioning.baseline.index": {
+    "message": "packages-index has no version number of its own: schema v1 defines the compatibility contract, and commits or date snapshots serve as identifiers. The [index] section (index_ref) in the product manifest records a reference snapshot at release time for traceability only; it is not used for version comparison and does not pin foundational software versions."
+  },
+  "downloads.suite.content.allPackages": {
+    "message": "Browse all packages"
+  },
+  "downloads.suite.content.sampleNote": {
+    "message": "The table below lists commonly used toolchains and emulators as a starting point. For the full package catalog (including board images, source packages and analysis tools), click \"Browse all packages\" or run ruyi list in your terminal."
+  },
+  "downloads.suite.link.iscasMirror": {
+    "message": "ISCAS Mirror"
+  },
+  "downloads.suite.link.feedback": {
+    "message": "Issue feedback"
+  },
+  "downloads.suite.prerelease.badge": {
+    "message": "Release Candidate"
+  },
+  "downloads.suite.prerelease.notice": {
+    "message": "Release candidate available; testing and feedback welcome"
+  },
+  "downloads.suite.button.copyCommand": {
+    "message": "Copy install command: {command}"
+  },
+  "downloads.versioning.format.body": {
+    "message": "Product versions follow RuyiSDK YYYY.MM[.P][-TAG]: YYYY is the year, MM is the release month, .P is the patch number within the same product version, and -TAG marks a release candidate before the formal release."
   }
-,
-  "downloads.suite.button.cardView": {"message":"Back to list view"},
-  "downloads.suite.button.copied": {"message":"Copied"},
-  "downloads.suite.button.copyToml": {"message":"Copy TOML"},
-  "downloads.suite.button.download": {"message":"Download"},
-  "downloads.suite.button.downloadToml": {"message":"Download .toml"},
-  "downloads.suite.button.source": {"message":"Source"},
-  "downloads.suite.button.tomlView": {"message":"View TOML source"},
-  "downloads.suite.cta.manifest": {"message":"View product manifest"},
-  "downloads.suite.cta.tools": {"message":"Go to download center"},
-  "downloads.suite.cta.versioning": {"message":"Version notes"},
-  "downloads.suite.hero.start": {"message":"You can start with the package manager, an IDE plugin or the IDE — pick whichever fits your workflow: if you prefer the command line (CLI), start with the ruyi package manager; if you prefer a graphical interface (GUI), start with an IDE plugin or RuyiSDK IDE."},
-  "downloads.suite.hero.subtitle": {"message":"RuyiSDK is an all-in-one development suite for RISC-V, bringing together a RISC-V package manager, IDE plugins and product tools, along with foundational software such as toolchains and QEMU."},
-  "downloads.suite.kind.emulator": {"message":"Emulator"},
-  "downloads.suite.kind.ide": {"message":"IDE"},
-  "downloads.suite.kind.ide-plugin": {"message":"IDE plugin"},
-  "downloads.suite.kind.package-manager": {"message":"Package manager"},
-  "downloads.suite.kind.tool": {"message":"Tool"},
-  "downloads.suite.kind.toolchain": {"message":"Toolchain"},
-  "downloads.suite.manifest.baseline": {"message":"Foundational software"},
-  "downloads.suite.manifest.core": {"message":"Core tools"},
-  "downloads.suite.manifest.footnote": {"message":"Foundational software rolls with upstream versions and is not tied to the RuyiSDK top-level version; install it via the ruyi package manager or download standalone binaries by host architecture from the ISCAS mirror."},
-  "downloads.suite.manifest.subtitle": {"message":"The following tools make up the RuyiSDK 2026.12 product manifest, organized by TOML; each component is distributed independently and can be downloaded on its own. Foundational software is delivered as rolling content, see \"Foundational software\" below."},
-  "downloads.suite.manifest.title": {"message":"Product manifest"},
-  "downloads.suite.meta.description": {"message":"Download RuyiSDK 2026.12: package manager, VS Code / VSCodium extension, Ruyi Imager, RuyiSDK IDE and the complete product manifest"},
-  "downloads.suite.quickstart.desc": {"message":"The install script detects your architecture and fetches the latest release from the ISCAS mirror; once installed, use ruyi to manage components and packages."},
-  "downloads.suite.quickstart.title": {"message":"Quick start: install the Ruyi package manager"},
-  "downloads.suite.table.binaries": {"message":"Standalone binaries"},
-  "downloads.suite.table.binariesMirrors": {"message":"Mirror index"},
-  "downloads.suite.table.component": {"message":"Component"},
-  "downloads.suite.table.kind": {"message":"Type"},
-  "downloads.suite.table.link": {"message":"Get"},
-  "downloads.suite.toolsBanner.cta": {"message":"Open download center"},
-  "downloads.suite.toolsBanner.desc": {"message":"The tool download center provides the latest builds, architecture selection, and ISCAS mirror / GitHub Release download links."},
-  "downloads.suite.toolsBanner.title": {"message":"Need architecture-specific builds or a different download source?"},
-  "downloads.suite.view.cards": {"message":"List view"},
-  "downloads.tools.back": {"message":"Back"},
-  "downloads.tools.meta.description": {"message":"Choose RuyiSDK component versions, architectures and download sources: package manager, IDE plugins, Ruyi Imager and RuyiSDK IDE"},
-  "downloads.tools.meta.title": {"message":"Download RuyiSDK"},
-  "downloads.tools.title": {"message":"Download RuyiSDK"},
-  "downloads.versioning.back": {"message":"Back to downloads"},
-  "downloads.versioning.baseline.body": {"message":"Foundational software such as GNU / LLVM toolchains and QEMU emulators is distributed as rolling content via packages-index, keeping upstream native version numbers and not part of the product manifest. There is no fixed update cadence; updates are published based on upstream new features and adaptation progress, without waiting for a product version release. Install it on demand via the ruyi package manager or download standalone binaries by host architecture from the ISCAS mirror."},
-  "downloads.versioning.baseline.title": {"message":"Foundational software: rolling content"},
-  "downloads.versioning.core.body": {"message":"A product version (such as RuyiSDK 2026.12) identifies the RuyiSDK tools delivered together, including the ruyi package manager, the VS Code / VSCodium extension and RuyiSDK IDE. The product manifest (TOML) lists only these tool components; each tool keeps its own independent version and can be downloaded, installed or upgraded on its own."},
-  "downloads.versioning.core.title": {"message":"Product version and tool components"},
-  "downloads.versioning.install.body": {"message":"Developers and board vendors are encouraged to keep up with newer versions: use the product version to see the tool set of a release and get tools from the downloads page; foundational software is installed on demand via the ruyi package manager and does not need to sync with product versions."},
-  "downloads.versioning.install.link": {"message":"View the full product manifest"},
-  "downloads.versioning.install.title": {"message":"How to get components"},
-  "downloads.versioning.intro": {"message":"RuyiSDK is an all-in-one development suite for RISC-V. It combines RuyiSDK tools identified by a product version with foundational software that is updated continuously as content."},
-  "downloads.versioning.meta.description": {"message":"How the RuyiSDK product version relates to tool components and rolling foundational software, plus the version format"},
-  "downloads.versioning.meta.title": {"message":"Version notes"},
-  "downloads.versioning.title": {"message":"Version notes"},
-  "downloads.suite.content.subtitle": {"message":"Foundational software (GNU / LLVM toolchains, QEMU emulators, etc.) is delivered as rolling content via packages-index. There is no fixed update cadence; updates are published based on upstream new features and adaptation progress. It is best installed on demand via the ruyi package manager, or downloaded as standalone binaries by host architecture."},
-  "downloads.versioning.format.title": {"message":"Version format"},
-  "downloads.suite.content.indexLabel": {"message":"Content index"},
-  "downloads.suite.content.indexRefLabel": {"message":"Reference snapshot index_ref"},
-  "downloads.suite.content.indexRefNote": {"message":"for traceability only; does not pin foundational software versions"},
-  "downloads.versioning.baseline.index": {"message":"packages-index has no version number of its own: schema v1 defines the compatibility contract, and commits or date snapshots serve as identifiers. The [index] section (index_ref) in the product manifest records a reference snapshot at release time for traceability only; it is not used for version comparison and does not pin foundational software versions."},
-  "downloads.suite.content.allPackages": {"message":"Browse all packages"},
-  "downloads.suite.content.sampleNote": {"message":"The table below lists commonly used toolchains and emulators as a starting point. For the full package catalog (including board images, source packages and analysis tools), click \"Browse all packages\" or run ruyi list in your terminal."},
-  "downloads.suite.link.iscasMirror": {"message":"ISCAS Mirror"},
-  "downloads.suite.link.feedback": {"message":"Issue feedback"},
-  "downloads.suite.prerelease.badge": {"message":"Release Candidate"},
-  "downloads.suite.prerelease.notice": {"message":"Release candidate available; testing and feedback welcome"},
-  "downloads.suite.button.copyCommand": {"message":"Copy install command: {command}"},
-  "downloads.versioning.format.body": {"message":"Product versions follow RuyiSDK YYYY.MM[.P][-TAG]: YYYY is the year, MM is the release month, .P is the patch number within the same product version, and -TAG marks a release candidate before the formal release."}
 }
