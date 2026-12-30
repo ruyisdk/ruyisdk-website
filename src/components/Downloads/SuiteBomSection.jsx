@@ -4,7 +4,9 @@ import Translate, { translate } from '@docusaurus/Translate';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
+import CodeBlock from '@theme/CodeBlock';
 import {
+  AlertCircle,
   ArrowRight,
   Blocks,
   Box,
@@ -67,14 +69,14 @@ function CoreComponentCard({ component, locale }) {
       id={component.name === 'ruyi-imager' ? 'ruyi-imager' : undefined}
       className={`flex flex-col rounded-2xl border bg-gradient-to-br p-5 sm:p-6 shadow-[0_8px_24px_rgba(10,44,126,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(10,44,126,0.1)] scroll-mt-24 ${accent}`}
     >
-      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/85 shadow-xs dark:bg-white/10">
+      <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-white/85 shadow-xs dark:bg-white/10">
         <Icon className="h-6 w-6 shrink-0" aria-hidden="true" />
       </div>
 
-      <h3 className="!m-0 mt-4 mb-1 break-all text-lg font-bold text-slate-900 dark:text-slate-100">
+      <h3 className="break-all text-lg font-bold text-slate-900 dark:text-slate-100">
         {component.name}
       </h3>
-      <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
+      <div className="mt-1 mb-3 flex flex-wrap items-center gap-2 text-xs">
         <span className="font-semibold text-slate-500 dark:text-slate-400">
           {kindLabel ? <Translate id={kindLabel.id}>{kindLabel.message}</Translate> : component.kind}
         </span>
@@ -90,14 +92,14 @@ function CoreComponentCard({ component, locale }) {
         )}
       </div>
 
-      <p className="m-0 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
         {pickLocalizedText(component.description, locale)}
       </p>
 
       {prerelease && (
-        <p className="mt-3 mb-0 text-xs font-medium text-amber-700 dark:text-amber-300">
+        <div className="mt-3 text-xs font-medium text-amber-700 dark:text-amber-300">
           <Translate id="downloads.suite.prerelease.notice">候选版本已发布，欢迎测试与反馈</Translate>
-        </p>
+        </div>
       )}
 
       <div className="mt-5 flex flex-wrap items-center gap-2.5">
@@ -140,33 +142,67 @@ function CoreComponentCard({ component, locale }) {
   );
 }
 
+function fallbackCopyText(text) {
+  if (typeof document === 'undefined') return false;
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.top = '-9999px';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch {
+    ok = false;
+  } finally {
+    document.body.removeChild(textarea);
+  }
+  return ok;
+}
+
 function useCopyReset(text, duration = 2000) {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState('idle');
   const timerRef = useRef(null);
+  const attemptRef = useRef(0);
 
   useEffect(() => () => clearTimeout(timerRef.current), []);
 
   const handleCopy = async () => {
+    const attemptId = ++attemptRef.current;
+    let ok = false;
     try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      clearTimeout(timerRef.current);
-      timerRef.current = setTimeout(() => setCopied(false), duration);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } else {
+        ok = fallbackCopyText(text);
+      }
     } catch {
-      setCopied(false);
+      ok = fallbackCopyText(text);
     }
+
+    if (attemptId !== attemptRef.current) return;
+
+    setStatus(ok ? 'copied' : 'failed');
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setStatus('idle'), duration);
   };
 
-  return [copied, handleCopy];
+  return [status, handleCopy];
 }
 
-function InstallCommand({ command, dark = false }) {
-  const [copied, handleCopy] = useCopyReset(command);
-  const copyLabel = translate({
-    id: 'downloads.suite.button.copyCommand',
-    message: '复制安装命令：{command}',
-    values: { command },
-  });
+function InstallCommand({ command }) {
+  const [copyStatus, handleCopy] = useCopyReset(command);
+  const copyLabel = translate(
+    {
+      id: 'downloads.suite.button.copyCommand',
+      message: '复制安装命令：{command}',
+    },
+    { command },
+  );
 
   return (
     <button
@@ -174,15 +210,13 @@ function InstallCommand({ command, dark = false }) {
       onClick={handleCopy}
       title={command}
       aria-label={copyLabel}
-      className={
-        dark
-          ? 'group flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#111827] px-4 py-3 font-mono text-xs text-slate-100 transition-colors hover:border-[#79a8ff]/40'
-          : 'group inline-flex max-w-full cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-[#f8fafd] px-2.5 py-1.5 font-mono text-xs text-slate-700 transition-colors hover:border-[#1648B8]/40 hover:text-[#1648B8] dark:border-white/10 dark:bg-[#11161d] dark:text-slate-200 dark:hover:border-[#79a8ff]/40 dark:hover:text-[#a5c5ff]'
-      }
+      className="group inline-flex max-w-full cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-[#f8fafd] px-2.5 py-1.5 font-mono text-xs text-slate-700 transition-colors hover:border-[#1648B8]/40 hover:text-[#1648B8] dark:border-white/10 dark:bg-[#11161d] dark:text-slate-200 dark:hover:border-[#79a8ff]/40 dark:hover:text-[#a5c5ff]"
     >
       <span className="break-all text-left">{command}</span>
-      {copied ? (
+      {copyStatus === 'copied' ? (
         <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
+      ) : copyStatus === 'failed' ? (
+        <AlertCircle className="h-3.5 w-3.5 shrink-0 text-rose-500" aria-hidden="true" />
       ) : (
         <Copy className="h-3.5 w-3.5 shrink-0 opacity-60 group-hover:opacity-100" aria-hidden="true" />
       )}
@@ -190,48 +224,34 @@ function InstallCommand({ command, dark = false }) {
   );
 }
 
-const DARK_TOOLBAR_BUTTON =
-  'inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/20 hover:text-white no-underline';
+const TOOLBAR_BUTTON =
+  'inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#1648B8]/40 hover:bg-[#eff5ff] hover:text-[#1648B8] no-underline dark:border-white/15 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/20 dark:hover:text-white';
 
 function TomlPanel({ onBack }) {
-  const [copied, handleCopy] = useCopyReset(BOM_2026_12_TOML);
   const tomlUrl = useBaseUrl('/data/ruyisdk-bom/2026.12.toml');
 
   return (
-    <div className="rounded-2xl border border-slate-200/85 dark:border-white/10 bg-[#111827] p-4 sm:p-6 shadow-inner">
+    <div className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-6 shadow-[0_8px_24px_rgba(10,44,126,0.04)] dark:border-white/10 dark:bg-[#151b23]">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-sm font-semibold text-slate-200">
-          <FileCode2 className="h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+        <div className="flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-200">
+          <FileCode2 className="h-4 w-4 shrink-0 text-[#1648B8] dark:text-sky-400" aria-hidden="true" />
           <span>2026.12.toml</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={handleCopy} className={DARK_TOOLBAR_BUTTON}>
-            {copied ? (
-              <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            ) : (
-              <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            )}
-            {copied ? (
-              <Translate id="downloads.suite.button.copied">已复制</Translate>
-            ) : (
-              <Translate id="downloads.suite.button.copyToml">复制 TOML</Translate>
-            )}
-          </button>
-          <a href={tomlUrl} download="2026.12.toml" className={DARK_TOOLBAR_BUTTON}>
+          <a href={tomlUrl} download="2026.12.toml" className={TOOLBAR_BUTTON}>
             <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <Translate id="downloads.suite.button.downloadToml">下载 .toml</Translate>
           </a>
-          <button type="button" onClick={onBack} className={`${DARK_TOOLBAR_BUTTON} justify-center`}>
+          <button type="button" onClick={onBack} className={`${TOOLBAR_BUTTON} justify-center`}>
             <Translate id="downloads.suite.button.cardView">返回清单视图</Translate>
           </button>
         </div>
       </div>
-      <pre
-        className="m-0 max-h-[32rem] overflow-auto rounded-xl bg-[#0b1120] p-4 text-xs leading-relaxed text-slate-200"
-        style={{ color: '#e2e8f0', fontSize: '12px', lineHeight: 1.65 }}
-      >
-        <code>{BOM_2026_12_TOML}</code>
-      </pre>
+      <div className="suite-codeblock">
+        <CodeBlock language="toml" title="2026.12.toml">
+          {BOM_2026_12_TOML}
+        </CodeBlock>
+      </div>
     </div>
   );
 }
@@ -246,25 +266,27 @@ export default function SuiteBomSection() {
   const coreComponents = useMemo(() => components.filter((c) => c.tier === 'core'), []);
 
   return (
-    <div className="w-full font-inter">
+    <div className="suite-page w-full font-inter">
       {/* Product hero */}
       <section className="relative overflow-hidden rounded-3xl border border-[#1648B8]/15 bg-gradient-to-br from-[#eff5ff] via-white to-[#fffbeb] px-6 py-9 sm:px-10 sm:py-12 dark:border-[#79a8ff]/20 dark:from-[#14203a] dark:via-[#151b23] dark:to-[#1d1b18] shadow-[0_16px_40px_rgba(10,44,126,0.08)]">
         <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#1648B8]/8 blur-3xl dark:bg-[#79a8ff]/10" aria-hidden="true" />
         <div className="relative z-10">
-          <h1 className="m-0 text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-5xl">
+          <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:text-5xl">
             RuyiSDK {release.version}
           </h1>
 
-          <p className="mt-5 max-w-4xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
-            <Translate id="downloads.suite.hero.subtitle">
-              {'RuyiSDK 是面向 RISC-V 开发场景打造的一体化开发套件，包含面向 RISC-V 的包管理器、IDE 插件及产品工具，以及基础工具链、QEMU 等基础软件。'}
-            </Translate>
-          </p>
-          <p className="mt-3 max-w-4xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-            <Translate id="downloads.suite.hero.start">
-              {'您可以从包管理器、IDE 插件或 IDE 开始使用 RuyiSDK，具体选择取决于您的使用习惯：习惯命令行（CLI）推荐从 ruyi 包管理器开始；习惯图形界面（GUI）建议从 IDE 插件或 RuyiSDK IDE 开始。'}
-            </Translate>
-          </p>
+          <div className="mt-5 flex max-w-4xl flex-col gap-3">
+            <p className="text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
+              <Translate id="downloads.suite.hero.subtitle">
+                {'RuyiSDK 是面向 RISC-V 开发场景打造的一体化开发套件，包含面向 RISC-V 的包管理器、IDE 插件及产品工具，以及基础工具链、QEMU 等基础软件。'}
+              </Translate>
+            </p>
+            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+              <Translate id="downloads.suite.hero.start">
+                {'您可以从包管理器、IDE 插件或 IDE 开始使用 RuyiSDK，具体选择取决于您的使用习惯：习惯命令行（CLI）推荐从 ruyi 包管理器开始；习惯图形界面（GUI）建议从 IDE 插件或 RuyiSDK IDE 开始。'}
+              </Translate>
+            </p>
+          </div>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <a href="#ruyisdk-bom" className="primary-button inline-flex items-center gap-2 text-sm font-semibold no-underline">
@@ -288,11 +310,11 @@ export default function SuiteBomSection() {
       {/* Product manifest */}
       <section id="ruyisdk-bom" className="mt-10 scroll-mt-24">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div className="min-w-0 flex-1">
-            <h2 className="m-0 text-2xl font-bold text-slate-900 dark:text-slate-100 sm:text-3xl">
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 sm:text-3xl">
               <Translate id="downloads.suite.manifest.title">产品清单</Translate>
             </h2>
-            <p className="mt-2 mb-0 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               <Translate id="downloads.suite.manifest.subtitle">
                 以下工具组件构成 RuyiSDK 2026.12 产品清单，按 TOML 结构组织；各组件独立分发，可单独下载与使用。基础软件作为内容滚动更新，见下方「基础软件」。
               </Translate>
@@ -330,8 +352,8 @@ export default function SuiteBomSection() {
         ) : (
           <div className="space-y-8">
             {/* Core tools */}
-            <div>
-              <h3 className="!m-0 mb-4 flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
+            <div className="flex flex-col gap-4">
+              <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
                 <Translate id="downloads.suite.manifest.core">核心工具</Translate>
                 <span className="shrink-0 text-xs font-normal text-slate-500 dark:text-slate-400">({coreComponents.length})</span>
               </h3>
@@ -349,11 +371,11 @@ export default function SuiteBomSection() {
       {/* Foundational software: rolling content, not bound to top-level version */}
       <section id="ruyisdk-content" className="mt-10 scroll-mt-24">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-0 flex-1">
-            <h2 className="m-0 text-2xl font-bold text-slate-900 dark:text-slate-100 sm:text-3xl">
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 sm:text-3xl">
               <Translate id="downloads.suite.manifest.baseline">基础软件</Translate>
             </h2>
-            <p className="mt-2 mb-0 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               <Translate id="downloads.suite.content.subtitle">
                 基础软件（GNU / LLVM 工具链、QEMU 模拟器等）作为内容通过 packages-index 滚动更新。更新不设固定周期，主要依据上游新特性与适配进展上架；建议通过 ruyi 包管理器按需安装，也可按宿主架构单独下载二进制包。
               </Translate>
@@ -400,11 +422,11 @@ export default function SuiteBomSection() {
             <Translate id="downloads.suite.content.indexRefNote">仅供追溯，不锁定基础软件版本</Translate>
           </span>
         </div>
-        <p className="mt-3 mb-0 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+        <div className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
           <Translate id="downloads.suite.content.sampleNote">
             下表列出常用的工具链与模拟器作为上手示例；完整软件包（含板卡镜像、源码包、分析工具等）可点击「查看全部软件包」，或在终端运行 ruyi list 获取。
           </Translate>
-        </p>
+        </div>
         <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#151b23] shadow-[0_8px_24px_rgba(10,44,126,0.04)]">
           <div className="overflow-x-auto">
             <table className="suite-content-table w-full min-w-[840px] text-left text-sm">
@@ -485,40 +507,44 @@ export default function SuiteBomSection() {
             </table>
           </div>
         </div>
-        <p className="mt-3 mb-0 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+        <div className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
           <Translate id="downloads.suite.manifest.footnote">
             基础软件不设固定更新周期，随上游新特性滚动更新，不随 RuyiSDK 顶层版本锁定；建议通过 ruyi 包管理器安装，也可按宿主架构从软件所镜像站单独下载。
           </Translate>
-        </p>
+        </div>
       </section>
 
       {/* Quick start + secondary tools page */}
       <section className="mt-12 grid gap-5 lg:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#151b23] p-6 shadow-[0_8px_24px_rgba(10,44,126,0.04)]">
-          <h3 className="!m-0 mb-3 flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
+        <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#151b23] p-6 shadow-[0_8px_24px_rgba(10,44,126,0.04)]">
+          <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
             <Terminal className="h-5 w-5 shrink-0 text-[#1648B8] dark:text-[#79a8ff]" aria-hidden="true" />
             <Translate id="downloads.suite.quickstart.title">快速开始：安装 Ruyi 包管理器</Translate>
           </h3>
-          <p className="mt-0 mb-4 text-sm text-slate-600 dark:text-slate-300">
+          <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             <Translate id="downloads.suite.quickstart.desc">
               安装脚本会自动识别系统架构，并从软件所镜像站获取最新版本；安装后即可用 ruyi 管理组件与软件包。
             </Translate>
           </p>
-          <InstallCommand dark command={`curl --proto '=https' --tlsv1.2 -fsSL https://ruyisdk.org/install.sh | sh`} />
+          <div className="suite-codeblock mt-1">
+            <CodeBlock language="bash">
+              {`curl --proto '=https' --tlsv1.2 -fsSL https://ruyisdk.org/install.sh | sh`}
+            </CodeBlock>
+          </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-2xl border border-[#1648B8]/20 bg-gradient-to-br from-[#eff5ff] to-white p-6 dark:border-[#79a8ff]/25 dark:from-[#14203a] dark:to-[#151b23]">
-          <div>
-            <h3 className="!m-0 text-lg font-bold text-slate-900 dark:text-slate-100">
+        <div className="flex flex-col justify-between gap-5 rounded-2xl border border-[#1648B8]/20 bg-gradient-to-br from-[#eff5ff] to-white p-6 dark:border-[#79a8ff]/25 dark:from-[#14203a] dark:to-[#151b23]">
+          <div className="flex flex-col gap-2">
+            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
               <Translate id="downloads.suite.toolsBanner.title">需要按架构选择安装包或切换下载源？</Translate>
             </h3>
-            <p className="mt-2 mb-0 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               <Translate id="downloads.suite.toolsBanner.desc">
                 工具下载中心提供各工具的最新版本、架构选择与软件所镜像站 / GitHub Release 下载入口。
               </Translate>
             </p>
           </div>
-          <div className="mt-5">
+          <div>
             <Link to="/downloads/tools" className="primary-button inline-flex items-center gap-2 text-sm font-semibold no-underline">
               <Translate id="downloads.suite.toolsBanner.cta">前往下载中心</Translate>
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />

@@ -2,16 +2,10 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import Translate, { translate } from '@docusaurus/Translate';
-import useBaseUrl from '@docusaurus/useBaseUrl';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { PageBackground } from '@site/src/components/Home/Background';
 import SuiteBomSection from '@site/src/components/Downloads/SuiteBomSection';
 
 export default function DownloadsPage() {
-  const { i18n } = useDocusaurusContext();
-  const localePrefix = i18n.currentLocale === 'zh-Hans' ? '' : `/${i18n.currentLocale}`;
-  const privacyUrl = useBaseUrl(`${localePrefix}/docs/legal/privacyPolicy/`);
-
   return (
     <Layout
       title={translate({ id: 'downloads.meta.title', message: '下载' })}
@@ -32,7 +26,7 @@ export default function DownloadsPage() {
                   id="downloads.agreement"
                   values={{
                     privacyLink: (
-                      <Link to={privacyUrl} className="font-medium text-[#1648B8] hover:text-[#0A2C7E] dark:text-[#79a8ff] hover:underline">
+                      <Link to="/docs/legal/privacyPolicy/" className="font-medium text-[#1648B8] hover:text-[#0A2C7E] dark:text-[#79a8ff] hover:underline">
                         <Translate id="downloads.privacy">隐私声明</Translate>
                       </Link>
                     ),
