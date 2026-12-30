@@ -2,8 +2,6 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import Translate, { translate } from '@docusaurus/Translate';
-import useBaseUrl from '@docusaurus/useBaseUrl';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { ArrowLeft } from 'lucide-react';
 import DownloadCards from '@site/src/components/Downloads/DownloadCards';
 import DownloadGuide from '@site/src/components/Downloads/DownloadGuide';
@@ -18,10 +16,6 @@ const SECTION_IDS = {
 };
 
 export default function DownloadsToolsPage() {
-  const { i18n } = useDocusaurusContext();
-  const localePrefix = i18n.currentLocale === 'zh-Hans' ? '' : `/${i18n.currentLocale}`;
-  const privacyUrl = useBaseUrl(`${localePrefix}/docs/legal/privacyPolicy/`);
-
   return (
     <Layout
       title={translate({ id: 'downloads.tools.meta.title', message: '下载 RuyiSDK' })}
@@ -56,7 +50,7 @@ export default function DownloadsToolsPage() {
                   id="downloads.agreement"
                   values={{
                     privacyLink: (
-                      <Link to={privacyUrl} className="font-medium text-[#1648B8] hover:text-[#0A2C7E] dark:text-[#79a8ff] hover:underline">
+                      <Link to="/docs/legal/privacyPolicy/" className="font-medium text-[#1648B8] hover:text-[#0A2C7E] dark:text-[#79a8ff] hover:underline">
                         <Translate id="downloads.privacy">隐私声明</Translate>
                       </Link>
                     ),

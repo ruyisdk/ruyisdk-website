@@ -1,3 +1,16 @@
+/* Reset Infima's unlayered heading and paragraph margins inside downloads suite/versioning
+   pages so spacing can be controlled with normal layout utilities without !important. */
+.suite-page h1,
+.suite-page h2,
+.suite-page h3,
+.suite-page p {
+  margin: 0;
+}
+
+.suite-codeblock > div {
+  margin: 0;
+}
+
 /* Reset Infima's unlayered table defaults for the foundational software table. */
 .suite-content-table {
   display: table;
