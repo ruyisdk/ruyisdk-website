@@ -279,6 +279,9 @@ export function serializeBomToToml(bom) {
         lines.push(`${key} = ${tomlString(component[key])}`);
       }
     }
+    if (component.prerelease) {
+      lines.push('prerelease = true');
+    }
     lines.push('');
   }
 
