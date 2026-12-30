@@ -20,7 +20,7 @@ function parseMetaString(metastring) {
 
 // Adapter to route all fenced code blocks to our custom CodeBlock
 export default function CodeBlockAdapter(props) {
-  const { children, className = '', metastring, title, language } = props;
+  const { children, className = '', metastring, title, language, wrapLongLines } = props;
 
   const rawCode = typeof children === 'string' ? children : String(children || '');
 
@@ -44,6 +44,7 @@ export default function CodeBlockAdapter(props) {
       copiable={copiable}
       input={input}
       hasInput={hasInput}
+      wrapLongLines={Boolean(wrapLongLines || meta.wrap)}
     />
   );
 }

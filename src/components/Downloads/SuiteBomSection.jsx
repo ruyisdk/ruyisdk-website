@@ -249,7 +249,7 @@ function TomlPanel({ rawToml, tomlFilename, tomlPath, onBack }) {
         </div>
       </div>
       <div className="suite-codeblock">
-        <CodeBlock language="toml" title={tomlFilename}>
+        <CodeBlock language="toml" title={tomlFilename} wrapLongLines>
           {rawToml}
         </CodeBlock>
       </div>
@@ -548,7 +548,7 @@ export default function SuiteBomSection() {
             </Translate>
           </p>
           <div className="suite-codeblock mt-1">
-            <CodeBlock language="bash">
+            <CodeBlock language="bash" wrapLongLines>
               {`curl --proto '=https' --tlsv1.2 -fsSL https://ruyisdk.org/install.sh | sh`}
             </CodeBlock>
           </div>

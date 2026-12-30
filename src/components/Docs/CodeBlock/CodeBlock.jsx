@@ -12,6 +12,7 @@ const CodeBlock = ({
   input = '',
   hasInput = false,
   showTitleCopyButton,
+  wrapLongLines = false,
 }) => {
   const [isHovered, setIsHovered] = useState(false);
   const [currentLang, setCurrentLang] = useState(lang);
@@ -132,6 +133,7 @@ const CodeBlock = ({
         highlightLines={highlightLines}
         inputLines={inputLines}
         isInputOutputBlock={isInputOutputBlock}
+        wrapLongLines={wrapLongLines}
       />
     </div>
   );

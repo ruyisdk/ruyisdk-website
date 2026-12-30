@@ -36,7 +36,14 @@ function useIsDarkTheme() {
   return isDark;
 }
 
-export default function CodeBlockBody({ displayCode, displayLang, highlightLines, inputLines, isInputOutputBlock }) {
+export default function CodeBlockBody({
+  displayCode,
+  displayLang,
+  highlightLines,
+  inputLines,
+  isInputOutputBlock,
+  wrapLongLines = false,
+}) {
   const isDark = useIsDarkTheme();
   const copyButtonsRef = useRef(new Map());
   const copyLineLabel = translate({
@@ -473,6 +480,7 @@ export default function CodeBlockBody({ displayCode, displayLang, highlightLines
           backgroundColor: 'transparent',
           background: 'transparent',
           textShadow: 'none',
+          ...(wrapLongLines ? { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' } : {}),
         }}
         codeTagProps={{
           style: {
@@ -480,10 +488,11 @@ export default function CodeBlockBody({ displayCode, displayLang, highlightLines
             backgroundColor: 'transparent',
             textShadow: 'none',
             fontFamily: 'inherit',
+            ...(wrapLongLines ? { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' } : {}),
           },
         }}
         wrapLines={true}
-        wrapLongLines={false}
+        wrapLongLines={wrapLongLines}
       >
         {displayCode}
       </SyntaxHighlighter>
