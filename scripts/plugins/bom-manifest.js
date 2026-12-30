@@ -83,8 +83,29 @@ export function parseBomToml(rawToml) {
     target[key] = parseTomlValue(rawVal, lineNumber);
   }
 
-  if (!root.release?.version || !root.index?.ref || !Array.isArray(root.components)) {
+  if (!root.release?.version || !root.index?.ref || !Array.isArray(root.components) || root.components.length === 0) {
     throw new Error("Invalid BOM TOML: missing required release, index, or components fields");
+  }
+
+  const requiredComponentFields = ["name", "kind", "version", "source", "download"];
+  const seenNames = new Set();
+  for (let i = 0; i < root.components.length; i += 1) {
+    const component = root.components[i];
+    for (const field of requiredComponentFields) {
+      if (typeof component[field] !== "string" || component[field].trim() === "") {
+        throw new Error(`Invalid BOM TOML: components[${i}] missing valid string field "${field}"`);
+      }
+    }
+    if (seenNames.has(component.name)) {
+      throw new Error(`Invalid BOM TOML: duplicate component name "${component.name}"`);
+    }
+    seenNames.add(component.name);
+    if (component.tag !== undefined && (typeof component.tag !== "string" || component.tag.trim() === "")) {
+      throw new Error(`Invalid BOM TOML: components[${i}] has invalid "tag" field`);
+    }
+    if (component.prerelease !== undefined && typeof component.prerelease !== "boolean") {
+      throw new Error(`Invalid BOM TOML: components[${i}] has non-boolean "prerelease" field`);
+    }
   }
 
   return root;
