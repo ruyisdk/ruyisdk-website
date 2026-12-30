@@ -3,15 +3,6 @@
     {
       "total": 1,
       "author": {
-        "login": "Glavo",
-        "id": 20694662,
-        "avatar_url": "https://avatars.githubusercontent.com/u/20694662?v=4",
-        "html_url": "https://github.com/Glavo"
-      }
-    },
-    {
-      "total": 1,
-      "author": {
         "login": "Z572",
         "id": 37945516,
         "avatar_url": "https://avatars.githubusercontent.com/u/37945516?v=4",
@@ -21,10 +12,10 @@
     {
       "total": 1,
       "author": {
-        "login": "3077126169lin-rgb",
-        "id": 289712896,
-        "avatar_url": "https://avatars.githubusercontent.com/u/289712896?v=4",
-        "html_url": "https://github.com/3077126169lin-rgb"
+        "login": "Glavo",
+        "id": 20694662,
+        "avatar_url": "https://avatars.githubusercontent.com/u/20694662?v=4",
+        "html_url": "https://github.com/Glavo"
       }
     },
     {
@@ -34,6 +25,15 @@
         "id": 1006477,
         "avatar_url": "https://avatars.githubusercontent.com/u/1006477?v=4",
         "html_url": "https://github.com/felixonmars"
+      }
+    },
+    {
+      "total": 1,
+      "author": {
+        "login": "3077126169lin-rgb",
+        "id": 289712896,
+        "avatar_url": "https://avatars.githubusercontent.com/u/289712896?v=4",
+        "html_url": "https://github.com/3077126169lin-rgb"
       }
     },
     {
@@ -172,7 +172,7 @@
       }
     },
     {
-      "total": 12,
+      "total": 14,
       "author": {
         "login": "pzhlkj6612",
         "id": 29089388,
@@ -200,7 +200,7 @@
     }
   ],
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-24T23:17:59.646Z",
+    "generatedAt": "2026-12-30T00:03:26.659Z",
     "source": "https://api.github.com/repos/ruyisdk/docs/stats/contributors"
   }
 }

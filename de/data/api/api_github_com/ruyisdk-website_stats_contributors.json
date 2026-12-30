@@ -21,15 +21,6 @@
     {
       "total": 3,
       "author": {
-        "login": "NX-lite",
-        "id": 281237347,
-        "avatar_url": "https://avatars.githubusercontent.com/u/281237347?v=4",
-        "html_url": "https://github.com/NX-lite"
-      }
-    },
-    {
-      "total": 3,
-      "author": {
         "login": "Glavo",
         "id": 20694662,
         "avatar_url": "https://avatars.githubusercontent.com/u/20694662?v=4",
@@ -61,6 +52,15 @@
         "id": 256837162,
         "avatar_url": "https://avatars.githubusercontent.com/u/256837162?v=4",
         "html_url": "https://github.com/shenghailing00-stack"
+      }
+    },
+    {
+      "total": 4,
+      "author": {
+        "login": "NX-lite",
+        "id": 281237347,
+        "avatar_url": "https://avatars.githubusercontent.com/u/281237347?v=4",
+        "html_url": "https://github.com/NX-lite"
       }
     },
     {
@@ -136,7 +136,7 @@
       }
     },
     {
-      "total": 548,
+      "total": 550,
       "author": {
         "login": "weilinfox",
         "id": 54651938,
@@ -146,7 +146,7 @@
     }
   ],
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-24T23:22:15.020Z",
+    "generatedAt": "2026-12-30T00:03:27.021Z",
     "source": "https://api.github.com/repos/ruyisdk/ruyisdk-website/stats/contributors"
   }
 }
