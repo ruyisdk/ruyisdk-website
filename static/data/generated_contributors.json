@@ -7,14 +7,14 @@
       "name": "xen0n",
       "avatarUrl": "https://avatars.githubusercontent.com/u/1175567?v=4",
       "github": "https://github.com/xen0n",
-      "contributions": 2590
+      "contributions": 2602
     },
     {
       "id": 54651938,
       "name": "weilinfox",
       "avatarUrl": "https://avatars.githubusercontent.com/u/54651938?v=4",
       "github": "https://github.com/weilinfox",
-      "contributions": 836
+      "contributions": 838
     },
     {
       "id": 84754181,
@@ -28,7 +28,7 @@
       "name": "pzhlkj6612",
       "avatarUrl": "https://avatars.githubusercontent.com/u/29089388?v=4",
       "github": "https://github.com/pzhlkj6612",
-      "contributions": 245
+      "contributions": 247
     },
     {
       "id": 54484233,
@@ -49,14 +49,14 @@
       "name": "U2FsdGVkX1",
       "avatarUrl": "https://avatars.githubusercontent.com/u/11484206?v=4",
       "github": "https://github.com/U2FsdGVkX1",
-      "contributions": 118
+      "contributions": 119
     },
     {
       "id": 95552651,
       "name": "sisungo",
       "avatarUrl": "https://avatars.githubusercontent.com/u/95552651?v=4",
       "github": "https://github.com/sisungo",
-      "contributions": 88
+      "contributions": 90
     },
     {
       "id": 43362020,
@@ -133,7 +133,7 @@
       "name": "DuoQilai",
       "avatarUrl": "https://avatars.githubusercontent.com/u/101803232?v=4",
       "github": "https://github.com/DuoQilai",
-      "contributions": 23
+      "contributions": 26
     },
     {
       "id": 147904598,
@@ -374,6 +374,13 @@
       "contributions": 4
     },
     {
+      "id": 281237347,
+      "name": "NX-lite",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/281237347?v=4",
+      "github": "https://github.com/NX-lite",
+      "contributions": 4
+    },
+    {
       "id": 126950588,
       "name": "SongYuSheng1216",
       "avatarUrl": "https://avatars.githubusercontent.com/u/126950588?v=4",
@@ -385,13 +392,6 @@
       "name": "Z572",
       "avatarUrl": "https://avatars.githubusercontent.com/u/37945516?v=4",
       "github": "https://github.com/Z572",
-      "contributions": 3
-    },
-    {
-      "id": 281237347,
-      "name": "NX-lite",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/281237347?v=4",
-      "github": "https://github.com/NX-lite",
       "contributions": 3
     },
     {
@@ -479,17 +479,17 @@
       "contributions": 1
     },
     {
-      "id": 289712896,
-      "name": "3077126169lin-rgb",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/289712896?v=4",
-      "github": "https://github.com/3077126169lin-rgb",
-      "contributions": 1
-    },
-    {
       "id": 1006477,
       "name": "felixonmars",
       "avatarUrl": "https://avatars.githubusercontent.com/u/1006477?v=4",
       "github": "https://github.com/felixonmars",
+      "contributions": 1
+    },
+    {
+      "id": 289712896,
+      "name": "3077126169lin-rgb",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/289712896?v=4",
+      "github": "https://github.com/3077126169lin-rgb",
       "contributions": 1
     },
     {
@@ -530,15 +530,15 @@
   ],
   "totals": {
     "contributors": 75,
-    "commits": 5625,
-    "pullRequests": 2634,
-    "issues": 99,
+    "commits": 5648,
+    "pullRequests": 2648,
+    "issues": 102,
     "stars": 129,
-    "forks": 186,
+    "forks": 187,
     "watches": 20
   },
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-24T23:39:03.831Z",
+    "generatedAt": "2026-12-30T00:20:15.650Z",
     "source": "https://ruyisdk.org/contributors"
   }
 }
