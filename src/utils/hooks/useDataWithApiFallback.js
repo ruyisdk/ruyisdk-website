@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const DEFAULT_MAX_RETRY_COUNT = 3;
 const DEFAULT_RETRY_DELAY_BASE = 1000;
@@ -17,10 +17,13 @@ const useDataWithApiFallback = (
   {
     maxRetryCount = DEFAULT_MAX_RETRY_COUNT,
     retryDelayBase = DEFAULT_RETRY_DELAY_BASE,
+    mergeData,
   } = {}
 ) => {
   const [data, setData] = useState(fallbackData);
   const [hasRemoteData, setHasRemoteData] = useState(false);
+  const mergeDataRef = useRef(mergeData);
+  mergeDataRef.current = mergeData;
 
   useEffect(() => {
     if (typeof window === "undefined" || !apiUrl) return;
@@ -48,7 +51,11 @@ const useDataWithApiFallback = (
 
         const remoteData = await response.json();
         if (!isCancelled) {
-          setData(remoteData);
+          setData((current) =>
+            typeof mergeDataRef.current === "function"
+              ? mergeDataRef.current(current, remoteData)
+              : remoteData
+          );
           setHasRemoteData(true);
         }
       } catch (error) {
