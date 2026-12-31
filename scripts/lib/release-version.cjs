@@ -52,6 +52,17 @@ function compareSemver(a, b) {
   return preA.length > preB.length ? 1 : -1;
 }
 
+function hasUsableDownloadUrls(downloadUrls) {
+  if (!downloadUrls || typeof downloadUrls !== 'object' || Array.isArray(downloadUrls)) {
+    return false;
+  }
+  return Object.values(downloadUrls).some(
+    (urls) =>
+      Array.isArray(urls) &&
+      urls.some((url) => typeof url === 'string' && url.trim().length > 0),
+  );
+}
+
 function shouldOverwriteReleaseSnapshot(localData, remoteData) {
   const remoteChannels = remoteData?.channels;
   if (!remoteChannels || typeof remoteChannels !== 'object') {
@@ -63,6 +74,17 @@ function shouldOverwriteReleaseSnapshot(localData, remoteData) {
     return false;
   }
 
+  const hasValidRemoteChannel = remoteEntries.some(
+    ([, remoteChannel]) =>
+      remoteChannel &&
+      typeof remoteChannel === 'object' &&
+      Boolean(parseSemver(remoteChannel.version)) &&
+      hasUsableDownloadUrls(remoteChannel.download_urls),
+  );
+  if (!hasValidRemoteChannel) {
+    return false;
+  }
+
   const localChannels = localData?.channels;
   if (!localChannels || typeof localChannels !== 'object') {
     return true;
@@ -71,6 +93,7 @@ function shouldOverwriteReleaseSnapshot(localData, remoteData) {
   for (const [channelName, remoteChannel] of remoteEntries) {
     if (!remoteChannel || typeof remoteChannel !== 'object') continue;
     if (!parseSemver(remoteChannel.version)) continue;
+    if (!hasUsableDownloadUrls(remoteChannel.download_urls)) continue;
 
     const localChannel = localChannels[channelName];
     if (!localChannel || typeof localChannel !== 'object' || !parseSemver(localChannel.version)) {

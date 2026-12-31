@@ -52,6 +52,17 @@ export function compareSemver(a, b) {
   return preA.length > preB.length ? 1 : -1;
 }
 
+function hasUsableDownloadUrls(downloadUrls) {
+  if (!downloadUrls || typeof downloadUrls !== 'object' || Array.isArray(downloadUrls)) {
+    return false;
+  }
+  return Object.values(downloadUrls).some(
+    (urls) =>
+      Array.isArray(urls) &&
+      urls.some((url) => typeof url === 'string' && url.trim().length > 0),
+  );
+}
+
 export function mergeLatestRelease(fallbackData, remoteData) {
   const fallbackChannels = fallbackData?.channels;
   const remoteChannels = remoteData?.channels;
@@ -73,8 +84,7 @@ export function mergeLatestRelease(fallbackData, remoteData) {
     const hasRemoteUrls =
       remoteChannel &&
       typeof remoteChannel === 'object' &&
-      remoteChannel.download_urls &&
-      typeof remoteChannel.download_urls === 'object';
+      hasUsableDownloadUrls(remoteChannel.download_urls);
 
     const cmp = hasRemoteUrls
       ? compareSemver(remoteChannel.version, fallbackChannel?.version)
