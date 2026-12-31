@@ -1,16 +1,11 @@
 RUYI = ruyi_plugin_rev(1)
 
-load(
-    "ruyi-plugin://internal-i18n-compat",
-    _msg="msg",
-)
-
 #
 # Helpers
 #
 
 def _m(msgid):
-    return _msg("plugins/internal-device-provisioner-common/" + msgid)
+    return RUYI.i18n.msg("plugins/internal-device-provisioner-common/" + msgid)
 
 
 #def call_subprocess_with_ondemand_elevation(argv: list[str]) -> int:
