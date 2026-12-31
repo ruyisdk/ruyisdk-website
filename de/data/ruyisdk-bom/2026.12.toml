@@ -10,7 +10,7 @@ released = "2026-12-29"
 # 参考快照：当日 packages-index 的提交，仅供追溯，不表示锁定
 [index]
 schema = "v1"
-ref = "66a1f7d62a75047895b10adcd11661ebdab0b74f"
+ref = "ea104287d3aadb45ab62cff2acbc7bb1af583317"
 note = "reference only, subject to rolling updates"
 
 [[components]]
