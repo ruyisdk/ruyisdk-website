@@ -65,8 +65,9 @@ export const CONTENT_SOFTWARE = [
     kind: 'toolchain',
     install_command: 'ruyi install toolchain/gnu-upstream',
     binaries: [
-      { label: 'aarch64', url: DIST_MIRROR_URL + 'RuyiSDK-20260201-Upstream-Sources-HOST-aarch64-linux-gnu-riscv64-unknown-linux-gnu.tar.xz' },
-      { label: 'riscv64', url: DIST_MIRROR_URL + 'RuyiSDK-20260201-Upstream-Sources-HOST-riscv64-linux-gnu-riscv64-unknown-linux-gnu.tar.xz' },
+      { label: 'x86_64', url: DIST_MIRROR_URL + 'gnu-upstream-20261231.linux-x86_64.tar.xz' },
+      { label: 'aarch64', url: DIST_MIRROR_URL + 'gnu-upstream-20261231.linux-aarch64.tar.xz' },
+      { label: 'riscv64', url: DIST_MIRROR_URL + 'gnu-upstream-20261231.linux-riscv64.tar.xz' },
     ],
     description: {
       'zh-Hans': '上游 GNU 工具链，通过 ruyi 包管理器安装。',
@@ -79,9 +80,9 @@ export const CONTENT_SOFTWARE = [
     kind: 'toolchain',
     install_command: 'ruyi install toolchain/llvm-upstream',
     binaries: [
-      { label: 'x86_64', url: DIST_MIRROR_URL + 'llvm-21.1.1.ruyi-20250915.amd64.tar.zst' },
-      { label: 'aarch64', url: DIST_MIRROR_URL + 'llvm-21.1.1.ruyi-20250915.arm64.tar.zst' },
-      { label: 'riscv64', url: DIST_MIRROR_URL + 'llvm-21.1.1.ruyi-20250915.riscv64.tar.zst' },
+      { label: 'x86_64', url: DIST_MIRROR_URL + 'llvm-23.1.8-ruyi.20261215.linux-x86_64.tar.zst' },
+      { label: 'aarch64', url: DIST_MIRROR_URL + 'llvm-23.1.8-ruyi.20261215.linux-aarch64.tar.zst' },
+      { label: 'riscv64', url: DIST_MIRROR_URL + 'llvm-23.1.8-ruyi.20261215.linux-riscv64.tar.zst' },
     ],
     description: {
       'zh-Hans': '上游 LLVM/Clang 工具链，通过 ruyi 包管理器安装。',
@@ -94,9 +95,9 @@ export const CONTENT_SOFTWARE = [
     kind: 'emulator',
     install_command: 'ruyi install emulator/qemu-system-riscv-upstream',
     binaries: [
-      { label: 'x86_64', url: DIST_MIRROR_URL + 'qemu-system-riscv-upstream-11.0.0.ruyi-20260421.amd64.tar.zst' },
-      { label: 'aarch64', url: DIST_MIRROR_URL + 'qemu-system-riscv-upstream-11.0.0.ruyi-20260421.linux-aarch64.tar.zst' },
-      { label: 'riscv64', url: DIST_MIRROR_URL + 'qemu-system-riscv-upstream-11.0.0.ruyi-20260421.linux-riscv64.tar.zst' },
+      { label: 'x86_64', url: DIST_MIRROR_URL + 'qemu-system-riscv-upstream-11.2.0.ruyi-20261216.linux-x86_64.tar.zst' },
+      { label: 'aarch64', url: DIST_MIRROR_URL + 'qemu-system-riscv-upstream-11.2.0.ruyi-20261216.linux-aarch64.tar.zst' },
+      { label: 'riscv64', url: DIST_MIRROR_URL + 'qemu-system-riscv-upstream-11.2.0.ruyi-20261216.linux-riscv64.tar.zst' },
     ],
     description: {
       'zh-Hans': '上游 QEMU 系统模拟器，用于 RISC-V 系统级仿真，通过 ruyi 包管理器安装。',
@@ -109,9 +110,9 @@ export const CONTENT_SOFTWARE = [
     kind: 'emulator',
     install_command: 'ruyi install emulator/qemu-user-riscv-upstream',
     binaries: [
-      { label: 'x86_64', url: DIST_MIRROR_URL + 'qemu-user-riscv-upstream-11.0.0.ruyi-20260421.amd64.tar.zst' },
-      { label: 'aarch64', url: DIST_MIRROR_URL + 'qemu-user-riscv-upstream-11.0.0.ruyi-20260421.linux-aarch64.tar.zst' },
-      { label: 'riscv64', url: DIST_MIRROR_URL + 'qemu-user-riscv-upstream-11.0.0.ruyi-20260421.linux-riscv64.tar.zst' },
+      { label: 'x86_64', url: DIST_MIRROR_URL + 'qemu-user-riscv-upstream-11.2.0.ruyi-20261216.linux-x86_64.tar.zst' },
+      { label: 'aarch64', url: DIST_MIRROR_URL + 'qemu-user-riscv-upstream-11.2.0.ruyi-20261216.linux-aarch64.tar.zst' },
+      { label: 'riscv64', url: DIST_MIRROR_URL + 'qemu-user-riscv-upstream-11.2.0.ruyi-20261216.linux-riscv64.tar.zst' },
     ],
     description: {
       'zh-Hans': '上游 QEMU 用户态模拟器，通过 ruyi 包管理器安装。',
@@ -124,10 +125,10 @@ export const CONTENT_SOFTWARE = [
     kind: 'toolchain',
     install_command: 'ruyi install toolchain/gnu-ruyisdk',
     binaries: [
-      { label: 'x86_64', url: DIST_MIRROR_URL + 'gnu-ruyisdk-20260921.linux-x86_64.tar.xz' },
-      { label: 'aarch64', url: DIST_MIRROR_URL + 'gnu-ruyisdk-20260921.linux-aarch64.tar.xz' },
-      { label: 'riscv64', url: DIST_MIRROR_URL + 'gnu-ruyisdk-20260921.linux-riscv64.tar.xz' },
-      { label: 'macOS arm64', url: DIST_MIRROR_URL + 'gnu-ruyisdk-20260921.darwin-aarch64.tar.xz' },
+      { label: 'x86_64', url: DIST_MIRROR_URL + 'gnu-ruyisdk-20261229.linux-x86_64.tar.xz' },
+      { label: 'aarch64', url: DIST_MIRROR_URL + 'gnu-ruyisdk-20261229.linux-aarch64.tar.xz' },
+      { label: 'riscv64', url: DIST_MIRROR_URL + 'gnu-ruyisdk-20261229.linux-riscv64.tar.xz' },
+      { label: 'macOS arm64', url: DIST_MIRROR_URL + 'gnu-ruyisdk-20261229.darwin-aarch64.tar.xz' },
     ],
     description: {
       'zh-Hans': 'RuyiSDK 维护的 RISC-V GNU 工具链，通过 ruyi 包管理器安装。',
@@ -140,9 +141,9 @@ export const CONTENT_SOFTWARE = [
     kind: 'toolchain',
     install_command: 'ruyi install toolchain/llvm-ruyisdk',
     binaries: [
-      { label: 'x86_64', url: DIST_MIRROR_URL + 'llvm-ruyisdk-22.1.8.ruyi-20260625.amd64.tar.zst' },
-      { label: 'aarch64', url: DIST_MIRROR_URL + 'llvm-ruyisdk-22.1.8.ruyi-20260625.arm64.tar.zst' },
-      { label: 'riscv64', url: DIST_MIRROR_URL + 'llvm-ruyisdk-22.1.8.ruyi-20260625.riscv64.tar.zst' },
+      { label: 'x86_64', url: DIST_MIRROR_URL + 'llvm-ruyisdk-23.1.9-ruyi.20261228.linux-x86_64.tar.zst' },
+      { label: 'aarch64', url: DIST_MIRROR_URL + 'llvm-ruyisdk-23.1.9-ruyi.20261228.linux-aarch64.tar.zst' },
+      { label: 'riscv64', url: DIST_MIRROR_URL + 'llvm-ruyisdk-23.1.9-ruyi.20261228.linux-riscv64.tar.zst' },
     ],
     description: {
       'zh-Hans': 'RuyiSDK 维护的 LLVM/Clang 工具链，通过 ruyi 包管理器安装。',
