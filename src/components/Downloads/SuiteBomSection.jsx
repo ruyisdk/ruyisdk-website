@@ -225,6 +225,40 @@ function InstallCommand({ command }) {
   );
 }
 
+function ComponentBinaries({ binaries }) {
+  if (!binaries?.length) {
+    return (
+      <a
+        href={DIST_MIRROR_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-1 text-xs font-medium text-[#1648B8] hover:underline dark:text-[#79a8ff]"
+      >
+        <Translate id="downloads.suite.table.binariesMirrors">镜像目录</Translate>
+        <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+      </a>
+    );
+  }
+
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {binaries.map((binary) => (
+        <a
+          key={binary.url}
+          href={binary.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={binary.url.split('/').pop()}
+          className="inline-flex items-center gap-1 rounded-md border border-[#1648B8]/20 bg-[#eff5ff]/70 px-2 py-1 font-mono text-[11px] font-medium text-[#1648B8] transition-colors hover:border-[#1648B8]/50 hover:bg-[#eff5ff] dark:border-[#79a8ff]/25 dark:bg-[#79a8ff]/10 dark:text-[#a5c5ff] dark:hover:bg-[#79a8ff]/20"
+        >
+          {binary.label}
+          <ExternalLink className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
+        </a>
+      ))}
+    </div>
+  );
+}
+
 const TOOLBAR_BUTTON =
   'inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#1648B8]/40 hover:bg-[#eff5ff] hover:text-[#1648B8] no-underline dark:border-white/15 dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/20 dark:hover:text-white';
 
@@ -232,7 +266,7 @@ function TomlPanel({ rawToml, tomlFilename, tomlPath, onBack }) {
   const tomlUrl = useBaseUrl(tomlPath);
 
   return (
-    <div className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-6 shadow-[0_8px_24px_rgba(10,44,126,0.04)] dark:border-white/10 dark:bg-[#151b23]">
+    <div className="min-w-0 rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-6 shadow-[0_8px_24px_rgba(10,44,126,0.04)] dark:border-white/10 dark:bg-[#151b23]">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-200">
           <FileCode2 className="h-4 w-4 shrink-0 text-[#1648B8] dark:text-sky-400" aria-hidden="true" />
@@ -248,7 +282,7 @@ function TomlPanel({ rawToml, tomlFilename, tomlPath, onBack }) {
           </button>
         </div>
       </div>
-      <div className="suite-codeblock">
+      <div className="suite-codeblock min-w-0">
         <CodeBlock language="toml" title={tomlFilename} wrapLongLines>
           {rawToml}
         </CodeBlock>
@@ -325,7 +359,7 @@ export default function SuiteBomSection() {
 
       {/* Product manifest */}
       <section id="ruyisdk-bom" className="mt-10 scroll-mt-24">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 sm:text-3xl">
               <Translate id="downloads.suite.manifest.title">产品清单</Translate>
@@ -336,7 +370,7 @@ export default function SuiteBomSection() {
               </Translate>
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setShowToml(false)}
@@ -391,7 +425,7 @@ export default function SuiteBomSection() {
 
       {/* Foundational software: rolling content, not bound to top-level version */}
       <section id="ruyisdk-content" className="mt-10 scroll-mt-24">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex flex-col items-start gap-4 md:flex-row md:items-start md:justify-between">
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 sm:text-3xl">
               <Translate id="downloads.suite.manifest.baseline">基础软件</Translate>
@@ -449,7 +483,61 @@ export default function SuiteBomSection() {
           </Translate>
         </div>
         <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#151b23] shadow-[0_8px_24px_rgba(10,44,126,0.04)]">
-          <div className="overflow-x-auto">
+          {/* Mobile / tablet card list */}
+          <div className="lg:hidden">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 bg-[#f8fafd] px-4 py-2.5 text-xs font-semibold text-slate-500 dark:border-white/10 dark:bg-[#1c2330]/75 dark:text-slate-400">
+              <span><Translate id="downloads.suite.table.component">组件</Translate></span>
+              <a
+                href={DIST_MIRROR_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-[#1648B8] hover:underline dark:text-[#79a8ff]"
+              >
+                <Translate id="downloads.suite.table.binariesMirrors">镜像目录</Translate>
+                <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
+            <div className="divide-y divide-slate-200/70 dark:divide-white/10">
+              {CONTENT_SOFTWARE.map((component) => {
+                const Icon = KIND_ICONS[component.kind] || Package;
+                const kindLabel = KIND_LABELS[component.kind];
+                return (
+                  <div key={component.name} className="flex flex-col gap-3 p-4">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex min-w-0 items-start gap-2">
+                        <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#1648B8] dark:text-[#79a8ff]" aria-hidden="true" />
+                        <div className="min-w-0">
+                          <div className="break-all font-mono text-[13px] font-semibold text-slate-900 dark:text-slate-100">
+                            {component.name}
+                          </div>
+                          <div className="mt-0.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                            {pickLocalizedText(component.description, locale)}
+                          </div>
+                        </div>
+                      </div>
+                      <span className="shrink-0 whitespace-nowrap rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-white/10 dark:text-slate-300">
+                        {kindLabel ? <Translate id={kindLabel.id}>{kindLabel.message}</Translate> : component.kind}
+                      </span>
+                    </div>
+
+                    <div>
+                      <InstallCommand command={component.install_command || `ruyi install ${component.name}`} />
+                    </div>
+
+                    <div className="flex flex-col gap-1.5">
+                      <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                        <Translate id="downloads.suite.table.binaries">二进制单独下载</Translate>
+                      </span>
+                      <ComponentBinaries binaries={component.binaries} />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Desktop table */}
+          <div className="hidden overflow-x-auto lg:block">
             <table className="suite-content-table w-full min-w-[840px] text-left text-sm">
               <thead>
                 <tr className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
@@ -493,33 +581,7 @@ export default function SuiteBomSection() {
                         <InstallCommand command={component.install_command || `ruyi install ${component.name}`} />
                       </td>
                       <td>
-                        {component.binaries?.length ? (
-                          <div className="flex flex-wrap gap-1.5">
-                            {component.binaries.map((binary) => (
-                              <a
-                                key={binary.url}
-                                href={binary.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                title={binary.url.split('/').pop()}
-                                className="inline-flex items-center gap-1 rounded-md border border-[#1648B8]/20 bg-[#eff5ff]/70 px-2 py-1 font-mono text-[11px] font-medium text-[#1648B8] transition-colors hover:border-[#1648B8]/50 hover:bg-[#eff5ff] dark:border-[#79a8ff]/25 dark:bg-[#79a8ff]/10 dark:text-[#a5c5ff] dark:hover:bg-[#79a8ff]/20"
-                              >
-                                {binary.label}
-                                <ExternalLink className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
-                              </a>
-                            ))}
-                          </div>
-                        ) : (
-                          <a
-                            href={DIST_MIRROR_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-medium text-[#1648B8] hover:underline dark:text-[#79a8ff]"
-                          >
-                            <Translate id="downloads.suite.table.binariesMirrors">镜像目录</Translate>
-                            <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
-                          </a>
-                        )}
+                        <ComponentBinaries binaries={component.binaries} />
                       </td>
                     </tr>
                   );
@@ -537,9 +599,9 @@ export default function SuiteBomSection() {
 
       {/* Quick start + secondary tools page */}
       <section className="mt-12 grid gap-5 lg:grid-cols-2">
-        <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#151b23] p-6 shadow-[0_8px_24px_rgba(10,44,126,0.04)]">
-          <h3 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
-            <Terminal className="h-5 w-5 shrink-0 text-[#1648B8] dark:text-[#79a8ff]" aria-hidden="true" />
+        <div className="flex min-w-0 flex-col gap-3 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#151b23] p-6 shadow-[0_8px_24px_rgba(10,44,126,0.04)]">
+          <h3 className="flex items-start gap-2 text-lg font-bold text-slate-900 dark:text-slate-100">
+            <Terminal className="mt-1 h-5 w-5 shrink-0 text-[#1648B8] dark:text-[#79a8ff]" aria-hidden="true" />
             <Translate id="downloads.suite.quickstart.title">快速开始：安装 Ruyi 包管理器</Translate>
           </h3>
           <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -547,14 +609,14 @@ export default function SuiteBomSection() {
               安装脚本会自动识别系统架构，并从软件所镜像站获取最新版本；安装后即可用 ruyi 管理组件与软件包。
             </Translate>
           </p>
-          <div className="suite-codeblock mt-1">
+          <div className="suite-codeblock mt-1 min-w-0">
             <CodeBlock language="bash" wrapLongLines>
               {`curl --proto '=https' --tlsv1.2 -fsSL https://ruyisdk.org/install.sh | sh`}
             </CodeBlock>
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-5 rounded-2xl border border-[#1648B8]/20 bg-gradient-to-br from-[#eff5ff] to-white p-6 dark:border-[#79a8ff]/25 dark:from-[#14203a] dark:to-[#151b23]">
+        <div className="flex min-w-0 flex-col justify-between gap-5 rounded-2xl border border-[#1648B8]/20 bg-gradient-to-br from-[#eff5ff] to-white p-6 dark:border-[#79a8ff]/25 dark:from-[#14203a] dark:to-[#151b23]">
           <div className="flex flex-col gap-2">
             <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
               <Translate id="downloads.suite.toolsBanner.title">需要按架构选择安装包或切换下载源？</Translate>
