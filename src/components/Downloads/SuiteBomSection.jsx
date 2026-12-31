@@ -164,14 +164,17 @@ function fallbackCopyText(text) {
   return ok;
 }
 
-function useCopyReset(text, duration = 2000) {
-  const [status, setStatus] = useState('idle');
+function useCopyReset(duration = 2000) {
+  const [copyState, setCopyState] = useState({ key: null, status: 'idle' });
   const timerRef = useRef(null);
   const attemptRef = useRef(0);
 
-  useEffect(() => () => clearTimeout(timerRef.current), []);
+  useEffect(() => () => {
+    attemptRef.current += 1;
+    clearTimeout(timerRef.current);
+  }, []);
 
-  const handleCopy = async () => {
+  const handleCopy = async (key, text) => {
     const attemptId = ++attemptRef.current;
     let ok = false;
     try {
@@ -187,16 +190,15 @@ function useCopyReset(text, duration = 2000) {
 
     if (attemptId !== attemptRef.current) return;
 
-    setStatus(ok ? 'copied' : 'failed');
+    setCopyState({ key, status: ok ? 'copied' : 'failed' });
     clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => setStatus('idle'), duration);
+    timerRef.current = setTimeout(() => setCopyState({ key: null, status: 'idle' }), duration);
   };
 
-  return [status, handleCopy];
+  return [copyState, handleCopy];
 }
 
-function InstallCommand({ command }) {
-  const [copyStatus, handleCopy] = useCopyReset(command);
+function InstallCommand({ command, copyStatus, onCopy }) {
   const copyLabel = translate(
     {
       id: 'downloads.suite.button.copyCommand',
@@ -208,7 +210,7 @@ function InstallCommand({ command }) {
   return (
     <button
       type="button"
-      onClick={handleCopy}
+      onClick={onCopy}
       title={command}
       aria-label={copyLabel}
       className="group inline-flex max-w-full cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-[#f8fafd] px-2.5 py-1.5 font-mono text-xs text-slate-700 transition-colors hover:border-[#1648B8]/40 hover:text-[#1648B8] dark:border-white/10 dark:bg-[#11161d] dark:text-slate-200 dark:hover:border-[#79a8ff]/40 dark:hover:text-[#a5c5ff]"
@@ -297,6 +299,7 @@ export default function SuiteBomSection() {
   const { i18n } = useDocusaurusContext();
   const bomData = usePluginData('docusaurus-bom-manifest');
   const [showToml, setShowToml] = useState(false);
+  const [copyState, copyCommand] = useCopyReset();
   const locale = i18n?.currentLocale || 'zh-Hans';
   const { release, index, components, rawToml, tomlFilename, tomlPath } = bomData;
   const coreComponents = useMemo(
@@ -501,6 +504,8 @@ export default function SuiteBomSection() {
               {CONTENT_SOFTWARE.map((component) => {
                 const Icon = KIND_ICONS[component.kind] || Package;
                 const kindLabel = KIND_LABELS[component.kind];
+                const command = component.install_command || `ruyi install ${component.name}`;
+                const copyStatus = copyState.key === component.name ? copyState.status : 'idle';
                 return (
                   <div key={component.name} className="flex flex-col gap-3 p-4">
                     <div className="flex items-start justify-between gap-2">
@@ -521,7 +526,11 @@ export default function SuiteBomSection() {
                     </div>
 
                     <div>
-                      <InstallCommand command={component.install_command || `ruyi install ${component.name}`} />
+                      <InstallCommand
+                        command={command}
+                        copyStatus={copyStatus}
+                        onCopy={() => copyCommand(component.name, command)}
+                      />
                     </div>
 
                     <div className="flex flex-col gap-1.5">
@@ -561,6 +570,8 @@ export default function SuiteBomSection() {
                 {CONTENT_SOFTWARE.map((component) => {
                   const Icon = KIND_ICONS[component.kind] || Package;
                   const kindLabel = KIND_LABELS[component.kind];
+                  const command = component.install_command || `ruyi install ${component.name}`;
+                  const copyStatus = copyState.key === component.name ? copyState.status : 'idle';
                   return (
                     <tr key={component.name}>
                       <td>
@@ -578,7 +589,11 @@ export default function SuiteBomSection() {
                         {kindLabel ? <Translate id={kindLabel.id}>{kindLabel.message}</Translate> : component.kind}
                       </td>
                       <td>
-                        <InstallCommand command={component.install_command || `ruyi install ${component.name}`} />
+                        <InstallCommand
+                          command={command}
+                          copyStatus={copyStatus}
+                          onCopy={() => copyCommand(component.name, command)}
+                        />
                       </td>
                       <td>
                         <ComponentBinaries binaries={component.binaries} />
