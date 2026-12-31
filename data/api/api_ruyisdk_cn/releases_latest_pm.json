@@ -1,50 +1,50 @@
 {
   "channels": {
     "stable": {
-      "version": "0.52.0",
+      "version": "1.0.0",
       "channel": "stable",
-      "release_date": "2026-09-02T14:07:04Z",
+      "release_date": "2026-12-27T17:05:45Z",
       "download_urls": {
         "linux/x86_64": [
-          "https://github.com/ruyisdk/ruyi/releases/download/0.52.0/ruyi-0.52.0.amd64",
-          "https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.52.0/ruyi-0.52.0.amd64"
+          "https://github.com/ruyisdk/ruyi/releases/download/1.0.0/ruyi-1.0.0.amd64",
+          "https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/1.0.0/ruyi-1.0.0.amd64"
         ],
         "linux/aarch64": [
-          "https://github.com/ruyisdk/ruyi/releases/download/0.52.0/ruyi-0.52.0.arm64",
-          "https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.52.0/ruyi-0.52.0.arm64"
+          "https://github.com/ruyisdk/ruyi/releases/download/1.0.0/ruyi-1.0.0.arm64",
+          "https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/1.0.0/ruyi-1.0.0.arm64"
         ],
         "linux/riscv64": [
-          "https://github.com/ruyisdk/ruyi/releases/download/0.52.0/ruyi-0.52.0.riscv64",
-          "https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.52.0/ruyi-0.52.0.riscv64"
+          "https://github.com/ruyisdk/ruyi/releases/download/1.0.0/ruyi-1.0.0.riscv64",
+          "https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/1.0.0/ruyi-1.0.0.riscv64"
         ]
       }
     },
     "testing": {
-      "version": "0.52.0-beta.20260824",
+      "version": "1.1.0-alpha.20261228",
       "channel": "testing",
-      "release_date": "2026-08-24T15:34:52Z",
+      "release_date": "2026-12-29T09:20:46Z",
       "download_urls": {
         "linux/x86_64": [
-          "https://github.com/ruyisdk/ruyi/releases/download/0.52.0-beta.20260824/ruyi-0.52.0-beta.20260824.amd64",
-          "https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.52.0-beta.20260824/ruyi-0.52.0-beta.20260824.amd64"
+          "https://github.com/ruyisdk/ruyi/releases/download/1.1.0-alpha.20261228/ruyi-1.1.0-alpha.20261228.amd64",
+          "https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/1.1.0-alpha.20261228/ruyi-1.1.0-alpha.20261228.amd64"
         ],
         "linux/aarch64": [
-          "https://github.com/ruyisdk/ruyi/releases/download/0.52.0-beta.20260824/ruyi-0.52.0-beta.20260824.arm64",
-          "https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.52.0-beta.20260824/ruyi-0.52.0-beta.20260824.arm64"
+          "https://github.com/ruyisdk/ruyi/releases/download/1.1.0-alpha.20261228/ruyi-1.1.0-alpha.20261228.arm64",
+          "https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/1.1.0-alpha.20261228/ruyi-1.1.0-alpha.20261228.arm64"
         ],
         "darwin/aarch64": [
-          "https://github.com/ruyisdk/ruyi/releases/download/0.52.0-beta.20260824/ruyi-0.52.0-beta.20260824.macos-arm64",
-          "https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.52.0-beta.20260824/ruyi-0.52.0-beta.20260824.macos-arm64"
+          "https://github.com/ruyisdk/ruyi/releases/download/1.1.0-alpha.20261228/ruyi-1.1.0-alpha.20261228.macos-arm64",
+          "https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/1.1.0-alpha.20261228/ruyi-1.1.0-alpha.20261228.macos-arm64"
         ],
         "linux/riscv64": [
-          "https://github.com/ruyisdk/ruyi/releases/download/0.52.0-beta.20260824/ruyi-0.52.0-beta.20260824.riscv64",
-          "https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/0.52.0-beta.20260824/ruyi-0.52.0-beta.20260824.riscv64"
+          "https://github.com/ruyisdk/ruyi/releases/download/1.1.0-alpha.20261228/ruyi-1.1.0-alpha.20261228.riscv64",
+          "https://mirror.iscas.ac.cn/ruyisdk/ruyi/tags/1.1.0-alpha.20261228/ruyi-1.1.0-alpha.20261228.riscv64"
         ]
       }
     }
   },
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-30T00:20:17.445Z",
+    "generatedAt": "2026-12-31T10:20:00.000Z",
     "source": "https://api.ruyisdk.cn/releases/latest-pm"
   }
 }
