@@ -2,10 +2,14 @@ import React, { createContext, useContext } from 'react';
 import CodeBlock from '@site/src/components/Docs/CodeBlock';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import useDataWithApiFallback from '@site/src/utils/hooks/useDataWithApiFallback';
+import { mergeLatestRelease } from '@site/src/components/Downloads/releaseVersion';
 import latestPm from '@site/static/data/api/api_ruyisdk_cn/releases_latest_pm.json';
 
 const ReleaseContext = createContext(null);
 const PM_RELEASE_LATEST_API = 'https://api.ruyisdk.cn/releases/latest-pm';
+const RELEASE_FETCH_OPTIONS = {
+  mergeData: mergeLatestRelease,
+};
 
 
 export function extractFileName(downloadUrl) {
@@ -31,7 +35,11 @@ export function generateChmodCommand(downloadUrl) {
 }
 
 export default function ReleaseProvider({ children }) {
-  const { data: releaseData } = useDataWithApiFallback(latestPm, PM_RELEASE_LATEST_API);
+  const { data: releaseData } = useDataWithApiFallback(
+    latestPm,
+    PM_RELEASE_LATEST_API,
+    RELEASE_FETCH_OPTIONS,
+  );
 
   return (
     <ReleaseContext.Provider value={releaseData}>
