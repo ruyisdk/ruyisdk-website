@@ -11,14 +11,8 @@ load(
     _need_host_blkdevs_none="need_host_blkdevs_none",
 )
 
-load(
-    "ruyi-plugin://internal-i18n-compat",
-    _msg="msg",
-)
-
-
 def _m(msgid):
-    return _msg("plugins/ruyi-device-provision-strategy-std/" + msgid)
+    return RUYI.i18n.msg("plugins/ruyi-device-provision-strategy-std/" + msgid)
 
 #
 # Implementation
