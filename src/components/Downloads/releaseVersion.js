@@ -90,7 +90,7 @@ export function mergeLatestRelease(fallbackData, remoteData) {
       ? compareSemver(remoteChannel.version, fallbackChannel?.version)
       : null;
 
-    if (cmp !== null && cmp > 0) {
+    if (cmp !== null && cmp >= 0) {
       mergedChannels[channelName] = remoteChannel;
       hasUpdatedChannel = true;
     } else {

@@ -65,7 +65,7 @@ async function generateApiSnapshot({ name, endpoint, outputFile, checkReleaseVer
   if (checkReleaseVersion) {
     const existing = readExistingJson(outputFile);
     if (!shouldOverwriteReleaseSnapshot(existing, json)) {
-      console.log(`[generate-api-ruyisdk-cn] Skipped ${outputFile}: remote release channels are not newer than local snapshot`);
+      console.log(`[generate-api-ruyisdk-cn] Skipped ${outputFile}: remote release channels are older or incomplete compared to local snapshot`);
       return false;
     }
   }
