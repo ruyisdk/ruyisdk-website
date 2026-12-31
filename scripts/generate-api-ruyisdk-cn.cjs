@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const { withRequestTimeout } = require('./lib/request-timeout.cjs');
+const { shouldOverwriteReleaseSnapshot } = require('./lib/release-version.cjs');
 
 const API_URL = 'https://api.ruyisdk.cn';
 const API_LATEST_PM = '/releases/latest-pm';
@@ -43,12 +44,30 @@ function withGeneratedInfo(json, source) {
   };
 }
 
-async function generateApiSnapshot({ name, endpoint, outputFile }) {
+function readExistingJson(filePath) {
+  if (!fs.existsSync(filePath)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  } catch (err) {
+    console.warn(`[generate-api-ruyisdk-cn] Failed to parse existing ${filePath}: ${err.message}`);
+    return null;
+  }
+}
+
+async function generateApiSnapshot({ name, endpoint, outputFile, checkReleaseVersion = false }) {
   const api = `${API_URL}${endpoint}`;
   const json = await apiFetch(api);
   if (!json || typeof json !== 'object') {
     console.error(`[generate-api-ruyisdk-cn] ${name} API return invalid JSON payload`);
     return false;
+  }
+
+  if (checkReleaseVersion) {
+    const existing = readExistingJson(outputFile);
+    if (!shouldOverwriteReleaseSnapshot(existing, json)) {
+      console.log(`[generate-api-ruyisdk-cn] Skipped ${outputFile}: remote release channels are not newer than local snapshot`);
+      return false;
+    }
   }
 
   const data = withGeneratedInfo(json, api);
@@ -60,9 +79,9 @@ async function generateApiSnapshot({ name, endpoint, outputFile }) {
 async function main() {
   try {
     const snapshots = [
-      { name: 'releases/latest-pm', endpoint: API_LATEST_PM, outputFile: OUT_FILE },
-      { name: 'releases/latest-ide/vscode', endpoint: API_LATEST_VSCODE, outputFile: OUT_FILE_VSCODE },
-      { name: 'releases/latest-ide/eclipse', endpoint: API_LATEST_ECLIPSE, outputFile: OUT_FILE_ECLIPSE },
+      { name: 'releases/latest-pm', endpoint: API_LATEST_PM, outputFile: OUT_FILE, checkReleaseVersion: true },
+      { name: 'releases/latest-ide/vscode', endpoint: API_LATEST_VSCODE, outputFile: OUT_FILE_VSCODE, checkReleaseVersion: true },
+      { name: 'releases/latest-ide/eclipse', endpoint: API_LATEST_ECLIPSE, outputFile: OUT_FILE_ECLIPSE, checkReleaseVersion: true },
       { name: 'fe/dashboard', endpoint: API_DASHBOARD, outputFile: OUT_FILE_DASHBOARD },
     ];
 
