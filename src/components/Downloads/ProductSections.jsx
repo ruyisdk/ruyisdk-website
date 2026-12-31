@@ -361,7 +361,7 @@ export function ImagerSection({ sectionId }) {
 
 export function RuyiSdkIdeSection({ sectionId }) {
   useBrokenLinks().collectAnchor(sectionId);
-  const docsUrl = useBaseUrl('/docs/IDE/');
+  const docsUrl = useBaseUrl('/docs/VSCodium-IDE/installation');
 
   return (
     <section id={sectionId} className="bg-white dark:bg-[#151b23] rounded-3xl shadow-[0_12px_32px_rgba(10,44,126,0.06)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.4)] border border-slate-200/90 dark:border-white/10 overflow-hidden scroll-mt-24">

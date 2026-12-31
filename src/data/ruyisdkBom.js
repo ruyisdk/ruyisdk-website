@@ -41,7 +41,7 @@ export const COMPONENT_META = {
     },
     extraLinks: [
       { label: 'GitHub Releases', href: 'https://github.com/ruyisdk/ruyisdk-ide/releases' },
-      { labelId: 'downloads.viewDocs', labelMessage: '安装文档', href: '/docs/IDE/' },
+      { labelId: 'downloads.viewDocs', labelMessage: '安装文档', href: '/docs/VSCodium-IDE/installation' },
     ],
   },
   'ruyi-imager': {
