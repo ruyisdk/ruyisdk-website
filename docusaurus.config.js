@@ -78,7 +78,7 @@ const config = {
         disableSwitch: false,
         respectPrefersColorScheme: true,
       },
-      image: "img/downloads/ruyi-logo-720.svg",
+      image: "img/downloads/ruyi-logo-720.png",
       navbar: {
         title: "RuyiSDK",
         hideOnScroll: false,
