@@ -90,23 +90,40 @@ function shouldOverwriteReleaseSnapshot(localData, remoteData) {
     return true;
   }
 
-  for (const [channelName, remoteChannel] of remoteEntries) {
-    if (!remoteChannel || typeof remoteChannel !== 'object') continue;
-    if (!parseSemver(remoteChannel.version)) continue;
-    if (!hasUsableDownloadUrls(remoteChannel.download_urls)) continue;
-
-    const localChannel = localChannels[channelName];
-    if (!localChannel || typeof localChannel !== 'object' || !parseSemver(localChannel.version)) {
-      return true;
-    }
-
-    const cmp = compareSemver(remoteChannel.version, localChannel.version);
-    if (cmp !== null && cmp > 0) {
-      return true;
+  for (const [channelName, localChannel] of Object.entries(localChannels)) {
+    const hasLocalVersion =
+      localChannel && typeof localChannel === 'object' && Boolean(parseSemver(localChannel.version));
+    if (hasLocalVersion && !Object.prototype.hasOwnProperty.call(remoteChannels, channelName)) {
+      return false;
     }
   }
 
-  return false;
+  for (const [channelName, remoteChannel] of remoteEntries) {
+    const localChannel = localChannels[channelName];
+    const hasLocalVersion =
+      localChannel && typeof localChannel === 'object' && Boolean(parseSemver(localChannel.version));
+
+    if (!remoteChannel || typeof remoteChannel !== 'object') {
+      if (hasLocalVersion) return false;
+      continue;
+    }
+
+    if (!parseSemver(remoteChannel.version) || !hasUsableDownloadUrls(remoteChannel.download_urls)) {
+      if (hasLocalVersion) return false;
+      continue;
+    }
+
+    if (!hasLocalVersion) {
+      continue;
+    }
+
+    const cmp = compareSemver(remoteChannel.version, localChannel.version);
+    if (cmp !== null && cmp < 0) {
+      return false;
+    }
+  }
+
+  return true;
 }
 
 module.exports = {
