@@ -1,11 +1,11 @@
 # RuyiSDK 2026.12 产品清单
 # 仅列工具组件；基础软件作为内容通过 packages-index 滚动更新
-schema = "ruyisdk-bom/v2"
+schema = "ruyisdk-bom/v1"
 
 [release]
 product = "RuyiSDK"
 version = "2026.12"
-released = "2026-12-29"
+released = "2026-12-31"
 
 # 参考快照：当日 packages-index 的提交，仅供追溯，不表示锁定
 [index]
