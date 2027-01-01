@@ -165,15 +165,6 @@
     {
       "total": 17,
       "author": {
-        "login": "DuoQilai",
-        "id": 101803232,
-        "avatar_url": "https://avatars.githubusercontent.com/u/101803232?v=4",
-        "html_url": "https://github.com/DuoQilai"
-      }
-    },
-    {
-      "total": 17,
-      "author": {
         "login": "Sylvan-Cheng",
         "id": 82703986,
         "avatar_url": "https://avatars.githubusercontent.com/u/82703986?v=4",
@@ -187,6 +178,15 @@
         "id": 32459390,
         "avatar_url": "https://avatars.githubusercontent.com/u/32459390?v=4",
         "html_url": "https://github.com/Arielfoever"
+      }
+    },
+    {
+      "total": 18,
+      "author": {
+        "login": "DuoQilai",
+        "id": 101803232,
+        "avatar_url": "https://avatars.githubusercontent.com/u/101803232?v=4",
+        "html_url": "https://github.com/DuoQilai"
       }
     },
     {
@@ -254,7 +254,7 @@
     }
   ],
   "ruyisdk_org_data": {
-    "generatedAt": "2026-12-30T00:03:27.389Z",
+    "generatedAt": "2027-01-01T00:00:52.601Z",
     "source": "https://api.github.com/repos/ruyisdk/support-matrix/stats/contributors"
   }
 }
